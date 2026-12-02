@@ -1,0 +1,22 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-28T14:40:20-03:00
+Base: quesoysabor_clients
+Coleccion: clientes
+Filtro: {"_id":"6b0b11c300407487b5b96404"}
+1 documentos
+
+[
+  {
+    "_id": "6b0b11c300407487b5b96404",
+    "comuna": "Ñuñoa",
+    "direccion": "Av. Providencia 1234, depto 5",
+    "email": "ana@quesoysabor.cl",
+    "fecha_nacimiento": "1995-04-12",
+    "nombre": "Ana Rojas",
+    "provincia": "Santiago",
+    "region": "Metropolitana de Santiago",
+    "rut": "11111111-1",
+    "sexo": "F",
+    "telefono": "+56933334444"
+  }
+]

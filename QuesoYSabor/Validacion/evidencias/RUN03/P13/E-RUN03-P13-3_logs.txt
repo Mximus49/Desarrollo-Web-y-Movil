@@ -1,0 +1,106 @@
+Extracto de logs de la prueba P13 (RUN03)
+Desde: 2026-11-27T13:26:12-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: c5b004556467, f5d8192a2497, 85e85ccd8231, c8f02dc03027, 9d44eabb3cd8, 9a4e8cb36814, 68ebfa8a1ab9
+Referencias de negocio usadas para encontrar ids: 6b09af16e4c0070c9299602b
+
+--- qys-gateway (36 lineas) ---
+[c5b004556467] G01 POST /api/auth/login: ruta publica, no requiere token
+[c5b004556467] enrutando a auth: POST https://auth:8100/login (con X-Service-Key de Vault)
+[c5b004556467] POST /api/auth/login -> 200 (37 ms)
+[f5d8192a2497] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[f5d8192a2497] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[f5d8192a2497] Auth Service: token valido, usuario p***@quesoysabor.cl, roles ['cliente']
+[f5d8192a2497] autorizacion OK
+[f5d8192a2497] respondido por el gateway con la identidad que entrego el Auth Service
+[f5d8192a2497] GET /api/auth/me -> 200 (6 ms)
+[85e85ccd8231] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[85e85ccd8231] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[85e85ccd8231] Auth Service: token valido, usuario p***@quesoysabor.cl, roles ['cliente']
+[85e85ccd8231] autorizacion OK
+[85e85ccd8231] respondido por el gateway con la identidad que entrego el Auth Service
+[85e85ccd8231] GET /api/auth/me -> 200 (6 ms)
+[c8f02dc03027] G24 POST /api/graphql: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[c8f02dc03027] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[c8f02dc03027] Auth Service: token valido, usuario p***@quesoysabor.cl, roles ['cliente']
+[c8f02dc03027] autorizacion OK
+[c8f02dc03027] enrutando a graphql: POST https://graphql:8090/graphql (con X-Service-Key de Vault)
+[c8f02dc03027] POST /api/graphql -> 200 (18 ms)
+[68ebfa8a1ab9] OPTIONS /api/orders/6b09af16e4c0070c9299602b -> 200 (0 ms)
+INFO:     172.19.0.1:52878 - "OPTIONS /api/orders/6b09af16e4c0070c9299602b HTTP/1.1" 200 OK
+[9d44eabb3cd8] G16 GET /api/orders/6b09af16e4c0070c9299602b: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho']
+[9d44eabb3cd8] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[9d44eabb3cd8] Auth Service: token valido, usuario p***@quesoysabor.cl, roles ['cliente']
+[9d44eabb3cd8] autorizacion OK
+[9d44eabb3cd8] enrutando a orders: GET https://orders:9002/orders/6b09af16e4c0070c9299602b (con X-Service-Key de Vault)
+[9d44eabb3cd8] GET /api/orders/6b09af16e4c0070c9299602b -> 404 (13 ms)
+INFO:     172.19.0.1:52890 - "GET /api/orders/6b09af16e4c0070c9299602b HTTP/1.1" 404 Not Found
+[9a4e8cb36814] G24 POST /api/graphql: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[9a4e8cb36814] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[9a4e8cb36814] Auth Service: token valido, usuario p***@quesoysabor.cl, roles ['cliente']
+[9a4e8cb36814] autorizacion OK
+[9a4e8cb36814] enrutando a graphql: POST https://graphql:8090/graphql (con X-Service-Key de Vault)
+[9a4e8cb36814] POST /api/graphql -> 200 (13 ms)
+
+--- qys-auth (17 lineas) ---
+[auth][c5b004556467] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][c5b004556467] autenticacion OK p***@quesoysabor.cl roles ['cliente']: token emitido, sesion guardada en quesoysabor_auth.sesiones (solo el hash del token)
+[auth][f5d8192a2497] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][f5d8192a2497] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][f5d8192a2497] introspect: token valido de p***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][85e85ccd8231] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][85e85ccd8231] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][85e85ccd8231] introspect: token valido de p***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][c8f02dc03027] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][c8f02dc03027] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][c8f02dc03027] introspect: token valido de p***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][9d44eabb3cd8] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][9d44eabb3cd8] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][9d44eabb3cd8] introspect: token valido de p***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][9a4e8cb36814] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][9a4e8cb36814] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][9a4e8cb36814] introspect: token valido de p***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (0 lineas) ---
+
+
+--- qys-orders (10 lineas) ---
+[orders][c8f02dc03027] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][c8f02dc03027] MongoDB find quesoysabor_orders.pedidos del usuario autenticado: 0 pedidos
+[orders][9d44eabb3cd8] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][9d44eabb3cd8] MongoDB find_one quesoysabor_orders.pedidos _id=6b09af16e4c0070c9299602b: ENTREGADO
+[orders][9d44eabb3cd8] pedido 6b09af16e4c0070c9299602b es de otro cliente -> 404
+INFO:     172.18.0.15:41056 - "GET /orders/6b09af16e4c0070c9299602b HTTP/1.1" 404 Not Found
+[orders][9a4e8cb36814] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][9a4e8cb36814] MongoDB find_one quesoysabor_orders.pedidos _id=6b09af16e4c0070c9299602b: ENTREGADO
+[orders][9a4e8cb36814] pedido 6b09af16e4c0070c9299602b es de otro cliente -> 404
+INFO:     172.18.0.7:42620 - "GET /orders/6b09af16e4c0070c9299602b HTTP/1.1" 404 Not Found
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (10 lineas) ---
+[graphql][c8f02dc03027] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[graphql][c8f02dc03027] operacion query MisPedidos: campos misPedidos, roles [cliente]
+[graphql][c8f02dc03027] llamando a orders: GET https://orders:9002/orders/mine?limit=20 (con X-Service-Key de Vault y X-Request-Id)
+[graphql][c8f02dc03027] respuesta de orders: 200
+[graphql][c8f02dc03027] respuesta completa; subsistemas consultados: orders
+[graphql][9a4e8cb36814] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[graphql][9a4e8cb36814] operacion query (sin nombre): campos resumenPedido, roles [cliente]
+[graphql][9a4e8cb36814] llamando a orders: GET https://orders:9002/orders/6b09af16e4c0070c9299602b (con X-Service-Key de Vault y X-Request-Id)
+[graphql][9a4e8cb36814] respuesta de orders: 404
+[graphql][9a4e8cb36814] respuesta con errores parciales (1); subsistemas consultados: orders; resumenPedido: Pedido no encontrado
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

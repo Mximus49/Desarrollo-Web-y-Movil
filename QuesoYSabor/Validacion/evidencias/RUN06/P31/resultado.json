@@ -1,0 +1,172 @@
+{
+  "run": "RUN06",
+  "prueba": "P31",
+  "flujo": "F18, F05 (RC1)",
+  "ca": [
+    "CA18",
+    "CA05"
+  ],
+  "escenario": "Fallo y recuperación de orders",
+  "viewport": "1366x768",
+  "inicio": "2026-11-28T14:46:39-03:00",
+  "fin": "2026-11-28T14:46:58-03:00",
+  "esperado": "Con orders detenido: mensaje comprensible, sin pedido nuevo y sin descuento de stock. Tras levantarlo: la compra termina con el pedido PAGADO y el stock baja una sola vez",
+  "observado": [
+    "docker stop qys-orders",
+    "Carrito con orders detenido: 502, \"El servicio no está disponible en este momento. Intenta de nuevo en unos minutos; reintentar no duplica el pedido. Servicio orders no disponible Código de seguimiento: ed5cdd3cf5c2\"",
+    "docker start qys-orders"
+  ],
+  "chequeos": [
+    {
+      "nombre": "el gateway ve orders caído antes de usar la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "POST /api/orders con orders detenido responde 5xx",
+      "ok": true,
+      "detalle": "502 {\"detail\":\"Servicio orders no disponible\"} (X-Request-Id ed5cdd3cf5c2)"
+    },
+    {
+      "nombre": "mensaje comprensible con código de seguimiento",
+      "ok": true,
+      "detalle": "El servicio no está disponible en este momento. Intenta de nuevo en unos minutos; reintentar no duplica el pedido. Servicio orders no disponible Código de seguimiento: ed5cdd3cf5c2"
+    },
+    {
+      "nombre": "BD: sin pedido nuevo mientras orders está detenido",
+      "ok": true,
+      "detalle": "11 -> 11"
+    },
+    {
+      "nombre": "BD: stock sin descuento mientras orders está detenido",
+      "ok": true,
+      "detalle": "12 -> 12"
+    },
+    {
+      "nombre": "tras volver a levantarlo el gateway ve orders OK",
+      "ok": true,
+      "detalle": "true"
+    },
+    {
+      "nombre": "tras levantar orders el mismo carrito crea el pedido (201)",
+      "ok": true,
+      "detalle": "201 (X-Request-Id 2b4c33c9de75)"
+    },
+    {
+      "nombre": "BD: pedido PAGADO",
+      "ok": true,
+      "detalle": "PAGADO"
+    },
+    {
+      "nombre": "BD: un solo pedido nuevo en toda la prueba",
+      "ok": true,
+      "detalle": "11 -> 12"
+    },
+    {
+      "nombre": "BD: el stock bajó una sola vez",
+      "ok": true,
+      "detalle": "12 -> 11"
+    },
+    {
+      "nombre": "LOG gateway: la llamada con orders detenido terminó en 5xx",
+      "ok": true,
+      "detalle": "[ed5cdd3cf5c2] POST /api/orders -> 502 (3862 ms)"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN06-P31-1",
+      "archivo": "RUN06/P31/E-RUN06-P31-1_bd_stock_reserva_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"reserva-cabra\"}"
+    },
+    {
+      "id": "E-RUN06-P31-2",
+      "archivo": "RUN06/P31/E-RUN06-P31-2_carrito_orders_caido.png",
+      "tipo": "UI",
+      "descripcion": "Carrito con orders detenido"
+    },
+    {
+      "id": "E-RUN06-P31-3",
+      "archivo": "RUN06/P31/E-RUN06-P31-3_bd_stock_reserva_con_orders_caido.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"reserva-cabra\"}"
+    },
+    {
+      "id": "E-RUN06-P31-4",
+      "archivo": "RUN06/P31/E-RUN06-P31-4_compra_recuperada.png",
+      "tipo": "UI",
+      "descripcion": "Compra terminada después de levantar orders"
+    },
+    {
+      "id": "E-RUN06-P31-5",
+      "archivo": "RUN06/P31/E-RUN06-P31-5_bd_pedido.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b138d9c402039a98e9216\"}}"
+    },
+    {
+      "id": "E-RUN06-P31-6",
+      "archivo": "RUN06/P31/E-RUN06-P31-6_bd_stock_reserva_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"reserva-cabra\"}"
+    },
+    {
+      "id": "E-RUN06-P31-7",
+      "archivo": "RUN06/P31/E-RUN06-P31-7_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN06-P31-8",
+      "archivo": "RUN06/P31/E-RUN06-P31-8_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN06-P31-9",
+      "archivo": "RUN06/P31/E-RUN06-P31-9_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "872ad078efe1",
+      "fdfdbe1b348b",
+      "e8e113746922",
+      "65e72c046afa",
+      "63d9ef2c061b",
+      "ed5cdd3cf5c2",
+      "a90bb2b955a1",
+      "dfe0b6abf179",
+      "2b4c33c9de75",
+      "bf097622eb1b",
+      "cbabe93aaaaa",
+      "174068104d27",
+      "554439a6e1be",
+      "c934939cc146",
+      "097a4ad8a78d",
+      "e8b9711ffc31",
+      "6c2b7942daf9",
+      "f793ad8ad186"
+    ],
+    "referencias": [
+      "6b0b138d9c402039a98e9216"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 74,
+    "qys-auth": 32,
+    "qys-clients": 2,
+    "qys-inventory": 8,
+    "qys-orders": 22,
+    "qys-payments": 13,
+    "qys-analytics": 0,
+    "qys-graphql": 14,
+    "qys-notifications": 8,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 7
+  }
+}

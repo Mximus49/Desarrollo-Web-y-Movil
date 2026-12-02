@@ -1,0 +1,132 @@
+[
+  {
+    "hora": "2026-11-27T02:59:32-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "4235c9b4ed24",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c1003594deb309bcd50\",\"email\":\"despacho@quesoysabor.cl\",\"nombre\":\"Encargado Despacho\",\"roles\":[\"despacho\"],\"expires_at\":\"2026-11-27T06:29:29.893000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T02:59:32-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=PAGADO",
+    "status": 200,
+    "x_request_id": "3cddda1e3899",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091c1ef5b7e420e3e20902\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-27T05:58:54.220000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-27T05:58:56.028797+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222\"}},{… [recortado, 1726 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:32-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "PATCH",
+    "url": "https://localhost:8000/api/admin/orders/6b091c44f5b7e420e3e2090b/estado",
+    "status": 409,
+    "x_request_id": "6708ca6af39c",
+    "solicitud": "{\"estado\":\"ENTREGADO\"}",
+    "respuesta": "{\"detail\":\"Desde PAGADO solo se puede pasar a EN_PREPARACION\"}"
+  },
+  {
+    "hora": "2026-11-27T02:59:32-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=PAGADO",
+    "status": 200,
+    "x_request_id": "3858bee20b69",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091c1ef5b7e420e3e20902\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-27T05:58:54.220000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-27T05:58:56.028797+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222\"}},{… [recortado, 1726 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:33-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=PAGADO",
+    "status": 200,
+    "x_request_id": "be692350d0cc",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091c1ef5b7e420e3e20902\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-27T05:58:54.220000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-27T05:58:56.028797+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222\"}},{… [recortado, 1726 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:33-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "PATCH",
+    "url": "https://localhost:8000/api/admin/orders/6b091c44f5b7e420e3e2090b/estado",
+    "status": 200,
+    "x_request_id": "2d34e2af67ce",
+    "solicitud": "{\"estado\":\"EN_PREPARACION\"}",
+    "respuesta": "{\"id\":\"6b091c44f5b7e420e3e2090b\",\"estado\":\"EN_PREPARACION\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"mantecoso-anejo\",\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"precio_unitario\":5940,\"subtotal\":5940}],\"total\":5940,\"creado\":\"2026-11-27T05:59:32.041000\",\"boleta\":{\"folio\":5,\"neto\":4992,\"iva\":948,\"total\":5940,\"fecha\":\"2026-11-27T05:59:32.097905+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112… [recortado, 606 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:33-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=PAGADO",
+    "status": 200,
+    "x_request_id": "58cf36b164eb",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091c1ef5b7e420e3e20902\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-27T05:58:54.220000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-27T05:58:56.028797+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222\"}},{… [recortado, 1127 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:34-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=EN_PREPARACION",
+    "status": 200,
+    "x_request_id": "378c1b6c2360",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091c41f5b7e420e3e2090a\",\"estado\":\"EN_PREPARACION\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"crema-natural\",\"nombre\":\"Queso Crema Natural\",\"cantidad\":1,\"precio_unitario\":4290,\"subtotal\":4290}],\"total\":4290,\"creado\":\"2026-11-27T05:59:29.153000\",\"boleta\":{\"folio\":4,\"neto\":3605,\"iva\":685,\"total\":4290,\"fecha\":\"2026-11-27T05:59:29.212137+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911… [recortado, 1217 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:34-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "PATCH",
+    "url": "https://localhost:8000/api/admin/orders/6b091c44f5b7e420e3e2090b/estado",
+    "status": 200,
+    "x_request_id": "d83429d35009",
+    "solicitud": "{\"estado\":\"EN_REPARTO\"}",
+    "respuesta": "{\"id\":\"6b091c44f5b7e420e3e2090b\",\"estado\":\"EN_REPARTO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"mantecoso-anejo\",\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"precio_unitario\":5940,\"subtotal\":5940}],\"total\":5940,\"creado\":\"2026-11-27T05:59:32.041000\",\"boleta\":{\"folio\":5,\"neto\":4992,\"iva\":948,\"total\":5940,\"fecha\":\"2026-11-27T05:59:32.097905+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222\"… [recortado, 602 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:34-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=EN_PREPARACION",
+    "status": 200,
+    "x_request_id": "c403a8b7b9d0",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091c41f5b7e420e3e2090a\",\"estado\":\"EN_PREPARACION\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"crema-natural\",\"nombre\":\"Queso Crema Natural\",\"cantidad\":1,\"precio_unitario\":4290,\"subtotal\":4290}],\"total\":4290,\"creado\":\"2026-11-27T05:59:29.153000\",\"boleta\":{\"folio\":4,\"neto\":3605,\"iva\":685,\"total\":4290,\"fecha\":\"2026-11-27T05:59:29.212137+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911… [recortado, 610 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:34-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=EN_REPARTO",
+    "status": 200,
+    "x_request_id": "0400646a66ec",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091c44f5b7e420e3e2090b\",\"estado\":\"EN_REPARTO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"mantecoso-anejo\",\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"precio_unitario\":5940,\"subtotal\":5940}],\"total\":5940,\"creado\":\"2026-11-27T05:59:32.041000\",\"boleta\":{\"folio\":5,\"neto\":4992,\"iva\":948,\"total\":5940,\"fecha\":\"2026-11-27T05:59:32.097905+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222… [recortado, 604 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:35-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "PATCH",
+    "url": "https://localhost:8000/api/admin/orders/6b091c44f5b7e420e3e2090b/estado",
+    "status": 200,
+    "x_request_id": "a4e01c1413ef",
+    "solicitud": "{\"estado\":\"ENTREGADO\"}",
+    "respuesta": "{\"id\":\"6b091c44f5b7e420e3e2090b\",\"estado\":\"ENTREGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"mantecoso-anejo\",\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"precio_unitario\":5940,\"subtotal\":5940}],\"total\":5940,\"creado\":\"2026-11-27T05:59:32.041000\",\"boleta\":{\"folio\":5,\"neto\":4992,\"iva\":948,\"total\":5940,\"fecha\":\"2026-11-27T05:59:32.097905+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091c0f03594deb309bcd4d\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222\"}… [recortado, 601 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T02:59:35-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=EN_REPARTO",
+    "status": 200,
+    "x_request_id": "3e04a4084005",
+    "solicitud": null,
+    "respuesta": "[]"
+  }
+]

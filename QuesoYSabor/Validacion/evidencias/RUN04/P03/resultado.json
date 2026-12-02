@@ -1,0 +1,104 @@
+{
+  "run": "RUN04",
+  "prueba": "P03",
+  "flujo": "F05 (RC1)",
+  "ca": [
+    "CA05"
+  ],
+  "escenario": "Límite: reintento con la misma Idempotency-Key",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:29:20-03:00",
+  "fin": "2026-11-27T13:29:24-03:00",
+  "esperado": "El mismo id de pedido las dos veces; stock descontado una sola vez",
+  "observado": [
+    "Primer envío: 201, pedido 6b09afe1e3e54d7417463776 [5306d6c9ce84]. Segundo envío con la misma clave: 200, pedido 6b09afe1e3e54d7417463776 [d148b8d6115e]",
+    "Observación adicional (fuera del criterio): dos envíos simultáneos con la misma clave respondieron 201 y 200, ids 6b09afe2e3e54d7417463777 / 6b09afe2e3e54d7417463777; pedidos en la base con esa clave: 1; stock 32 -> 31"
+  ],
+  "chequeos": [
+    {
+      "nombre": "primer envío 201 y segundo 200 con el mismo id de pedido",
+      "ok": true,
+      "detalle": "201/200, 6b09afe1e3e54d7417463776 / 6b09afe1e3e54d7417463776"
+    },
+    {
+      "nombre": "BD: un solo pedido con esa Idempotency-Key",
+      "ok": true,
+      "detalle": "1 pedidos"
+    },
+    {
+      "nombre": "BD: stock descontado una sola vez (1 unidad)",
+      "ok": true,
+      "detalle": "33 -> 32"
+    },
+    {
+      "nombre": "LOG orders: el reintento se resolvió por (user_id, idempotency_key)",
+      "ok": true,
+      "detalle": "5 líneas"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN04-P03-1",
+      "archivo": "RUN04/P03/E-RUN04-P03-1_bd_stock_chanco_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"chanco-ahumado\"}"
+    },
+    {
+      "id": "E-RUN04-P03-2",
+      "archivo": "RUN04/P03/E-RUN04-P03-2_bd_pedidos_con_la_clave.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"idempotency_key\":\"p03-49527cdd-b53d-4d5c-b5ca-c9fcc7195e89\"}"
+    },
+    {
+      "id": "E-RUN04-P03-3",
+      "archivo": "RUN04/P03/E-RUN04-P03-3_bd_stock_chanco_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"chanco-ahumado\"}"
+    },
+    {
+      "id": "E-RUN04-P03-4",
+      "archivo": "RUN04/P03/E-RUN04-P03-4_bd_pedidos_clave_simultanea.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"idempotency_key\":\"p03b-ca39233e-14ac-404f-85e3-efa6dd39d716\"}"
+    },
+    {
+      "id": "E-RUN04-P03-5",
+      "archivo": "RUN04/P03/E-RUN04-P03-5_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN04-P03-6",
+      "archivo": "RUN04/P03/E-RUN04-P03-6_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "5306d6c9ce84",
+      "d148b8d6115e",
+      "429a0ac0abdb",
+      "4a40bafa80fe"
+    ],
+    "referencias": [
+      "6b09afe1e3e54d7417463776",
+      "6b09afe2e3e54d7417463777"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 28,
+    "qys-auth": 12,
+    "qys-clients": 0,
+    "qys-inventory": 8,
+    "qys-orders": 20,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

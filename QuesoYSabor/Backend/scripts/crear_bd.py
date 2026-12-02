@@ -15,6 +15,9 @@ from pymongo.errors import OperationFailure, ServerSelectionTimeoutError
 
 VAULT_ADDR = os.getenv("VAULT_ADDR", "https://127.0.0.1:8200").rstrip("/")
 VAULT_TOKEN = os.getenv("VAULT_TOKEN")
+# En Windows MongoDB queda en 127.0.0.1:27018; dentro de Docker (modulo) es mongo:27017
+MONGO_HOST = os.getenv("MONGO_HOST", "127.0.0.1")
+MONGO_PORT = int(os.getenv("MONGO_PORT", "27018"))
 ENTERO = {"bsonType": ["int", "long"]}
 
 # Esquema de cada coleccion. Lo que no cumple el validador es rechazado por MongoDB.
@@ -73,6 +76,7 @@ ESQUEMAS = {
                 "items": {"bsonType": "array", "minItems": 1},
                 "total": {**ENTERO, "minimum": 0},
                 "creado": {"bsonType": "date"},
+                "idempotency_key": {"bsonType": "string", "pattern": "^[A-Za-z0-9-]{1,64}$"},
             },
         },
         "contadores": None,
@@ -102,6 +106,10 @@ INDICES = [
     ("quesoysabor_clients", "clientes", [("rut", ASCENDING)], {"unique": True, "sparse": True}),
     ("quesoysabor_orders", "pedidos", [("user_id", ASCENDING)], {}),
     ("quesoysabor_orders", "pedidos", [("estado", ASCENDING), ("creado", ASCENDING)], {}),
+    # Un reintento con la misma Idempotency-Key no puede crear un segundo pedido del mismo cliente.
+    # Es parcial porque los pedidos sin clave no deben chocar entre si (sparse no sirve: user_id siempre existe).
+    ("quesoysabor_orders", "pedidos", [("user_id", ASCENDING), ("idempotency_key", ASCENDING)],
+     {"unique": True, "partialFilterExpression": {"idempotency_key": {"$type": "string"}}}),
     ("quesoysabor_payments", "pagos", [("order_id", ASCENDING)], {}),
     ("quesoysabor_payments", "eventos_pasarela", [("evento_id", ASCENDING)], {"unique": True}),
 ]
@@ -115,7 +123,7 @@ def leer_vault(ruta: str) -> dict:
 
 def conectar_admin() -> MongoClient:
     admin = leer_vault("quesoysabor/mongo-admin")
-    client = MongoClient("127.0.0.1", 27018, username=admin["usuario"], password=admin["clave"],
+    client = MongoClient(MONGO_HOST, MONGO_PORT, username=admin["usuario"], password=admin["clave"],
                          authSource="admin", serverSelectionTimeoutMS=3000)
     # El contenedor tarda unos segundos en aceptar conexiones la primera vez
     for _ in range(30):
@@ -124,7 +132,7 @@ def conectar_admin() -> MongoClient:
             return client
         except (ServerSelectionTimeoutError, OperationFailure):
             time.sleep(2)
-    raise RuntimeError("MongoDB no responde en 127.0.0.1:27018. Revise iniciar_docker.ps1")
+    raise RuntimeError(f"MongoDB no responde en {MONGO_HOST}:{MONGO_PORT}")
 
 
 def main():

@@ -1,0 +1,11 @@
+[
+  {
+    "hora": "2026-11-27T13:26:17-03:00",
+    "proposito": "ejecucion: revocar la sesion desde fuera de la pagina (logout en otra pestaña)",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/logout",
+    "status": 200,
+    "x_request_id": "04f5cba48bca",
+    "respuesta": "{\"message\":\"Sesion finalizada\"}"
+  }
+]

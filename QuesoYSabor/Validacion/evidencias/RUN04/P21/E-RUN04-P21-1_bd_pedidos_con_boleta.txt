@@ -1,0 +1,208 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-27T13:30:26-03:00
+Base: quesoysabor_orders
+Coleccion: pedidos
+Filtro: {"boleta":{"$ne":null}}
+Orden: {"pagado":1}
+5 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b09afd5e3e54d7417463775"
+    },
+    "user_id": "6b09afc837ae18aaad202b77",
+    "estado": "PAGADO",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "chanco-ahumado",
+        "nombre": "Chanco Ahumado",
+        "cantidad": 2,
+        "precio_unitario": 4390,
+        "subtotal": 8780
+      }
+    ],
+    "total": 8780,
+    "creado": {
+      "$date": "2026-11-27T16:29:09.459Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Providencia",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56911112222"
+    },
+    "idempotency_key": "b2504280-a715-4542-b36f-82a6544833ed",
+    "boleta": {
+      "folio": 1,
+      "neto": 7378,
+      "iva": 1402,
+      "total": 8780,
+      "fecha": "2026-11-27T16:29:11.196372+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-27T16:29:11.196Z"
+    },
+    "payment_id": "6b09afd7ba22c1fd299d8911"
+  },
+  {
+    "_id": {
+      "$oid": "6b09afe7e3e54d741746377a"
+    },
+    "user_id": "6b09afc837ae18aaad202b77",
+    "estado": "PAGADO",
+    "modalidad": "RETIRO",
+    "local_retiro": "Local Providencia",
+    "items": [
+      {
+        "product_id": "quesillo-fresco",
+        "nombre": "Quesillo Fresco",
+        "cantidad": 1,
+        "precio_unitario": 3990,
+        "subtotal": 3990
+      }
+    ],
+    "total": 3990,
+    "creado": {
+      "$date": "2026-11-27T16:29:27.445Z"
+    },
+    "boleta": {
+      "folio": 2,
+      "neto": 3353,
+      "iva": 637,
+      "total": 3990,
+      "fecha": "2026-11-27T16:29:28.197640+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-27T16:29:28.197Z"
+    },
+    "payment_id": "6b09afe8ba22c1fd299d8915"
+  },
+  {
+    "_id": {
+      "$oid": "6b09aff1e3e54d741746377c"
+    },
+    "user_id": "6b09afc837ae18aaad202b77",
+    "estado": "ANULADO",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "quesillo-fresco",
+        "nombre": "Quesillo Fresco",
+        "cantidad": 2,
+        "precio_unitario": 3990,
+        "subtotal": 7980
+      }
+    ],
+    "total": 7980,
+    "creado": {
+      "$date": "2026-11-27T16:29:37.427Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Providencia",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56911112222"
+    },
+    "boleta": {
+      "folio": 3,
+      "neto": 6706,
+      "iva": 1274,
+      "total": 7980,
+      "fecha": "2026-11-27T16:29:37.487571+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-27T16:29:37.487Z"
+    },
+    "payment_id": "6b09aff1ba22c1fd299d8919",
+    "motivo_anulacion": "Me equivoqué de producto (prueba P07)",
+    "reembolso_pendiente": true
+  },
+  {
+    "_id": {
+      "$oid": "6b09aff5e3e54d741746377d"
+    },
+    "user_id": "6b09afc837ae18aaad202b77",
+    "estado": "EN_PREPARACION",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "crema-natural",
+        "nombre": "Queso Crema Natural",
+        "cantidad": 1,
+        "precio_unitario": 4290,
+        "subtotal": 4290
+      }
+    ],
+    "total": 4290,
+    "creado": {
+      "$date": "2026-11-27T16:29:41.147Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Providencia",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56911112222"
+    },
+    "boleta": {
+      "folio": 4,
+      "neto": 3605,
+      "iva": 685,
+      "total": 4290,
+      "fecha": "2026-11-27T16:29:41.200813+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-27T16:29:41.200Z"
+    },
+    "payment_id": "6b09aff5ba22c1fd299d891b"
+  },
+  {
+    "_id": {
+      "$oid": "6b09aff7e3e54d741746377e"
+    },
+    "user_id": "6b09afc837ae18aaad202b77",
+    "estado": "ENTREGADO",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "mantecoso-anejo",
+        "nombre": "Mantecoso Añejo",
+        "cantidad": 1,
+        "precio_unitario": 5940,
+        "subtotal": 5940
+      }
+    ],
+    "total": 5940,
+    "creado": {
+      "$date": "2026-11-27T16:29:43.835Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Providencia",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56911112222"
+    },
+    "boleta": {
+      "folio": 5,
+      "neto": 4992,
+      "iva": 948,
+      "total": 5940,
+      "fecha": "2026-11-27T16:29:43.889676+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-27T16:29:43.889Z"
+    },
+    "payment_id": "6b09aff7ba22c1fd299d891d"
+  }
+]

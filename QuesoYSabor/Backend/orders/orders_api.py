@@ -1,20 +1,23 @@
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from datetime import date, datetime, time, timedelta, timezone
 from html import escape
 from typing import List, Optional
 import asyncio
 import json
 import os
+import re
 import secrets
 import unicodedata
 
 import httpx
 import stomp
 from bson import ObjectId
-from fastapi import FastAPI, HTTPException, Header, Depends, Query
+from fastapi import FastAPI, HTTPException, Header, Depends, Query, Response
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo.errors import DuplicateKeyError
 
 # Servicio de pedidos: crea pedidos, controla sus estados y emite la boleta.
 # Los precios y el total siempre los calcula el servidor con los datos de inventory.
@@ -36,6 +39,7 @@ LOCALES_RETIRO = ["Local Providencia", "Local Nunoa", "Local Las Condes"]
 STAFF = {"admin", "despacho"}
 CAJA_WEB = "WEB-01"
 REINTENTO_AVISOS_SEG = 15
+CLAVE_IDEMPOTENCIA = re.compile(r"^[A-Za-z0-9-]{1,64}$")
 
 # Siguiente estado permitido segun la modalidad. Solo se prepara lo que ya esta pagado.
 TRANSICIONES = {
@@ -71,6 +75,7 @@ async def lifespan(app: FastAPI):
     client = AsyncIOMotorClient(leer_secreto_vault("quesoysabor/db/orders")["uri"])
     db = client[DB_NAME]
     await db.pedidos.create_index("user_id")
+    print(f"[orders][-] secretos leidos desde Vault ({VAULT_ADDR}): clave propia, inventory, clients, broker y db/orders", flush=True)
     tarea = asyncio.create_task(reenviar_avisos_pendientes())
     yield
     tarea.cancel()
@@ -80,14 +85,25 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Orders Service", lifespan=lifespan)
 
 
-def verificar_llamada(x_service_key: str = Header(default="")):
+RID = ContextVar("rid", default="-")  # identificador de la solicitud que puso el gateway
+
+
+def log(texto: str):
+    print(f"[orders][{RID.get()}] {texto}", flush=True)
+
+
+async def verificar_llamada(x_service_key: str = Header(default=""), x_request_id: str = Header(default="-")):
+    RID.set(x_request_id)
     if not secrets.compare_digest(x_service_key, SECRETOS["propia"]):
+        log("X-Service-Key invalida: no coincide con el secreto de Vault -> 403, llamada rechazada")
         raise HTTPException(status_code=403, detail="Llamada no autorizada")
+    log("X-Service-Key verificada con el secreto de Vault: llamada permitida")
 
 
 def requiere_rol(*roles):
     def revisar(x_authenticated_roles: str = Header(default="")):
         if not set(x_authenticated_roles.split(",")) & set(roles):
+            log(f"rol {x_authenticated_roles or 'sin rol'} no permitido (se requiere {', '.join(roles)}) -> 403")
             raise HTTPException(status_code=403, detail="Rol sin permiso")
     return revisar
 
@@ -151,15 +167,18 @@ def enviar_stomp(eventos: list) -> bool:
         conexion = stomp.Connection12([(STOMP_HOST, STOMP_PORT)], vhost=STOMP_VHOST, reconnect_attempts_max=1)
         conexion.connect(SECRETOS["broker"]["usuario"], SECRETOS["broker"]["clave"], wait=True)
         for evento in eventos:
+            # x-request-id viaja como cabecera para seguir la solicitud tambien en notifications
             conexion.send(
                 destination=DESTINO,
                 body=json.dumps(evento),
-                headers={"content-type": "application/json", "x-formato": "json", "persistent": "true"}
+                headers={"content-type": "application/json", "x-formato": "json", "persistent": "true",
+                         "x-request-id": RID.get()}
             )
+            log(f"STOMP SEND {DESTINO} en {STOMP_HOST}:{STOMP_PORT}: {evento['tipo']} pedido {evento['order_id']}")
         conexion.disconnect()
         return True
     except Exception as exc:
-        print(f"Aviso no enviado al broker STOMP: {type(exc).__name__}")
+        log(f"Aviso no enviado al broker STOMP: {type(exc).__name__}")
         return False
 
 
@@ -168,6 +187,7 @@ async def publicar_evento(evento: dict):
     # queda guardado en avisos_pendientes para reenviarlo cuando el broker vuelva.
     if not await asyncio.to_thread(enviar_stomp, [evento]):
         await db.avisos_pendientes.insert_one({"evento": evento, "creado": datetime.now(timezone.utc)})
+        log(f"MongoDB insert quesoysabor_orders.avisos_pendientes: {evento['tipo']} queda para reenvio")
 
 
 async def reenviar_avisos_pendientes():
@@ -177,9 +197,9 @@ async def reenviar_avisos_pendientes():
             pendientes = await db.avisos_pendientes.find().sort("creado", 1).to_list(100)
             if pendientes and await asyncio.to_thread(enviar_stomp, [p["evento"] for p in pendientes]):
                 await db.avisos_pendientes.delete_many({"_id": {"$in": [p["_id"] for p in pendientes]}})
-                print(f"Avisos pendientes reenviados: {len(pendientes)}")
+                log(f"MongoDB delete quesoysabor_orders.avisos_pendientes: {len(pendientes)} avisos reenviados")
         except Exception as exc:
-            print(f"Error al reenviar avisos pendientes: {type(exc).__name__}")
+            log(f"Error al reenviar avisos pendientes: {type(exc).__name__}")
 
 
 def datos_boleta(doc) -> dict:
@@ -190,17 +210,23 @@ def datos_boleta(doc) -> dict:
 
 
 async def llamar_servicio(url: str, clave: str, metodo: str = "GET", json_body=None):
+    log(f"llamando a {metodo} {url} (con X-Service-Key de Vault y X-Request-Id)")
     try:
         async with httpx.AsyncClient(timeout=5.0) as client:
-            return await client.request(metodo, url, json=json_body, headers={"X-Service-Key": clave})
+            resp = await client.request(metodo, url, json=json_body,
+                                        headers={"X-Service-Key": clave, "X-Request-Id": RID.get()})
     except httpx.RequestError:
+        log(f"{url} no responde -> 503")
         raise HTTPException(503, "Servicio interno no disponible, intente mas tarde")
+    log(f"respuesta de {url}: {resp.status_code}")
+    return resp
 
 
 async def buscar_pedido(order_id: str):
     if not ObjectId.is_valid(order_id):
         raise HTTPException(404, "Pedido no encontrado")
     doc = await db.pedidos.find_one({"_id": ObjectId(order_id)})
+    log(f"MongoDB find_one quesoysabor_orders.pedidos _id={order_id}: {doc['estado'] if doc else 'no existe'}")
     if not doc:
         raise HTTPException(404, "Pedido no encontrado")
     return doc
@@ -212,7 +238,24 @@ def health():
 
 
 @app.post("/orders", status_code=201, dependencies=[Depends(verificar_llamada), Depends(requiere_rol("cliente"))])
-async def crear_pedido(pedido: PedidoIn, x_authenticated_user_id: str = Header()):
+async def crear_pedido(
+    pedido: PedidoIn,
+    response: Response,
+    x_authenticated_user_id: str = Header(),
+    idempotency_key: Optional[str] = Header(default=None)
+):
+    # Si el cliente reintenta con la misma clave se devuelve el pedido ya creado, sin reservar stock otra vez
+    if idempotency_key is not None:
+        if not CLAVE_IDEMPOTENCIA.fullmatch(idempotency_key):
+            raise HTTPException(400, "Idempotency-Key invalida: de 1 a 64 caracteres A-Z, a-z, 0-9 o guion")
+        previo = await db.pedidos.find_one({"user_id": x_authenticated_user_id, "idempotency_key": idempotency_key})
+        log(f"MongoDB find_one quesoysabor_orders.pedidos por (user_id, idempotency_key): "
+            f"{'ya existe ' + str(previo['_id']) if previo else 'clave nueva'}")
+        if previo:
+            log(f"Idempotency-Key repetida: se devuelve el pedido {previo['_id']} sin crear otro ni reservar stock -> 200")
+            response.status_code = 200
+            return pedido_salida(previo)
+
     datos_entrega = {}
     if pedido.modalidad == "DESPACHO":
         resp = await llamar_servicio(f"{CLIENTS_URL}/internal/clients/{x_authenticated_user_id}", SECRETOS["clients"])
@@ -229,10 +272,8 @@ async def crear_pedido(pedido: PedidoIn, x_authenticated_user_id: str = Header()
         raise HTTPException(400, f"Local de retiro invalido, opciones: {LOCALES_RETIRO}")
 
     # inventory descuenta el stock y devuelve los precios oficiales
-    resp = await llamar_servicio(
-        f"{INVENTORY_URL}/internal/reservar", SECRETOS["inventory"], "POST",
-        {"items": [linea.model_dump() for linea in pedido.items]}
-    )
+    lineas = {"items": [linea.model_dump() for linea in pedido.items]}
+    resp = await llamar_servicio(f"{INVENTORY_URL}/internal/reservar", SECRETOS["inventory"], "POST", lineas)
     if resp.status_code != 200:
         raise HTTPException(resp.status_code, resp.json().get("detail", "No se pudo reservar stock"))
     items = resp.json()["items"]
@@ -249,8 +290,21 @@ async def crear_pedido(pedido: PedidoIn, x_authenticated_user_id: str = Header()
         "creado": datetime.now(timezone.utc),
         **datos_entrega
     }
-    res = await db.pedidos.insert_one(doc)
+    if idempotency_key is not None:
+        doc["idempotency_key"] = idempotency_key
+    try:
+        res = await db.pedidos.insert_one(doc)
+    except DuplicateKeyError:
+        # Dos reintentos llegaron juntos y el otro gano: se devuelve el stock y se responde con su pedido
+        await llamar_servicio(f"{INVENTORY_URL}/internal/liberar", SECRETOS["inventory"], "POST", lineas)
+        previo = await db.pedidos.find_one({"user_id": x_authenticated_user_id, "idempotency_key": idempotency_key})
+        log(f"MongoDB insert quesoysabor_orders.pedidos rechazado por el indice unico (user_id, idempotency_key): "
+            f"se devuelve el pedido {previo['_id']} -> 200")
+        response.status_code = 200
+        return pedido_salida(previo)
     doc["_id"] = res.inserted_id
+    log(f"MongoDB insert quesoysabor_orders.pedidos: pedido {res.inserted_id} {pedido.modalidad} total {doc['total']} "
+        f"estado PENDIENTE_PAGO{' con Idempotency-Key' if idempotency_key else ''}")
     return pedido_salida(doc)
 
 
@@ -261,7 +315,9 @@ async def mis_pedidos(
     limit: int = Query(20, ge=1, le=100)
 ):
     cursor = db.pedidos.find({"user_id": x_authenticated_user_id}).sort("creado", -1).skip(skip).limit(limit)
-    return [pedido_salida(doc) async for doc in cursor]
+    pedidos = [pedido_salida(doc) async for doc in cursor]
+    log(f"MongoDB find quesoysabor_orders.pedidos del usuario autenticado: {len(pedidos)} pedidos")
+    return pedidos
 
 
 @app.get("/orders/{order_id}", dependencies=[Depends(verificar_llamada)])
@@ -274,6 +330,7 @@ async def obtener_pedido(
     staff = es_staff(x_authenticated_roles)
     # Si el pedido es de otro cliente respondemos 404 para no revelar que existe
     if not staff and doc["user_id"] != x_authenticated_user_id:
+        log(f"pedido {order_id} es de otro cliente -> 404")
         raise HTTPException(404, "Pedido no encontrado")
     return pedido_salida(doc, mostrar_cliente=staff)
 
@@ -303,6 +360,7 @@ async def anular_pedido(
         cambios["reembolso_pendiente"] = True
     # El filtro por estado evita anular dos veces si llegan dos solicitudes juntas
     res = await db.pedidos.update_one({"_id": doc["_id"], "estado": doc["estado"]}, {"$set": cambios})
+    log(f"MongoDB update quesoysabor_orders.pedidos _id={order_id}: {doc['estado']} -> ANULADO, modificados {res.modified_count}")
     if res.modified_count == 0:
         raise HTTPException(409, "El pedido cambio de estado, intente de nuevo")
     await publicar_evento({"tipo": "pedido_anulado", "order_id": order_id, "user_id": doc["user_id"]})
@@ -318,7 +376,9 @@ async def listar_pedidos(
     query = {"estado": estado} if estado else {}
     # Orden de llegada: el pedido mas antiguo primero, como pide el caso para despacho
     cursor = db.pedidos.find(query).sort("creado", 1).skip(skip).limit(limit)
-    return [pedido_salida(doc, mostrar_cliente=True) async for doc in cursor]
+    pedidos = [pedido_salida(doc, mostrar_cliente=True) async for doc in cursor]
+    log(f"MongoDB find quesoysabor_orders.pedidos filtro {query} (orden de llegada): {len(pedidos)} pedidos")
+    return pedidos
 
 
 @app.patch("/admin/orders/{order_id}/estado", dependencies=[Depends(verificar_llamada), Depends(requiere_rol("admin", "despacho"))])
@@ -326,8 +386,10 @@ async def cambiar_estado(order_id: str, cambio: EstadoIn):
     doc = await buscar_pedido(order_id)
     siguiente = TRANSICIONES[doc["modalidad"]].get(doc["estado"])
     if cambio.estado != siguiente:
+        log(f"cambio de estado rechazado: desde {doc['estado']} solo se puede pasar a {siguiente} -> 409")
         raise HTTPException(409, f"Desde {doc['estado']} solo se puede pasar a {siguiente}")
-    await db.pedidos.update_one({"_id": doc["_id"], "estado": doc["estado"]}, {"$set": {"estado": siguiente}})
+    res = await db.pedidos.update_one({"_id": doc["_id"], "estado": doc["estado"]}, {"$set": {"estado": siguiente}})
+    log(f"MongoDB update quesoysabor_orders.pedidos _id={order_id}: {doc['estado']} -> {siguiente}, modificados {res.modified_count}")
     await publicar_evento({"tipo": "cambio_estado", "order_id": order_id, "user_id": doc["user_id"], "estado": siguiente})
     return pedido_salida(await buscar_pedido(order_id), mostrar_cliente=True)
 
@@ -337,6 +399,7 @@ async def cambiar_estado(order_id: str, cambio: EstadoIn):
 async def imprimir_ordenes(estado: str = Query("PAGADO", pattern="^(PAGADO|EN_PREPARACION)$")):
     # RF13: ordenes de despacho listas para imprimir y entregar a cocina, en orden de llegada
     pedidos = await db.pedidos.find({"estado": estado}).sort("creado", 1).to_list(200)
+    log(f"MongoDB find quesoysabor_orders.pedidos estado={estado} para imprimir: {len(pedidos)} pedidos")
     bloques = []
     for n, doc in enumerate(pedidos, start=1):
         cliente = doc.get("cliente") or {}
@@ -366,6 +429,7 @@ async def caja_del_dia(fecha: Optional[date] = None):
     ventas = [{"folio": d["boleta"]["folio"], "order_id": str(d["_id"]), "total": d["total"],
                "hora": d["pagado"].strftime("%H:%M"), "estado": d["estado"]}
               async for d in db.pedidos.find(filtro).sort("pagado", 1)]
+    log(f"MongoDB find quesoysabor_orders.pedidos con boleta del {dia.isoformat()} (caja {CAJA_WEB}): {len(ventas)} ventas")
     validas = [v for v in ventas if v["estado"] != "ANULADO"]
     return {"caja": CAJA_WEB, "operada_por": "cajero virtual", "fecha": dia.isoformat(), "ventas": ventas,
             "cantidad": len(validas), "total_recaudado": sum(v["total"] for v in validas),
@@ -394,22 +458,27 @@ async def pedido_interno(order_id: str):
 async def marcar_pagado(order_id: str, pago: PagoConfirmado):
     doc = await buscar_pedido(order_id)
     if doc["estado"] == "PAGADO" and doc.get("payment_id") == pago.payment_id:
+        log(f"pedido {order_id} ya estaba pagado con el pago {pago.payment_id}: no se emite otra boleta")
         return pedido_salida(doc)
     if doc["estado"] != "PENDIENTE_PAGO":
         raise HTTPException(409, "El pedido no esta pendiente de pago")
     if pago.monto != doc["total"]:
+        log(f"monto {pago.monto} no coincide con el total {doc['total']} del pedido -> 400")
         raise HTTPException(400, "El monto pagado no coincide con el total del pedido")
     # Boleta electronica: folio correlativo e IVA incluido en el total
     contador = await db.contadores.find_one_and_update(
         {"_id": "boleta"}, {"$inc": {"valor": 1}}, upsert=True, return_document=True
     )
+    log(f"MongoDB find_one_and_update quesoysabor_orders.contadores _id=boleta: folio {contador['valor']}")
     neto = round(doc["total"] / 1.19)
     boleta = {"folio": contador["valor"], "neto": neto, "iva": doc["total"] - neto, "total": doc["total"],
               "fecha": datetime.now(timezone.utc).isoformat(), "caja": CAJA_WEB, "emitida_por": "cajero virtual"}
-    await db.pedidos.update_one(
+    res = await db.pedidos.update_one(
         {"_id": doc["_id"], "estado": "PENDIENTE_PAGO"},
         {"$set": {"estado": "PAGADO", "payment_id": pago.payment_id, "pagado": datetime.now(timezone.utc), "boleta": boleta}}
     )
+    log(f"MongoDB update quesoysabor_orders.pedidos _id={order_id}: PENDIENTE_PAGO -> PAGADO con boleta {boleta['folio']}, "
+        f"modificados {res.modified_count}")
     pagado = await buscar_pedido(order_id)
     await publicar_evento(datos_boleta(pagado))
     return pedido_salida(pagado)
@@ -426,4 +495,5 @@ async def ventas_internas():
             "total": doc["total"],
             "items": [{"product_id": i["product_id"], "nombre": i["nombre"], "cantidad": i["cantidad"], "subtotal": i["subtotal"]} for i in doc["items"]]
         })
+    log(f"MongoDB find quesoysabor_orders.pedidos pagados para reportes (sin datos del cliente): {len(ventas)} ventas")
     return ventas

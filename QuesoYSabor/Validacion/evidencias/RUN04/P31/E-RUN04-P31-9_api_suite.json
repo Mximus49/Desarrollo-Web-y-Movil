@@ -1,0 +1,29 @@
+[
+  {
+    "hora": "2026-11-27T13:31:21-03:00",
+    "proposito": "verificacion: el gateway ve orders caido",
+    "metodo": "GET",
+    "url": "https://localhost:8000/health",
+    "status": 200,
+    "x_request_id": "c67fdd3b50e3",
+    "respuesta": "{\"gateway\":\"OK\",\"servicios\":{\"auth\":\"OK\",\"inventory\":\"OK\",\"orders\":\"SIN RESPUESTA\",\"clients\":\"OK\",\"payments\":\"OK\",\"analytics\":\"OK\",\"graphql\":\"OK\"}}"
+  },
+  {
+    "hora": "2026-11-27T13:31:27-03:00",
+    "proposito": "verificacion: el gateway ve orders de vuelta",
+    "metodo": "GET",
+    "url": "https://localhost:8000/health",
+    "status": 200,
+    "x_request_id": "5bdff1dabb10",
+    "respuesta": "{\"gateway\":\"OK\",\"servicios\":{\"auth\":\"OK\",\"inventory\":\"OK\",\"orders\":\"SIN RESPUESTA\",\"clients\":\"OK\",\"payments\":\"OK\",\"analytics\":\"OK\",\"graphql\":\"OK\"}}"
+  },
+  {
+    "hora": "2026-11-27T13:31:29-03:00",
+    "proposito": "verificacion: el gateway ve orders de vuelta",
+    "metodo": "GET",
+    "url": "https://localhost:8000/health",
+    "status": 200,
+    "x_request_id": "526acad8733a",
+    "respuesta": "{\"gateway\":\"OK\",\"servicios\":{\"auth\":\"OK\",\"inventory\":\"OK\",\"orders\":\"OK\",\"clients\":\"OK\",\"payments\":\"OK\",\"analytics\":\"OK\",\"graphql\":\"OK\"}}"
+  }
+]

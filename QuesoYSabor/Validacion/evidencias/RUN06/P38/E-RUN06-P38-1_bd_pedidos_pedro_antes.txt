@@ -1,0 +1,8 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-28T14:47:49-03:00
+Base: quesoysabor_orders
+Coleccion: pedidos
+Filtro: {"user_id":"6b0b12f128cecd092234b761"}
+0 documentos
+
+[]

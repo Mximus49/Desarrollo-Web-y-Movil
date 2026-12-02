@@ -1,0 +1,39 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-27T13:30:29-03:00
+Base: quesoysabor_notifications
+Coleccion: bandeja_salida
+Filtro: {"order_id":"6b09afd5e3e54d7417463775","tipo":"pedido_pagado"}
+2 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b09afd7558f126cf58657f1"
+    },
+    "user_id": "6b09afc837ae18aaad202b77",
+    "tipo": "pedido_pagado",
+    "order_id": "6b09afd5e3e54d7417463775",
+    "asunto": "Boleta electronica N° 1 - Queso & Sabor",
+    "creado": {
+      "$date": "2026-11-27T16:29:11.213Z"
+    },
+    "texto": "Hola Ana Rojas:\n\nRecibimos el pago de tu pedido 6b09afd5e3e54d7417463775.\n\nBOLETA ELECTRONICA N° 1\nCaja WEB-01 - emitida por cajero virtual\nFecha: 2026-11-27 16:29:11 UTC\n\n  2 x Chanco Ahumado               $    8.780\n\n  Neto  $    7.378\n  IVA   $    1.402\n  Total $    8.780\n\nGracias por comprar en Queso & Sabor.",
+    "estado": "ENVIADO",
+    "message_id": "8bb42d3f255946398a28819f2c8c96b8"
+  },
+  {
+    "_id": {
+      "$oid": "6b09b024558f126cf58657fb"
+    },
+    "user_id": "6b09afc837ae18aaad202b77",
+    "tipo": "pedido_pagado",
+    "order_id": "6b09afd5e3e54d7417463775",
+    "asunto": "Boleta electronica N° 1 - Queso & Sabor",
+    "creado": {
+      "$date": "2026-11-27T16:30:28.217Z"
+    },
+    "texto": "Hola Ana Rojas:\n\nRecibimos el pago de tu pedido 6b09afd5e3e54d7417463775.\n\nBOLETA ELECTRONICA N° 1\nCaja WEB-01 - emitida por cajero virtual\nFecha: 2026-11-27 16:29:11 UTC\n\n  2 x Chanco Ahumado               $    8.780\n\n  Neto  $    7.378\n  IVA   $    1.402\n  Total $    8.780\n\nGracias por comprar en Queso & Sabor.",
+    "estado": "ENVIADO",
+    "message_id": "8cf6fe1f66f64d4faa328997c6afd6a7"
+  }
+]

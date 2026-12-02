@@ -1,0 +1,92 @@
+[
+  {
+    "hora": "2026-11-27T03:00:29-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "64494f56a0b3",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4d\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:30:28.190000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:33-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "c6240bb2b734",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4d\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:30:28.190000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:36-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products",
+    "status": 502,
+    "x_request_id": "9f8bb44781fb",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Servicio inventory no disponible\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:37-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "ffaba0f6502f",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4d\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:30:28.190000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:37-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "14801197ef58",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"errors\":[{\"message\":\"inventory no disponible\",\"locations\":[{\"line\":1,\"column\":163}],\"path\":[\"misPedidos\",0,\"lineas\",0,\"producto\"],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"exception\":{\"message\":\"inventory no disponible\"}}},{\"message\":\"inventory no disponible\",\"locations\":[{\"line\":1,\"column\":163}],\"path\":[\"misPedidos\",1,\"lineas\",0,\"producto\"],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"exception\":{\"message\":\"inventory no disponible\"}}},{\"message\":\"inventory no disponible\",\"locations\":[{\"line\":1,\"column\":163}],\"path\":[\"misPedidos\",2,\"lineas\",0,\"producto\"],\"extensions\":{\"code\":\"INTERNAL_S… [recortado, 4270 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:00:39-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "09249b4e9da5",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4d\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:30:28.190000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:39-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products",
+    "status": 200,
+    "x_request_id": "ae84d25b8472",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6490,\"oferta_pct\":0,\"precio_final\":6490,\"disponibl… [recortado, 1621 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:00:40-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "c822a1891c5c",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4d\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:30:28.190000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:40-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "56a66dba74b3",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b091c44f5b7e420e3e2090b\",\"estado\":\"ENTREGADO\",\"modalidad\":\"DESPACHO\",\"total\":5940,\"creado\":\"2026-11-27T05:59:32.041000\",\"boleta\":{\"folio\":5,\"neto\":4992,\"iva\":948,\"total\":5940},\"lineas\":[{\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"subtotal\":5940,\"producto\":{\"id\":\"mantecoso-anejo\",\"disponible\":true}}]},{\"id\":\"6b091c41f5b7e420e3e2090a\",\"estado\":\"EN_PREPARACION\",\"modalidad\":\"DESPACHO\",\"total\":4290,\"creado\":\"2026-11-27T05:59:29.153000\",\"boleta\":{\"folio\":4,\"neto\":3605,\"iva\":685,\"total\":4290},\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":1,\"subtotal\":4290,\"producto… [recortado, 2634 caracteres]"
+  }
+]

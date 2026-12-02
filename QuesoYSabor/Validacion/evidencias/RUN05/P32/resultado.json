@@ -1,0 +1,107 @@
+{
+  "run": "RUN05",
+  "prueba": "P32",
+  "flujo": "F18, F08",
+  "ca": [
+    "CA18",
+    "CA08"
+  ],
+  "escenario": "Fallo y recuperación de GraphQL",
+  "viewport": "1366x768",
+  "inicio": "2026-11-28T14:41:53-03:00",
+  "fin": "2026-11-28T14:42:06-03:00",
+  "esperado": "Mensaje comprensible sin pedidos falsos; tras levantarlo, la lista vuelve sin avisos",
+  "observado": [
+    "docker stop qys-graphql",
+    "Mis pedidos con GraphQL detenido: 502, \"No se pudieron cargar tus pedidos: Servicio graphql no disponible Código de seguimiento: 34863b31990e\"",
+    "docker start qys-graphql"
+  ],
+  "chequeos": [
+    {
+      "nombre": "el gateway ve graphql caído antes de usar la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "POST /api/graphql con GraphQL detenido responde 5xx",
+      "ok": true,
+      "detalle": "502 {\"detail\":\"Servicio graphql no disponible\"} (X-Request-Id 34863b31990e)"
+    },
+    {
+      "nombre": "mensaje comprensible con código de seguimiento y sin pedidos",
+      "ok": true,
+      "detalle": "No se pudieron cargar tus pedidos: Servicio graphql no disponible Código de seguimiento: 34863b31990e"
+    },
+    {
+      "nombre": "tras volver a levantarlo el gateway ve graphql OK",
+      "ok": true,
+      "detalle": "true"
+    },
+    {
+      "nombre": "tras levantar GraphQL la lista vuelve sin avisos",
+      "ok": true,
+      "detalle": "12 pedidos"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN05-P32-1",
+      "archivo": "RUN05/P32/E-RUN05-P32-1_pedidos_graphql_caido.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos con GraphQL detenido"
+    },
+    {
+      "id": "E-RUN05-P32-2",
+      "archivo": "RUN05/P32/E-RUN05-P32-2_pedidos_recuperado.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos después de levantar GraphQL"
+    },
+    {
+      "id": "E-RUN05-P32-3",
+      "archivo": "RUN05/P32/E-RUN05-P32-3_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN05-P32-4",
+      "archivo": "RUN05/P32/E-RUN05-P32-4_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN05-P32-5",
+      "archivo": "RUN05/P32/E-RUN05-P32-5_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "717535c85ba9",
+      "9006c804091e",
+      "b11c8d1a7b2b",
+      "dbe68dfde611",
+      "34863b31990e",
+      "acfc9edae8aa",
+      "24f94ae47895",
+      "f4440af55a7f",
+      "fdc65c01dc94"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 36,
+    "qys-auth": 15,
+    "qys-clients": 0,
+    "qys-inventory": 4,
+    "qys-orders": 2,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 7,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

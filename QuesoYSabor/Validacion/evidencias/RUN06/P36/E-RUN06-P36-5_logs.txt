@@ -1,0 +1,48 @@
+Extracto de logs de la prueba P36 (RUN06)
+Desde: 2026-11-28T14:47:37-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: adb7172001b6, 81c43fede6ee, 134ad8a90099
+Referencias de negocio usadas para encontrar ids: (ninguna)
+
+--- qys-gateway (9 lineas) ---
+[adb7172001b6] G05 GET /api/products: ruta publica, no requiere token
+[adb7172001b6] enrutando a inventory: GET https://inventory:9001/products (con X-Service-Key de Vault)
+[adb7172001b6] GET /api/products -> 200 (6 ms)
+[81c43fede6ee] G05 GET /api/products: ruta publica, no requiere token
+[81c43fede6ee] enrutando a inventory: GET https://inventory:9001/products (con X-Service-Key de Vault)
+[81c43fede6ee] GET /api/products -> 200 (5 ms)
+[134ad8a90099] G14 POST /api/orders: ruta protegida, roles permitidos ['cliente']
+[134ad8a90099] sin token Bearer -> 401
+[134ad8a90099] POST /api/orders -> 401 (1 ms)
+
+--- qys-auth (0 lineas) ---
+
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (4 lineas) ---
+[inventory][adb7172001b6] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][adb7172001b6] MongoDB find quesoysabor_inventory.productos filtro {'activo': True, 'oferta_pct': {'$gt': 0}}: 4 productos
+[inventory][81c43fede6ee] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][81c43fede6ee] MongoDB find quesoysabor_inventory.productos filtro {'activo': True}: 8 productos
+
+--- qys-orders (0 lineas) ---
+
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

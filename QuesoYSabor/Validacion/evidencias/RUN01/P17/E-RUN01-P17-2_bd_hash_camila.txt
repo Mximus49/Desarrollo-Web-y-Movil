@@ -1,0 +1,13 @@
+Consulta independiente de la pantalla
+Hora: 2026-11-27T02:59:58-03:00
+quesoysabor_auth.usuarios: solo si el hash tiene formato pbkdf2$ (el hash no se extrae)
+
+{
+  "email": "camila@correo.cl",
+  "roles": [
+    "cliente"
+  ],
+  "activo": true,
+  "hash_pbkdf2": true,
+  "hash_distinto_de_texto_plano": true
+}

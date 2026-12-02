@@ -1,0 +1,13 @@
+Consulta independiente de la pantalla
+Hora: 2026-11-28T14:40:41-03:00
+quesoysabor_auth.usuarios de marta (formato del hash, sin extraerlo)
+
+{
+  "email": "marta@correo.cl",
+  "roles": [
+    "cliente"
+  ],
+  "activo": true,
+  "hash_pbkdf2": true,
+  "hash_distinto_de_texto_plano": true
+}

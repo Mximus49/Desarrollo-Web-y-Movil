@@ -1,0 +1,52 @@
+[
+  {
+    "hora": "2026-11-27T13:30:08-03:00",
+    "sesion": "visitante",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/register",
+    "status": 201,
+    "x_request_id": "d3c3a5456ae1",
+    "solicitud": "{\"email\":\"camila@correo.cl\",\"nombre\":\"Camila Prueba\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"user_id\":\"6b09b01051e590795825a8e0\",\"email\":\"camila@correo.cl\",\"roles\":[\"cliente\"]}"
+  },
+  {
+    "hora": "2026-11-27T13:30:08-03:00",
+    "sesion": "visitante",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "7f48b6290567",
+    "solicitud": "{\"email\":\"camila@correo.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-27T13:30:08-03:00",
+    "sesion": "visitante",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "9191246eabbe",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09b01051e590795825a8e0\",\"email\":\"camila@correo.cl\",\"nombre\":\"Camila Prueba\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T17:00:08.835000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:30:09-03:00",
+    "sesion": "visitante",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/logout",
+    "status": 200,
+    "x_request_id": "d447de579abd",
+    "solicitud": null,
+    "respuesta": "{\"message\":\"Sesion finalizada\"}"
+  },
+  {
+    "hora": "2026-11-27T13:30:10-03:00",
+    "sesion": "visitante",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/register",
+    "status": 422,
+    "x_request_id": "1e385b32ed73",
+    "solicitud": "{\"email\":\"noexiste@correo.cl\",\"nombre\":\"No Existe\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"detail\":\"El correo no existe o no esta activo\"}"
+  }
+]

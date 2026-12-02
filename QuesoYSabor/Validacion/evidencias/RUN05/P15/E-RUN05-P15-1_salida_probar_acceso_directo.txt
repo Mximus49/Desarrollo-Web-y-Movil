@@ -1,0 +1,8 @@
+> .\scripts\probar_acceso_directo.ps1
+Respuesta de inventory: 403 {"detail":"Llamada no autorizada"}
+
+Log de inventory:
+
+[inventory][-] X-Service-Key invalida: no coincide con el secreto de Vault -> 403, llamada rechazada
+
+

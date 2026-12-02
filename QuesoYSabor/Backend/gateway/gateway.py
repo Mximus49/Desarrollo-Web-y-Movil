@@ -8,6 +8,7 @@ import uuid
 
 import httpx
 from fastapi import FastAPI, Depends, HTTPException, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
@@ -30,6 +31,9 @@ SERVICIOS = {
 
 if not VAULT_TOKEN:
     raise RuntimeError("VAULT_TOKEN no esta configurado")
+
+# Origenes del navegador que pueden llamar al gateway (el frontend). Vacio = ninguno.
+CORS_ORIGINS = [o for o in os.getenv("CORS_ORIGINS", "").split(",") if o]
 
 PUBLICA = None
 CUALQUIERA = ["cliente", "admin", "despacho", "dueno", "cajero"]
@@ -95,6 +99,7 @@ def leer_claves_vault():
         if response.status_code != 200:
             raise RuntimeError(f"No fue posible leer la clave de {servicio} desde Vault")
         CLAVES[servicio] = response.json()["data"]["data"]["service_key"]
+    print(f"[secret-manager] claves de servicio leidas desde Vault ({VAULT_ADDR}): {', '.join(CLAVES)}")
 
 
 @asynccontextmanager
@@ -108,6 +113,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Queso & Sabor API Gateway", lifespan=lifespan)
 security = HTTPBearer(auto_error=False)
+if CORS_ORIGINS:
+    app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+                       allow_headers=["Authorization", "Content-Type", "Idempotency-Key"], expose_headers=["X-Request-Id"])
 
 
 @app.middleware("http")
@@ -137,6 +145,12 @@ def buscar_ruta(metodo: str, path: str):
     raise HTTPException(404, "Ruta no encontrada")
 
 
+def ocultar(email: str) -> str:
+    # En los logs el correo va enmascarado: alcanza para seguir la solicitud sin exponer el dato
+    usuario, _, dominio = email.partition("@")
+    return f"{usuario[:1]}***@{dominio}"
+
+
 def revisar_limite(rid: str, clave: str):
     if rid not in LIMITES:
         return
@@ -149,19 +163,22 @@ def revisar_limite(rid: str, clave: str):
     ventana.append(ahora)
 
 
-async def introspect(token: str) -> dict:
+async def introspect(token: str, rid: str = "-") -> dict:
+    print(f"[{rid}] pidiendo validacion del token al Auth Service ({SERVICIOS['auth']}/introspect)")
     try:
         response = await http.post(
             f"{SERVICIOS['auth']}/introspect",
             json={"token": token},
-            headers={"X-Service-Key": CLAVES["auth"]},
+            headers={"X-Service-Key": CLAVES["auth"], "X-Request-Id": rid},
             timeout=5.0
         )
     except httpx.RequestError:
         raise HTTPException(502, "Error consultando Authentication Service")
     identity = response.json()
     if not identity.get("active", False):
+        print(f"[{rid}] Auth Service: token invalido o expirado -> 401")
         raise HTTPException(401, "Token invalido o expirado")
+    print(f"[{rid}] Auth Service: token valido, usuario {ocultar(identity['email'])}, roles {identity['roles']}")
     return identity
 
 
@@ -192,19 +209,27 @@ async def proxy(request: Request, credentials: HTTPAuthorizationCredentials | No
 
     # Las cabeceras de identidad se arman aqui. Las que mande el navegador se descartan
     # porque no se copia ninguna cabecera del request original salvo las listadas.
-    headers = {"X-Service-Key": CLAVES[servicio], "X-Request-Id": request.state.request_id}
+    rq = request.state.request_id
+    headers = {"X-Service-Key": CLAVES[servicio], "X-Request-Id": rq}
     identity = None
-    if roles is not PUBLICA:
+    if roles is PUBLICA:
+        print(f"[{rq}] {rid} {request.method} {request.url.path}: ruta publica, no requiere token")
+    else:
+        print(f"[{rq}] {rid} {request.method} {request.url.path}: ruta protegida, roles permitidos {roles}")
         if credentials is None:
+            print(f"[{rq}] sin token Bearer -> 401")
             raise HTTPException(401, "Bearer token requerido")
-        identity = await introspect(credentials.credentials)
+        identity = await introspect(credentials.credentials, rq)
         if not set(identity["roles"]) & set(roles):
+            print(f"[{rq}] autorizacion: el rol {identity['roles']} no tiene permiso -> 403, no se enruta")
             raise HTTPException(403, "Su rol no tiene permiso para esta operacion")
+        print(f"[{rq}] autorizacion OK")
         headers["X-Authenticated-User-Id"] = identity["user_id"]
         headers["X-Authenticated-User"] = identity["email"]
         headers["X-Authenticated-Roles"] = ",".join(identity["roles"])
 
     if rid == "G04":
+        print(f"[{rq}] respondido por el gateway con la identidad que entrego el Auth Service")
         return {k: identity[k] for k in ("user_id", "email", "nombre", "roles", "expires_at")}
 
     if rid == "G03":
@@ -214,7 +239,12 @@ async def proxy(request: Request, credentials: HTTPAuthorizationCredentials | No
         headers["Content-Type"] = request.headers["content-type"]
     if rid == "G22":
         headers["X-Firma"] = request.headers.get("x-firma", "")
+    if rid == "G14" and "idempotency-key" in request.headers:
+        # Clave del cliente para no duplicar el pedido si reintenta; orders valida su formato
+        headers["Idempotency-Key"] = request.headers["idempotency-key"]
+        print(f"[{rq}] se reenvia la cabecera Idempotency-Key a orders")
 
+    print(f"[{rq}] enrutando a {servicio}: {request.method} {SERVICIOS[servicio]}{destino} (con X-Service-Key de Vault)")
     try:
         upstream = await http.request(
             method=request.method,

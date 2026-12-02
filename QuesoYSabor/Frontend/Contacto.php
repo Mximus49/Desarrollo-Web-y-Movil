@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Queso Y Sabor - Contacto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,15 +14,17 @@
 
 <header class="topbar">
   <div class="logo">Queso Y Sabor <span>desde 1978</span></div>
-  <div class="search">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="text" placeholder="Buscar quesos, quesillos, tablas…">
+  <form class="search" action="catalogo.php" method="get" role="search">
+    <button type="submit" class="search-btn" aria-label="Buscar en el catálogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <input type="search" name="q" maxlength="100" placeholder="Buscar quesos, quesillos, tablas…" aria-label="Buscar en el catálogo">
+  </form>
+  <div class="d-flex align-items-center gap-2" id="auth-invitado">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar sesión</button>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#RegisterModal">Registrarse</button>
   </div>
-  <div class="d-flex align-items-center gap-2">
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
-      Iniciar sesión
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#RegisterModal">
-      Registrarse
+  <div class="d-none align-items-center gap-2" id="auth-usuario">
+    <span class="small" id="saludo"></span>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-logout">Cerrar sesión</button>
   </div>
 </header>
 
@@ -32,22 +35,20 @@
           <h5 class="modal-title" id="loginModalLabel">Iniciar Sesión</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <form action="#" method="POST">
+        <form id="login-form">
           <div class="modal-body">
+            <div class="alert alert-danger d-none" id="login-error" role="alert"></div>
             <div class="mb-3">
               <label for="login-email" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" autocomplete="username" required>
             </div>
             <div class="mb-3">
               <label for="login-password" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
+              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" autocomplete="current-password" required>
             </div>
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="recordarme">
-                <label class="form-check-label small" for="recordarme">Recordarme</label>
-              </div>
-              <a href="#" class="small text-decoration-none">¿Olvidaste tu contraseña?</a>
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" id="recordarme">
+              <label class="form-check-label small" for="recordarme">Recordarme</label>
             </div>
           </div>
           <div class="modal-footer">
@@ -59,36 +60,31 @@
     </div>
   </div>
 
-  <div class="modal fade" id="RegisterModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal fade" id="RegisterModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="loginModalLabel">Resgitro</h5>
+          <h5 class="modal-title" id="registerModalLabel">Registro</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <form action="#" method="POST">
+        <form id="register-form">
           <div class="modal-body">
+            <div class="alert alert-danger d-none" id="register-error" role="alert"></div>
             <div class="mb-3">
-              <label for="login-email" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <label for="reg-email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="reg-email" placeholder="nombre@ejemplo.cl" autocomplete="email" required>
             </div>
             <div class="mb-3">
-              <label for="Name" class="form-label">Nombre</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <label for="reg-nombre" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="reg-nombre" placeholder="Tu nombre" maxlength="80" autocomplete="name" required>
             </div>
             <div class="mb-3">
-              <label for="Create-Password" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
+              <label for="reg-password" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="reg-password" placeholder="Mínimo 8 caracteres, con letras y números" minlength="8" autocomplete="new-password" required>
             </div>
             <div class="mb-3">
-              <label for="Create-Password" class="form-label">Repita la contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
-            </div>
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="recordarme">
-                <label class="form-check-label small" for="recordarme">Recordarme</label>
-              </div>
+              <label for="reg-password2" class="form-label">Repita la contraseña</label>
+              <input type="password" class="form-control" id="reg-password2" placeholder="Tu contraseña" minlength="8" autocomplete="new-password" required>
             </div>
           </div>
           <div class="modal-footer">
@@ -107,6 +103,12 @@
     <li><a href="Ofertas.php">Ofertas</a></li>
     <li><a href="Locales.php">Locales</a></li>
     <li class="active"><a href="Contacto.php">Contacto</a></li>
+    <li class="d-none" data-rol="cliente"><a href="pedidos.php">Mis pedidos</a></li>
+    <li class="d-none" data-rol="cliente"><a href="perfil.php">Mi perfil</a></li>
+    <li class="d-none" data-rol="despacho admin"><a href="despacho.php">Despacho</a></li>
+    <li class="d-none" data-rol="cajero admin dueno"><a href="caja.php">Caja</a></li>
+    <li class="d-none" data-rol="admin dueno"><a href="reportes.php">Reportes</a></li>
+    <li class="d-none" data-rol="admin"><a href="admin.php">Administración</a></li>
     <li class="nav-right">
       <a href="Carrito.php">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -128,12 +130,13 @@
     <h2>Mándanos un mensaje</h2>
     <form id="contact-form" class="contact-form">
       <div class="form-grid">
-        <input type="email" placeholder="Email" required>
-        <input type="text" placeholder="Nombre" required>
-        <input type="tel" placeholder="Teléfono">
+        <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+        <input type="text" name="nombre" placeholder="Nombre" aria-label="Nombre" required>
+        <input type="tel" name="telefono" placeholder="Teléfono" aria-label="Teléfono">
       </div>
-      <textarea placeholder="Mensaje" required></textarea>
-      <button type="submit" class="btn-primary">Enviar mensaje</button>
+      <textarea name="mensaje" placeholder="Mensaje" aria-label="Mensaje" required></textarea>
+      <button type="submit" class="btn-primary">Escribir el correo</button>
+      <p class="small mt-2 mb-0" id="contacto-explicacion">Este formulario no envía nada al servidor: abre tu programa de correo con el mensaje listo para mandarlo a contacto@quesoysabor.cl.</p>
       <p class="form-note" id="form-note"></p>
     </form>
   </div>
@@ -164,6 +167,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="api.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

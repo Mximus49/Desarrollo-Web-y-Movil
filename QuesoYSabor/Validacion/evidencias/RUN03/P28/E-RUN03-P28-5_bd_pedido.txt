@@ -1,0 +1,32 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-27T13:27:22-03:00
+Base: quesoysabor_orders
+Coleccion: pedidos
+Filtro: {"_id":{"$oid":"6b09af68e4c0070c9299602d"}}
+1 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b09af68e4c0070c9299602d"
+    },
+    "user_id": "6b09aee5bf3ad1dd494b8634",
+    "estado": "ANULADO",
+    "modalidad": "RETIRO",
+    "local_retiro": "Local Providencia",
+    "items": [
+      {
+        "product_id": "crema-natural",
+        "nombre": "Queso Crema Natural",
+        "cantidad": 2,
+        "precio_unitario": 4290,
+        "subtotal": 8580
+      }
+    ],
+    "total": 8580,
+    "creado": {
+      "$date": "2026-11-27T16:27:20.325Z"
+    },
+    "motivo_anulacion": "Ya no lo voy a retirar (prueba P28)"
+  }
+]

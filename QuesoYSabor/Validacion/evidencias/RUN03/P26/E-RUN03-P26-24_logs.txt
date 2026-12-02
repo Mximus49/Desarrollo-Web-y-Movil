@@ -1,0 +1,412 @@
+Extracto de logs de la prueba P26 (RUN03)
+Desde: 2026-11-27T13:27:03-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: 9062c42f5546, cf81107222fa, 0d73cdd23a05, 1ae1ee691651, 2f3fedf3e3a6, b69e2f4fc528, 0168154aa83e, 2248451b692e, e701fb3d54d4, d69bf89ed4a6, e67cb36054d7, 36af6a977ced, e0700dab1857, 86ea5a71c5d2, 0585e1ea0b94, 55f1dbdd9e7f, 4b61ee28aac9, 422093f1c248, d4bac9dea8da, e5b2daceb0c5, 8ec01eaaed94, 2a17992d7f83, e72acca92331, 801f77f70679, a5d729d6f956, 22e48a761675, 769965fbbe60, 45766321dd1b, d83060e0b3a6, 07e59daac16f, 762a8ead9dd7, 487c07db8c63, e3ea22de2a85, f02c5a7bb21b, 358e88047251, ab0ef1de8205
+Referencias de negocio usadas para encontrar ids: 6b09af59e4c0070c9299602c, 6b09af5a2c476c8bbba2b441
+
+--- qys-gateway (187 lineas) ---
+[cf81107222fa] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[cf81107222fa] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[9062c42f5546] G05 GET /api/products: ruta publica, no requiere token
+[9062c42f5546] enrutando a inventory: GET https://inventory:9001/products (con X-Service-Key de Vault)
+[9062c42f5546] GET /api/products -> 200 (10 ms)
+[cf81107222fa] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[cf81107222fa] autorizacion OK
+[cf81107222fa] respondido por el gateway con la identidad que entrego el Auth Service
+[cf81107222fa] GET /api/auth/me -> 200 (13 ms)
+[0d73cdd23a05] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[0d73cdd23a05] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[0d73cdd23a05] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[0d73cdd23a05] autorizacion OK
+[0d73cdd23a05] respondido por el gateway con la identidad que entrego el Auth Service
+[0d73cdd23a05] GET /api/auth/me -> 200 (7 ms)
+[1ae1ee691651] G11 GET /api/clients/me: ruta protegida, roles permitidos ['cliente']
+[1ae1ee691651] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[1ae1ee691651] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[1ae1ee691651] autorizacion OK
+[1ae1ee691651] enrutando a clients: GET https://clients:9003/clients/me (con X-Service-Key de Vault)
+[1ae1ee691651] GET /api/clients/me -> 200 (16 ms)
+[2f3fedf3e3a6] G14 POST /api/orders: ruta protegida, roles permitidos ['cliente']
+[2f3fedf3e3a6] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[2f3fedf3e3a6] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[2f3fedf3e3a6] autorizacion OK
+[2f3fedf3e3a6] se reenvia la cabecera Idempotency-Key a orders
+[2f3fedf3e3a6] enrutando a orders: POST https://orders:9002/orders (con X-Service-Key de Vault)
+[2f3fedf3e3a6] POST /api/orders -> 201 (33 ms)
+[b69e2f4fc528] G20 POST /api/payments: ruta protegida, roles permitidos ['cliente']
+[b69e2f4fc528] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[b69e2f4fc528] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[b69e2f4fc528] autorizacion OK
+[b69e2f4fc528] enrutando a payments: POST https://payments:9004/payments (con X-Service-Key de Vault)
+[b69e2f4fc528] POST /api/payments -> 201 (26 ms)
+[f02c5a7bb21b] G22 POST /api/payments/webhook: ruta publica, no requiere token
+[f02c5a7bb21b] enrutando a payments: POST https://payments:9004/payments/webhook (con X-Service-Key de Vault)
+[f02c5a7bb21b] POST /api/payments/webhook -> 200 (31 ms)
+[0168154aa83e] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[0168154aa83e] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[0168154aa83e] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[0168154aa83e] autorizacion OK
+[0168154aa83e] respondido por el gateway con la identidad que entrego el Auth Service
+[0168154aa83e] GET /api/auth/me -> 200 (8 ms)
+[e3ea22de2a85] OPTIONS /api/orders/6b09af59e4c0070c9299602c -> 200 (0 ms)
+INFO:     172.19.0.1:37870 - "OPTIONS /api/orders/6b09af59e4c0070c9299602c HTTP/1.1" 200 OK
+[e701fb3d54d4] G24 POST /api/graphql: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[e701fb3d54d4] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[2248451b692e] G16 GET /api/orders/6b09af59e4c0070c9299602c: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho']
+[2248451b692e] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[e701fb3d54d4] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[e701fb3d54d4] autorizacion OK
+[e701fb3d54d4] enrutando a graphql: POST https://graphql:8090/graphql (con X-Service-Key de Vault)
+[2248451b692e] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[2248451b692e] autorizacion OK
+[2248451b692e] enrutando a orders: GET https://orders:9002/orders/6b09af59e4c0070c9299602c (con X-Service-Key de Vault)
+[2248451b692e] GET /api/orders/6b09af59e4c0070c9299602c -> 200 (21 ms)
+INFO:     172.19.0.1:37872 - "GET /api/orders/6b09af59e4c0070c9299602c HTTP/1.1" 200 OK
+[d69bf89ed4a6] G24 POST /api/graphql: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[d69bf89ed4a6] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[d69bf89ed4a6] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[d69bf89ed4a6] autorizacion OK
+[d69bf89ed4a6] enrutando a graphql: POST https://graphql:8090/graphql (con X-Service-Key de Vault)
+[e701fb3d54d4] POST /api/graphql -> 200 (44 ms)
+[d69bf89ed4a6] POST /api/graphql -> 200 (33 ms)
+[e67cb36054d7] G24 POST /api/graphql: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[e67cb36054d7] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[e67cb36054d7] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[e67cb36054d7] autorizacion OK
+[e67cb36054d7] enrutando a graphql: POST https://graphql:8090/graphql (con X-Service-Key de Vault)
+[e67cb36054d7] POST /api/graphql -> 200 (18 ms)
+[36af6a977ced] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[36af6a977ced] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[36af6a977ced] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[36af6a977ced] autorizacion OK
+[36af6a977ced] respondido por el gateway con la identidad que entrego el Auth Service
+[36af6a977ced] GET /api/auth/me -> 200 (8 ms)
+[e0700dab1857] G11 GET /api/clients/me: ruta protegida, roles permitidos ['cliente']
+[e0700dab1857] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[e0700dab1857] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[e0700dab1857] autorizacion OK
+[e0700dab1857] enrutando a clients: GET https://clients:9003/clients/me (con X-Service-Key de Vault)
+[e0700dab1857] GET /api/clients/me -> 200 (14 ms)
+[86ea5a71c5d2] G12 PUT /api/clients/me: ruta protegida, roles permitidos ['cliente']
+[86ea5a71c5d2] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[86ea5a71c5d2] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[86ea5a71c5d2] autorizacion OK
+[86ea5a71c5d2] enrutando a clients: PUT https://clients:9003/clients/me (con X-Service-Key de Vault)
+[86ea5a71c5d2] PUT /api/clients/me -> 200 (13 ms)
+[0585e1ea0b94] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[0585e1ea0b94] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[0585e1ea0b94] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[0585e1ea0b94] autorizacion OK
+[0585e1ea0b94] respondido por el gateway con la identidad que entrego el Auth Service
+[0585e1ea0b94] GET /api/auth/me -> 200 (6 ms)
+[55f1dbdd9e7f] G11 GET /api/clients/me: ruta protegida, roles permitidos ['cliente']
+[55f1dbdd9e7f] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[55f1dbdd9e7f] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[55f1dbdd9e7f] autorizacion OK
+[55f1dbdd9e7f] enrutando a clients: GET https://clients:9003/clients/me (con X-Service-Key de Vault)
+[55f1dbdd9e7f] GET /api/clients/me -> 200 (12 ms)
+[4b61ee28aac9] G03 POST /api/auth/logout: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[4b61ee28aac9] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[4b61ee28aac9] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[4b61ee28aac9] autorizacion OK
+[4b61ee28aac9] enrutando a auth: POST https://auth:8100/logout (con X-Service-Key de Vault)
+[4b61ee28aac9] POST /api/auth/logout -> 200 (11 ms)
+[422093f1c248] G01 POST /api/auth/login: ruta publica, no requiere token
+[422093f1c248] enrutando a auth: POST https://auth:8100/login (con X-Service-Key de Vault)
+[422093f1c248] POST /api/auth/login -> 200 (35 ms)
+[d4bac9dea8da] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[d4bac9dea8da] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[d4bac9dea8da] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[d4bac9dea8da] autorizacion OK
+[d4bac9dea8da] respondido por el gateway con la identidad que entrego el Auth Service
+[d4bac9dea8da] GET /api/auth/me -> 200 (6 ms)
+[e5b2daceb0c5] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[e5b2daceb0c5] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[e5b2daceb0c5] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[e5b2daceb0c5] autorizacion OK
+[e5b2daceb0c5] respondido por el gateway con la identidad que entrego el Auth Service
+[e5b2daceb0c5] GET /api/auth/me -> 200 (6 ms)
+[8ec01eaaed94] G11 GET /api/clients/me: ruta protegida, roles permitidos ['cliente']
+[8ec01eaaed94] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[8ec01eaaed94] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[8ec01eaaed94] autorizacion OK
+[8ec01eaaed94] enrutando a clients: GET https://clients:9003/clients/me (con X-Service-Key de Vault)
+[8ec01eaaed94] GET /api/clients/me -> 200 (13 ms)
+[2a17992d7f83] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[2a17992d7f83] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[2a17992d7f83] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[2a17992d7f83] autorizacion OK
+[2a17992d7f83] respondido por el gateway con la identidad que entrego el Auth Service
+[2a17992d7f83] GET /api/auth/me -> 200 (8 ms)
+[e72acca92331] G07 GET /api/admin/products: ruta protegida, roles permitidos ['admin', 'dueno']
+[e72acca92331] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[801f77f70679] G25 GET /api/admin/users: ruta protegida, roles permitidos ['admin']
+[801f77f70679] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[a5d729d6f956] G13 GET /api/admin/clients: ruta protegida, roles permitidos ['admin']
+[a5d729d6f956] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[e72acca92331] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[e72acca92331] autorizacion: el rol ['cliente'] no tiene permiso -> 403, no se enruta
+[e72acca92331] GET /api/admin/products -> 403 (15 ms)
+[801f77f70679] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[801f77f70679] autorizacion: el rol ['cliente'] no tiene permiso -> 403, no se enruta
+[801f77f70679] GET /api/admin/users -> 403 (19 ms)
+[a5d729d6f956] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[a5d729d6f956] autorizacion: el rol ['cliente'] no tiene permiso -> 403, no se enruta
+[a5d729d6f956] GET /api/admin/clients -> 403 (19 ms)
+[22e48a761675] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[22e48a761675] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[22e48a761675] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[22e48a761675] autorizacion OK
+[22e48a761675] respondido por el gateway con la identidad que entrego el Auth Service
+[22e48a761675] GET /api/auth/me -> 200 (8 ms)
+[769965fbbe60] G18 GET /api/admin/orders: ruta protegida, roles permitidos ['admin', 'despacho']
+[769965fbbe60] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[769965fbbe60] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[769965fbbe60] autorizacion: el rol ['cliente'] no tiene permiso -> 403, no se enruta
+[769965fbbe60] GET /api/admin/orders -> 403 (7 ms)
+[45766321dd1b] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[45766321dd1b] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[45766321dd1b] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[45766321dd1b] autorizacion OK
+[45766321dd1b] respondido por el gateway con la identidad que entrego el Auth Service
+[45766321dd1b] GET /api/auth/me -> 200 (7 ms)
+[d83060e0b3a6] G30 GET /api/admin/caja: ruta protegida, roles permitidos ['admin', 'cajero', 'dueno']
+[d83060e0b3a6] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[d83060e0b3a6] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[d83060e0b3a6] autorizacion: el rol ['cliente'] no tiene permiso -> 403, no se enruta
+[d83060e0b3a6] GET /api/admin/caja -> 403 (6 ms)
+[07e59daac16f] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[07e59daac16f] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[07e59daac16f] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[07e59daac16f] autorizacion OK
+[07e59daac16f] respondido por el gateway con la identidad que entrego el Auth Service
+[07e59daac16f] GET /api/auth/me -> 200 (6 ms)
+[762a8ead9dd7] G23 GET /api/analytics/ventas: ruta protegida, roles permitidos ['admin', 'dueno']
+[762a8ead9dd7] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[487c07db8c63] G24 POST /api/graphql: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[487c07db8c63] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[487c07db8c63] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[487c07db8c63] autorizacion OK
+[487c07db8c63] enrutando a graphql: POST https://graphql:8090/graphql (con X-Service-Key de Vault)
+[762a8ead9dd7] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[762a8ead9dd7] autorizacion: el rol ['cliente'] no tiene permiso -> 403, no se enruta
+[762a8ead9dd7] GET /api/analytics/ventas -> 403 (10 ms)
+[487c07db8c63] POST /api/graphql -> 200 (16 ms)
+
+--- qys-auth (96 lineas) ---
+[auth][cf81107222fa] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][cf81107222fa] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][cf81107222fa] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][0d73cdd23a05] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][0d73cdd23a05] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][0d73cdd23a05] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][1ae1ee691651] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][1ae1ee691651] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][1ae1ee691651] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][2f3fedf3e3a6] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][2f3fedf3e3a6] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][2f3fedf3e3a6] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][b69e2f4fc528] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][b69e2f4fc528] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][b69e2f4fc528] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][f02c5a7bb21b] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][f02c5a7bb21b] MongoDB find_one quesoysabor_auth.usuarios _id=6b09aee5bf3ad1dd494b8634 (destinatario para notifications): a***@quesoysabor.cl
+[auth][0168154aa83e] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][0168154aa83e] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][0168154aa83e] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][e701fb3d54d4] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][e701fb3d54d4] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][e701fb3d54d4] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][2248451b692e] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][2248451b692e] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][2248451b692e] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][d69bf89ed4a6] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][d69bf89ed4a6] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][d69bf89ed4a6] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][e67cb36054d7] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][e67cb36054d7] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][e67cb36054d7] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][36af6a977ced] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][36af6a977ced] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][36af6a977ced] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][e0700dab1857] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][e0700dab1857] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][e0700dab1857] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][86ea5a71c5d2] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][86ea5a71c5d2] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][86ea5a71c5d2] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][0585e1ea0b94] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][0585e1ea0b94] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][0585e1ea0b94] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][55f1dbdd9e7f] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][55f1dbdd9e7f] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][55f1dbdd9e7f] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][4b61ee28aac9] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][4b61ee28aac9] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][4b61ee28aac9] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][4b61ee28aac9] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][4b61ee28aac9] logout: MongoDB delete quesoysabor_auth.sesiones (1 sesion revocada)
+[auth][422093f1c248] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][422093f1c248] autenticacion OK a***@quesoysabor.cl roles ['cliente']: token emitido, sesion guardada en quesoysabor_auth.sesiones (solo el hash del token)
+[auth][d4bac9dea8da] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][d4bac9dea8da] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][d4bac9dea8da] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][e5b2daceb0c5] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][e5b2daceb0c5] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][e5b2daceb0c5] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][8ec01eaaed94] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][8ec01eaaed94] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][8ec01eaaed94] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][2a17992d7f83] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][2a17992d7f83] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][2a17992d7f83] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][e72acca92331] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][e72acca92331] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][e72acca92331] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][801f77f70679] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][801f77f70679] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][a5d729d6f956] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][a5d729d6f956] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][801f77f70679] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][a5d729d6f956] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][22e48a761675] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][22e48a761675] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][22e48a761675] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][769965fbbe60] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][769965fbbe60] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][769965fbbe60] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][45766321dd1b] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][45766321dd1b] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][45766321dd1b] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][d83060e0b3a6] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][d83060e0b3a6] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][d83060e0b3a6] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][07e59daac16f] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][07e59daac16f] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][07e59daac16f] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][762a8ead9dd7] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][762a8ead9dd7] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][487c07db8c63] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][487c07db8c63] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][762a8ead9dd7] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][487c07db8c63] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+
+--- qys-clients (12 lineas) ---
+[clients][1ae1ee691651] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[clients][1ae1ee691651] MongoDB find_one quesoysabor_clients.clientes _id=6b09aee5bf3ad1dd494b8634: perfil encontrado
+[clients][2f3fedf3e3a6] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[clients][2f3fedf3e3a6] MongoDB find_one quesoysabor_clients.clientes _id=6b09aee5bf3ad1dd494b8634 (datos de despacho para orders): encontrado
+[clients][e0700dab1857] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[clients][e0700dab1857] MongoDB find_one quesoysabor_clients.clientes _id=6b09aee5bf3ad1dd494b8634: perfil encontrado
+[clients][86ea5a71c5d2] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[clients][86ea5a71c5d2] MongoDB update quesoysabor_clients.clientes _id=6b09aee5bf3ad1dd494b8634: perfil actualizado (campos nombre, rut, telefono, direccion, comuna, provincia, region, fecha_nacimiento, sexo, email)
+[clients][55f1dbdd9e7f] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[clients][55f1dbdd9e7f] MongoDB find_one quesoysabor_clients.clientes _id=6b09aee5bf3ad1dd494b8634: perfil encontrado
+[clients][8ec01eaaed94] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[clients][8ec01eaaed94] MongoDB find_one quesoysabor_clients.clientes _id=6b09aee5bf3ad1dd494b8634: perfil encontrado
+
+--- qys-inventory (10 lineas) ---
+[inventory][9062c42f5546] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][9062c42f5546] MongoDB find quesoysabor_inventory.productos filtro {'activo': True}: 8 productos
+[inventory][2f3fedf3e3a6] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][2f3fedf3e3a6] MongoDB find_one_and_update quesoysabor_inventory.productos _id=chanco-ahumado: stock 31 -> 29 (reserva de 2)
+[inventory][e701fb3d54d4] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][e701fb3d54d4] MongoDB find quesoysabor_inventory.productos filtro {'activo': True, '_id': {'$in': ['chanco-ahumado', 'mantecoso-anejo', 'crema-natural', 'quesillo-fresco']}}: 4 productos
+[inventory][d69bf89ed4a6] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][d69bf89ed4a6] MongoDB find quesoysabor_inventory.productos filtro {'activo': True, '_id': {'$in': ['chanco-ahumado', 'mantecoso-anejo', 'crema-natural', 'quesillo-fresco']}}: 4 productos
+[inventory][e67cb36054d7] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][e67cb36054d7] MongoDB find quesoysabor_inventory.productos filtro {'activo': True, '_id': {'$in': ['chanco-ahumado']}}: 1 productos
+
+--- qys-orders (27 lineas) ---
+[orders][2f3fedf3e3a6] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][2f3fedf3e3a6] MongoDB find_one quesoysabor_orders.pedidos por (user_id, idempotency_key): clave nueva
+[orders][2f3fedf3e3a6] llamando a GET https://clients:9003/internal/clients/6b09aee5bf3ad1dd494b8634 (con X-Service-Key de Vault y X-Request-Id)
+[orders][2f3fedf3e3a6] respuesta de https://clients:9003/internal/clients/6b09aee5bf3ad1dd494b8634: 200
+[orders][2f3fedf3e3a6] llamando a POST https://inventory:9001/internal/reservar (con X-Service-Key de Vault y X-Request-Id)
+[orders][2f3fedf3e3a6] respuesta de https://inventory:9001/internal/reservar: 200
+[orders][2f3fedf3e3a6] MongoDB insert quesoysabor_orders.pedidos: pedido 6b09af59e4c0070c9299602c DESPACHO total 8780 estado PENDIENTE_PAGO con Idempotency-Key
+[orders][b69e2f4fc528] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][b69e2f4fc528] MongoDB find_one quesoysabor_orders.pedidos _id=6b09af59e4c0070c9299602c: PENDIENTE_PAGO
+INFO:     172.18.0.13:47580 - "GET /internal/orders/6b09af59e4c0070c9299602c HTTP/1.1" 200 OK
+[orders][f02c5a7bb21b] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][f02c5a7bb21b] MongoDB find_one quesoysabor_orders.pedidos _id=6b09af59e4c0070c9299602c: PENDIENTE_PAGO
+[orders][f02c5a7bb21b] MongoDB find_one_and_update quesoysabor_orders.contadores _id=boleta: folio 6
+[orders][f02c5a7bb21b] MongoDB update quesoysabor_orders.pedidos _id=6b09af59e4c0070c9299602c: PENDIENTE_PAGO -> PAGADO con boleta 6, modificados 1
+[orders][f02c5a7bb21b] MongoDB find_one quesoysabor_orders.pedidos _id=6b09af59e4c0070c9299602c: PAGADO
+[orders][f02c5a7bb21b] STOMP SEND /queue/pedidos en rabbitmq:61613: pedido_pagado pedido 6b09af59e4c0070c9299602c
+INFO:     172.18.0.13:47584 - "POST /internal/orders/6b09af59e4c0070c9299602c/pagado HTTP/1.1" 200 OK
+[orders][2248451b692e] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][2248451b692e] MongoDB find_one quesoysabor_orders.pedidos _id=6b09af59e4c0070c9299602c: PAGADO
+INFO:     172.18.0.15:55548 - "GET /orders/6b09af59e4c0070c9299602c HTTP/1.1" 200 OK
+[orders][e701fb3d54d4] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][e701fb3d54d4] MongoDB find quesoysabor_orders.pedidos del usuario autenticado: 10 pedidos
+[orders][d69bf89ed4a6] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][d69bf89ed4a6] MongoDB find quesoysabor_orders.pedidos del usuario autenticado: 10 pedidos
+[orders][e67cb36054d7] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][e67cb36054d7] MongoDB find_one quesoysabor_orders.pedidos _id=6b09af59e4c0070c9299602c: PAGADO
+INFO:     172.18.0.7:57412 - "GET /orders/6b09af59e4c0070c9299602c HTTP/1.1" 200 OK
+
+--- qys-payments (13 lineas) ---
+[payments][b69e2f4fc528] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[payments][b69e2f4fc528] llamando a orders: GET https://orders:9002/internal/orders/6b09af59e4c0070c9299602c (con X-Service-Key de Vault y X-Request-Id)
+[payments][b69e2f4fc528] respuesta de orders: 200
+[payments][b69e2f4fc528] MongoDB find_one quesoysabor_payments.pagos pendiente del pedido 6b09af59e4c0070c9299602c: no hay
+[payments][b69e2f4fc528] MongoDB insert quesoysabor_payments.pagos: pago 6b09af5a2c476c8bbba2b441 del pedido 6b09af59e4c0070c9299602c por 8780 (monto tomado de orders) estado PENDIENTE
+[payments][f02c5a7bb21b] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[payments][f02c5a7bb21b] aviso de la pasarela: firma HMAC-SHA256 verificada con webhook_secret de Vault
+[payments][f02c5a7bb21b] aviso 92d9a7f7-1851-429a-b7fd-1c075dca203b: pago 6b09af5a2c476c8bbba2b441 APROBADO por 8780
+[payments][f02c5a7bb21b] MongoDB find_one quesoysabor_payments.pagos _id=6b09af5a2c476c8bbba2b441: PENDIENTE
+[payments][f02c5a7bb21b] MongoDB insert quesoysabor_payments.eventos_pasarela: evento 92d9a7f7-1851-429a-b7fd-1c075dca203b registrado
+[payments][f02c5a7bb21b] llamando a orders: POST https://orders:9002/internal/orders/6b09af59e4c0070c9299602c/pagado (con X-Service-Key de Vault y X-Request-Id)
+[payments][f02c5a7bb21b] respuesta de orders: 200
+[payments][f02c5a7bb21b] MongoDB update quesoysabor_payments.pagos _id=6b09af5a2c476c8bbba2b441: PENDIENTE -> APROBADO
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (24 lineas) ---
+[graphql][e701fb3d54d4] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[graphql][e701fb3d54d4] operacion query MisPedidos: campos misPedidos, roles [cliente]
+[graphql][e701fb3d54d4] llamando a orders: GET https://orders:9002/orders/mine?limit=20 (con X-Service-Key de Vault y X-Request-Id)
+[graphql][e701fb3d54d4] respuesta de orders: 200
+[graphql][e701fb3d54d4] llamando a inventory: GET https://inventory:9001/products?ids=chanco-ahumado%2Cmantecoso-anejo%2Ccrema-natural%2Cquesillo-fresco (con X-Service-Key de Vault y X-Request-Id)
+[graphql][d69bf89ed4a6] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[graphql][e701fb3d54d4] respuesta de inventory: 200
+[graphql][e701fb3d54d4] respuesta completa; subsistemas consultados: orders, inventory
+[graphql][d69bf89ed4a6] operacion query MisPedidos: campos misPedidos, roles [cliente]
+[graphql][d69bf89ed4a6] llamando a orders: GET https://orders:9002/orders/mine?limit=20 (con X-Service-Key de Vault y X-Request-Id)
+[graphql][d69bf89ed4a6] respuesta de orders: 200
+[graphql][d69bf89ed4a6] llamando a inventory: GET https://inventory:9001/products?ids=chanco-ahumado%2Cmantecoso-anejo%2Ccrema-natural%2Cquesillo-fresco (con X-Service-Key de Vault y X-Request-Id)
+[graphql][d69bf89ed4a6] respuesta de inventory: 200
+[graphql][d69bf89ed4a6] respuesta completa; subsistemas consultados: orders, inventory
+[graphql][e67cb36054d7] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[graphql][e67cb36054d7] operacion query Detalle: campos resumenPedido, roles [cliente]
+[graphql][e67cb36054d7] llamando a orders: GET https://orders:9002/orders/6b09af59e4c0070c9299602c (con X-Service-Key de Vault y X-Request-Id)
+[graphql][e67cb36054d7] respuesta de orders: 200
+[graphql][e67cb36054d7] llamando a inventory: GET https://inventory:9001/products?ids=chanco-ahumado (con X-Service-Key de Vault y X-Request-Id)
+[graphql][e67cb36054d7] respuesta de inventory: 200
+[graphql][e67cb36054d7] respuesta completa; subsistemas consultados: orders, inventory
+[graphql][487c07db8c63] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[graphql][487c07db8c63] operacion query Panel: campos panelAdmin, roles [cliente]
+[graphql][487c07db8c63] respuesta con errores parciales (1); subsistemas consultados: ninguno; panelAdmin: No autorizado
+
+--- qys-notifications (8 lineas) ---
+[notifications][f02c5a7bb21b] mensaje STOMP recibido de /queue/pedidos (message-id T_notificaciones@@session-rbNHzQCZfTIbLWGgo56Vjg@@12)
+[notifications][f02c5a7bb21b] evento pedido_pagado del pedido 6b09af59e4c0070c9299602c
+[notifications][f02c5a7bb21b] llamando a auth: GET https://auth:8100/internal/users/6b09aee5bf3ad1dd494b8634 (con X-Service-Key de Vault y X-Request-Id)
+[notifications][f02c5a7bb21b] respuesta de auth: 200
+[notifications][f02c5a7bb21b] enviando correo por la API de mensajeria: POST https://mensajeria:8300/v1/enviar para a***@quesoysabor.cl
+[notifications][f02c5a7bb21b] [CORREO ENVIADO] pedido_pagado pedido 6b09af59e4c0070c9299602c a a***@quesoysabor.cl, asunto 'Boleta electronica N° 6 - Queso & Sabor', message_id b1607634279944b3bd820ecb245db958 (b1607634279944b3bd820ecb245db958.eml en mensajeria/enviados)
+[notifications][f02c5a7bb21b] MongoDB insert quesoysabor_notifications.bandeja_salida: envio registrado con estado ENVIADO
+[notifications][f02c5a7bb21b] ACK enviado al broker: mensaje procesado
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (7 lineas) ---
+[pasarela][358e88047251] pagina de pago: pago 6b09af5a2c476c8bbba2b441, pedido 6b09af59e4c0070c9299602c, monto 8780
+[pasarela][358e88047251] GET /pagar -> 200
+INFO:     172.19.0.1:57884 - "GET /pagar?payment_id=6b09af5a2c476c8bbba2b441&monto=8780&order_id=6b09af59e4c0070c9299602c&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php HTTP/1.1" 200 OK
+[pasarela][ab0ef1de8205] aviso armado: evento 92d9a7f7-1851-429a-b7fd-1c075dca203b, pago 6b09af5a2c476c8bbba2b441, APROBADO, monto 8780; firmado con HMAC-SHA256 (webhook_secret de Vault), 1 envio(s)
+[pasarela][ab0ef1de8205] envio 1/1 POST https://gateway:8000/api/payments/webhook: respuesta 200 {"duplicado":false,"estado":"APROBADO"} (X-Request-Id del gateway f02c5a7bb21b)
+[pasarela][ab0ef1de8205] resultado APROBADO: se redirige al comprador a http://localhost:8080/pedidos.php
+[pasarela][ab0ef1de8205] POST /confirmar -> 303

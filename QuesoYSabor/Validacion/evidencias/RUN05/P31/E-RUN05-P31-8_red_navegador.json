@@ -1,0 +1,135 @@
+[
+  {
+    "hora": "2026-11-28T14:41:36-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products",
+    "status": 200,
+    "x_request_id": "3e70a443111a",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6490,\"oferta_pct\":0,\"precio_final\":6490,\"disponibl… [recortado, 1621 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:41:37-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "d5c64afb91e0",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:11:19.622000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:41:37-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "a06c2fbce560",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:11:19.622000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:41:37-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "898ef167b81e",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56955556666\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-28T14:41:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 502,
+    "x_request_id": "49d5fa0da281",
+    "solicitud": "{\"items\":[{\"product_id\":\"reserva-cabra\",\"cantidad\":1}],\"modalidad\":\"RETIRO\",\"local_retiro\":\"Local Providencia\"}",
+    "idempotency_key": "b2cb29d6-8fe9-4709-88a4-802c642777e1",
+    "respuesta": "{\"detail\":\"Servicio orders no disponible\"}"
+  },
+  {
+    "hora": "2026-11-28T14:41:49-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "f6c004a09133",
+    "solicitud": "{\"items\":[{\"product_id\":\"reserva-cabra\",\"cantidad\":1}],\"modalidad\":\"RETIRO\",\"local_retiro\":\"Local Providencia\"}",
+    "idempotency_key": "b2cb29d6-8fe9-4709-88a4-802c642777e1",
+    "respuesta": "{\"id\":\"6b0b125d9d7a60e8b951e720\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"reserva-cabra\",\"nombre\":\"Reserva de Cabra\",\"cantidad\":1,\"precio_unitario\":7290,\"subtotal\":7290}],\"total\":7290,\"creado\":\"2026-11-28T17:41:49.049426+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  },
+  {
+    "hora": "2026-11-28T14:41:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/payments",
+    "status": 201,
+    "x_request_id": "80ceafc71a1a",
+    "solicitud": "{\"order_id\":\"6b0b125d9d7a60e8b951e720\"}",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:41:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8400/pagar?payment_id=6b0b125e222b18dfe7dca1be&monto=7290&order_id=6b0b125d9d7a60e8b951e720&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php",
+    "status": 200,
+    "x_request_id": null,
+    "solicitud": null,
+    "respuesta": "<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Pasarela de pagos simulada</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#222}\n.aviso{background:#fff3cd;border:1px solid #e0c36b;padding:8px 12px;border-radius:4px}\n.monto{font-size:2em;margin:16px 0}\nbutton{font-size:1em;padding:10px 20px;margin:8px 8px 0 0;border:0;border-radius:4px;cursor:pointer;color:#fff}\n.aprobar{background:#2e7d32}.rechazar{background:#c62828}\n</style><… [recortado, 1560 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:41:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8400/confirmar",
+    "status": 303,
+    "x_request_id": null,
+    "solicitud": "payment_id=6b0b125e222b18dfe7dca1be&monto=7290&order_id=6b0b125d9d7a60e8b951e720&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php&estado=APROBADO",
+    "location": "http://localhost:8080/pedidos.php?pago=APROBADO&order_id=6b0b125d9d7a60e8b951e720&detalle=Pago+aprobado",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:41:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "dc7cc8cb96a7",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:11:19.622000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:41:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/orders/6b0b125d9d7a60e8b951e720",
+    "status": 200,
+    "x_request_id": "bdd147756017",
+    "solicitud": null,
+    "respuesta": "{\"id\":\"6b0b125d9d7a60e8b951e720\",\"estado\":\"PAGADO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"reserva-cabra\",\"nombre\":\"Reserva de Cabra\",\"cantidad\":1,\"precio_unitario\":7290,\"subtotal\":7290}],\"total\":7290,\"creado\":\"2026-11-28T17:41:49.049000\",\"boleta\":{\"folio\":7,\"neto\":6126,\"iva\":1164,\"total\":7290,\"fecha\":\"2026-11-28T17:41:50.677279+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  },
+  {
+    "hora": "2026-11-28T14:41:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "59e93a179850",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b125d9d7a60e8b951e720\",\"estado\":\"PAGADO\",\"modalidad\":\"RETIRO\",\"total\":7290,\"creado\":\"2026-11-28T17:41:49.049000\",\"boleta\":{\"folio\":7,\"neto\":6126,\"iva\":1164,\"total\":7290},\"lineas\":[{\"nombre\":\"Reserva de Cabra\",\"cantidad\":1,\"subtotal\":7290,\"producto\":{\"id\":\"reserva-cabra\",\"disponible\":true}}]},{\"id\":\"6b0b1246a55187266d8fd345\",\"estado\":\"ANULADO\",\"modalidad\":\"RETIRO\",\"total\":8580,\"creado\":\"2026-11-28T17:41:26.079000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":2,\"subtotal\":8580,\"producto\":{\"id\":\"crema-natural\",\"disponible\":true}}]},{\"id\":\"6b0… [recortado, 3505 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:41:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "11add6687c54",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b125d9d7a60e8b951e720\",\"estado\":\"PAGADO\",\"modalidad\":\"RETIRO\",\"total\":7290,\"creado\":\"2026-11-28T17:41:49.049000\",\"boleta\":{\"folio\":7,\"neto\":6126,\"iva\":1164,\"total\":7290},\"lineas\":[{\"nombre\":\"Reserva de Cabra\",\"cantidad\":1,\"subtotal\":7290,\"producto\":{\"id\":\"reserva-cabra\",\"disponible\":true}}]},{\"id\":\"6b0b1246a55187266d8fd345\",\"estado\":\"ANULADO\",\"modalidad\":\"RETIRO\",\"total\":8580,\"creado\":\"2026-11-28T17:41:26.079000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":2,\"subtotal\":8580,\"producto\":{\"id\":\"crema-natural\",\"disponible\":true}}]},{\"id\":\"6b0… [recortado, 3505 caracteres]"
+  }
+]

@@ -1,0 +1,31 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-28T14:39:45-03:00
+Base: quesoysabor_orders
+Coleccion: pedidos
+Filtro: {"_id":{"$oid":"6b0b11dfa55187266d8fd33e"}}
+1 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b0b11dfa55187266d8fd33e"
+    },
+    "user_id": "6b0b11c300407487b5b96404",
+    "estado": "PENDIENTE_PAGO",
+    "modalidad": "RETIRO",
+    "local_retiro": "Local Providencia",
+    "items": [
+      {
+        "product_id": "quesillo-fresco",
+        "nombre": "Quesillo Fresco",
+        "cantidad": 1,
+        "precio_unitario": 3990,
+        "subtotal": 3990
+      }
+    ],
+    "total": 3990,
+    "creado": {
+      "$date": "2026-11-28T17:39:43.646Z"
+    }
+  }
+]

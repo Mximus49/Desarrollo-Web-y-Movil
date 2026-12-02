@@ -1,0 +1,121 @@
+{
+  "run": "RUN03",
+  "prueba": "P07",
+  "flujo": "F09 (RC2)",
+  "ca": [
+    "CA09"
+  ],
+  "escenario": "Éxito: anular pedido pagado",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:25:51-03:00",
+  "fin": "2026-11-27T13:25:55-03:00",
+  "esperado": "Pedido ANULADO con motivo y reembolso pendiente; stock devuelto",
+  "observado": [
+    "Precondición: pedido 6b09af0fe4c0070c92996029 PAGADO; stock de quesillo-fresco 47 -> 45 por la reserva"
+  ],
+  "chequeos": [
+    {
+      "nombre": "POST cancel responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id 138b7b6f0339)"
+    },
+    {
+      "nombre": "BD: ANULADO con motivo y reembolso pendiente",
+      "ok": true,
+      "detalle": "ANULADO, motivo \"Me equivoqué de producto (prueba P07)\", reembolso_pendiente true"
+    },
+    {
+      "nombre": "BD: stock devuelto a su valor anterior",
+      "ok": true,
+      "detalle": "47 -> 45 -> 47"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN03-P07-1",
+      "archivo": "RUN03/P07/E-RUN03-P07-1_bd_stock_quesillo_inicial.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"quesillo-fresco\"}"
+    },
+    {
+      "id": "E-RUN03-P07-2",
+      "archivo": "RUN03/P07/E-RUN03-P07-2_bd_pedido_precondicion.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09af0fe4c0070c92996029\"}}"
+    },
+    {
+      "id": "E-RUN03-P07-3",
+      "archivo": "RUN03/P07/E-RUN03-P07-3_mis_pedidos_pagado.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos con el pedido pagado y el botón Anular"
+    },
+    {
+      "id": "E-RUN03-P07-4",
+      "archivo": "RUN03/P07/E-RUN03-P07-4_pedido_anulado.png",
+      "tipo": "UI",
+      "descripcion": "Pedido anulado en Mis pedidos"
+    },
+    {
+      "id": "E-RUN03-P07-5",
+      "archivo": "RUN03/P07/E-RUN03-P07-5_bd_pedido.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09af0fe4c0070c92996029\"}}"
+    },
+    {
+      "id": "E-RUN03-P07-6",
+      "archivo": "RUN03/P07/E-RUN03-P07-6_bd_stock_quesillo_final.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"quesillo-fresco\"}"
+    },
+    {
+      "id": "E-RUN03-P07-7",
+      "archivo": "RUN03/P07/E-RUN03-P07-7_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN03-P07-8",
+      "archivo": "RUN03/P07/E-RUN03-P07-8_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    },
+    {
+      "id": "E-RUN03-P07-9",
+      "archivo": "RUN03/P07/E-RUN03-P07-9_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "2b4866ab10a6",
+      "c2b012f9b3be",
+      "091d4b9770e0",
+      "2bb7056b3d06",
+      "138b7b6f0339",
+      "7bf2901d9740",
+      "cb163c440cd5",
+      "e4ba36a38f66",
+      "59a88196fbc8"
+    ],
+    "referencias": [
+      "6b09af0fe4c0070c92996029",
+      "6b09af0f2c476c8bbba2b43b"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 42,
+    "qys-auth": 22,
+    "qys-clients": 2,
+    "qys-inventory": 8,
+    "qys-orders": 28,
+    "qys-payments": 13,
+    "qys-analytics": 0,
+    "qys-graphql": 14,
+    "qys-notifications": 16,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 4
+  }
+}

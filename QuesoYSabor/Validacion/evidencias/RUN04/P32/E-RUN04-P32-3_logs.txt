@@ -1,0 +1,91 @@
+Extracto de logs de la prueba P32 (RUN04)
+Desde: 2026-11-27T13:31:33-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: 618d20208239, d871888adff4, 61e9c77e3614, 3b5cdbcdf878, 7e7d97d0e77a, 4ced32a259cd, 8a96fa0889f7, 10b91cd21718
+Referencias de negocio usadas para encontrar ids: (ninguna)
+
+--- qys-gateway (33 lineas) ---
+[618d20208239] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[618d20208239] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[618d20208239] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[618d20208239] autorizacion OK
+[618d20208239] respondido por el gateway con la identidad que entrego el Auth Service
+[618d20208239] GET /api/auth/me -> 200 (9 ms)
+[d871888adff4] GET /health -> 200 (2034 ms)
+[61e9c77e3614] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[61e9c77e3614] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[61e9c77e3614] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[61e9c77e3614] autorizacion OK
+[61e9c77e3614] respondido por el gateway con la identidad que entrego el Auth Service
+[61e9c77e3614] GET /api/auth/me -> 200 (7 ms)
+[3b5cdbcdf878] G24 POST /api/graphql: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[3b5cdbcdf878] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[3b5cdbcdf878] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[3b5cdbcdf878] autorizacion OK
+[3b5cdbcdf878] enrutando a graphql: POST https://graphql:8090/graphql (con X-Service-Key de Vault)
+[3b5cdbcdf878] POST /api/graphql -> 502 (3835 ms)
+[7e7d97d0e77a] GET /health -> 200 (31 ms)
+[4ced32a259cd] GET /health -> 200 (24 ms)
+[8a96fa0889f7] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[8a96fa0889f7] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[8a96fa0889f7] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[8a96fa0889f7] autorizacion OK
+[8a96fa0889f7] respondido por el gateway con la identidad que entrego el Auth Service
+[8a96fa0889f7] GET /api/auth/me -> 200 (6 ms)
+[10b91cd21718] G24 POST /api/graphql: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[10b91cd21718] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[10b91cd21718] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[10b91cd21718] autorizacion OK
+[10b91cd21718] enrutando a graphql: POST https://graphql:8090/graphql (con X-Service-Key de Vault)
+[10b91cd21718] POST /api/graphql -> 200 (46 ms)
+
+--- qys-auth (15 lineas) ---
+[auth][618d20208239] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][618d20208239] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][618d20208239] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][61e9c77e3614] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][61e9c77e3614] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][61e9c77e3614] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][3b5cdbcdf878] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][3b5cdbcdf878] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][3b5cdbcdf878] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][8a96fa0889f7] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][8a96fa0889f7] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][8a96fa0889f7] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][10b91cd21718] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][10b91cd21718] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][10b91cd21718] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (2 lineas) ---
+[inventory][10b91cd21718] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][10b91cd21718] MongoDB find quesoysabor_inventory.productos filtro {'activo': True, '_id': {'$in': ['reserva-cabra', 'crema-natural', 'chanco-ahumado', 'mantecoso-anejo', 'quesillo-fresco']}}: 5 productos
+
+--- qys-orders (2 lineas) ---
+[orders][10b91cd21718] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][10b91cd21718] MongoDB find quesoysabor_orders.pedidos del usuario autenticado: 12 pedidos
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (7 lineas) ---
+[graphql][10b91cd21718] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[graphql][10b91cd21718] operacion query MisPedidos: campos misPedidos, roles [cliente]
+[graphql][10b91cd21718] llamando a orders: GET https://orders:9002/orders/mine?limit=20 (con X-Service-Key de Vault y X-Request-Id)
+[graphql][10b91cd21718] respuesta de orders: 200
+[graphql][10b91cd21718] llamando a inventory: GET https://inventory:9001/products?ids=reserva-cabra%2Ccrema-natural%2Cchanco-ahumado%2Cmantecoso-anejo%2Cquesillo-fresco (con X-Service-Key de Vault y X-Request-Id)
+[graphql][10b91cd21718] respuesta de inventory: 200
+[graphql][10b91cd21718] respuesta completa; subsistemas consultados: orders, inventory
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

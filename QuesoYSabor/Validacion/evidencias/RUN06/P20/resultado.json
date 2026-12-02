@@ -1,0 +1,110 @@
+{
+  "run": "RUN06",
+  "prueba": "P20",
+  "flujo": "F16",
+  "ca": [
+    "CA16"
+  ],
+  "escenario": "Registro de cliente en el local",
+  "viewport": "1366x768",
+  "inicio": "2026-11-28T14:45:41-03:00",
+  "fin": "2026-11-28T14:45:45-03:00",
+  "esperado": "Aparece con RUT enmascarado y puede iniciar sesión",
+  "observado": [],
+  "chequeos": [
+    {
+      "nombre": "POST /api/admin/clients responde 201",
+      "ok": true,
+      "detalle": "201 (X-Request-Id 64199fa6e5c5)"
+    },
+    {
+      "nombre": "aparece en la lista con el RUT enmascarado",
+      "ok": true,
+      "detalle": "*****678-5"
+    },
+    {
+      "nombre": "BD: perfil y usuario cliente creados",
+      "ok": true,
+      "detalle": "rut 12345678-5, roles cliente"
+    },
+    {
+      "nombre": "el cliente registrado en el local inicia sesión",
+      "ok": true,
+      "detalle": ""
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN06-P20-1",
+      "archivo": "RUN06/P20/E-RUN06-P20-1_formulario_cliente.png",
+      "tipo": "UI",
+      "descripcion": "Formulario de registro de cliente en el local"
+    },
+    {
+      "id": "E-RUN06-P20-2",
+      "archivo": "RUN06/P20/E-RUN06-P20-2_cliente_en_lista.png",
+      "tipo": "UI",
+      "descripcion": "Lista de clientes con el RUT enmascarado"
+    },
+    {
+      "id": "E-RUN06-P20-3",
+      "archivo": "RUN06/P20/E-RUN06-P20-3_bd_cliente.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_clients.clientes {\"email\":\"marta@correo.cl\"}"
+    },
+    {
+      "id": "E-RUN06-P20-4",
+      "archivo": "RUN06/P20/E-RUN06-P20-4_bd_usuario.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_auth.usuarios de marta (formato del hash, sin extraerlo)"
+    },
+    {
+      "id": "E-RUN06-P20-5",
+      "archivo": "RUN06/P20/E-RUN06-P20-5_cliente_inicia_sesion.png",
+      "tipo": "UI",
+      "descripcion": "Sesión iniciada con la cuenta creada en el local"
+    },
+    {
+      "id": "E-RUN06-P20-6",
+      "archivo": "RUN06/P20/E-RUN06-P20-6_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN06-P20-7",
+      "archivo": "RUN06/P20/E-RUN06-P20-7_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "afddebee5e65",
+      "a9aeded0d481",
+      "845c574ce964",
+      "d070242c1ed5",
+      "64199fa6e5c5",
+      "e756c16d1e63",
+      "5d907aab378c",
+      "a4ccaf06e1e0",
+      "0509ca5e30b3",
+      "43f61da9e201"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 54,
+    "qys-auth": 30,
+    "qys-clients": 6,
+    "qys-inventory": 4,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

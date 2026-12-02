@@ -1,0 +1,62 @@
+[
+  {
+    "hora": "2026-11-27T13:30:31-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "1a2b7e95db4e",
+    "solicitud": "{\"email\":\"dueno@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-27T13:30:31-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "749f1c400cb3",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b7b\",\"email\":\"dueno@quesoysabor.cl\",\"nombre\":\"Dueno Queso y Sabor\",\"roles\":[\"dueno\"],\"expires_at\":\"2026-11-27T17:00:31.241000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:30:31-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "1022451075ba",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b7b\",\"email\":\"dueno@quesoysabor.cl\",\"nombre\":\"Dueno Queso y Sabor\",\"roles\":[\"dueno\"],\"expires_at\":\"2026-11-27T17:00:31.241000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:30:31-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/analytics/ventas?desde=2026-11-01&hasta=2026-11-27",
+    "status": 200,
+    "x_request_id": "636852bb9b92",
+    "solicitud": null,
+    "respuesta": "{\"pedidos_pagados\":4,\"total_vendido\":23000,\"ticket_promedio\":5750,\"ventas_por_dia\":[{\"fecha\":\"2026-11-27\",\"total\":23000}],\"productos_mas_vendidos\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"unidades\":2,\"monto\":8780},{\"product_id\":\"mantecoso-anejo\",\"nombre\":\"Mantecoso Añejo\",\"unidades\":1,\"monto\":5940},{\"product_id\":\"crema-natural\",\"nombre\":\"Queso Crema Natural\",\"unidades\":1,\"monto\":4290},{\"product_id\":\"quesillo-fresco\",\"nombre\":\"Quesillo Fresco\",\"unidades\":1,\"monto\":3990}]}"
+  },
+  {
+    "hora": "2026-11-27T13:30:31-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "222ac52fcb27",
+    "solicitud": "{\"query\":\"query Panel($limite: Int) { panelAdmin { ventas { pedidosPagados totalVendido ticketPromedio } productosBajoStock(limite: $limite) { id nombre categoria stock disponible } } }\",\"variables\":{\"limite\":5}}",
+    "respuesta": "{\"data\":{\"panelAdmin\":{\"ventas\":{\"pedidosPagados\":4,\"totalVendido\":23000,\"ticketPromedio\":5750},\"productosBajoStock\":[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"stock\":3,\"disponible\":true}]}}}"
+  },
+  {
+    "hora": "2026-11-27T13:30:32-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/analytics/ventas?desde=2026-12-31&hasta=2026-11-01",
+    "status": 400,
+    "x_request_id": "2741518299cd",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"La fecha desde es mayor que hasta\"}"
+  }
+]

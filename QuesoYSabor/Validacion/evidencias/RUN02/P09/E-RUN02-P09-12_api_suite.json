@@ -1,0 +1,33 @@
+[
+  {
+    "hora": "2026-11-27T03:02:33-03:00",
+    "proposito": "preparacion: pedido de la precondicion",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "39ae4d26a038",
+    "solicitud": "{\"items\":[{\"product_id\":\"mantecoso-anejo\",\"cantidad\":1}],\"modalidad\":\"DESPACHO\"}",
+    "respuesta": "{\"id\":\"6b091cf9ad137cc5412b4b8f\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"mantecoso-anejo\",\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"precio_unitario\":5940,\"subtotal\":5940}],\"total\":5940,\"creado\":\"2026-11-27T06:02:33.844653+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\"}"
+  },
+  {
+    "hora": "2026-11-27T03:02:33-03:00",
+    "proposito": "preparacion: iniciar el pago",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/payments",
+    "status": 201,
+    "x_request_id": "4091ff7fe7c7",
+    "solicitud": "{\"order_id\":\"6b091cf9ad137cc5412b4b8f\"}",
+    "respuesta": "{\"payment_id\":\"6b091cf9938f53c00366ebf7\",\"order_id\":\"6b091cf9ad137cc5412b4b8f\",\"monto\":5940,\"estado\":\"PENDIENTE\",\"creado\":\"2026-11-27T06:02:33.879847+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:02:33-03:00",
+    "proposito": "preparacion: confirmar en la pasarela simulada",
+    "metodo": "POST",
+    "url": "https://localhost:8400/confirmar",
+    "status": 303,
+    "x_request_id": null,
+    "solicitud": "{\"payment_id\":\"6b091cf9938f53c00366ebf7\",\"monto\":\"5940\",\"order_id\":\"6b091cf9ad137cc5412b4b8f\",\"volver\":\"http://localhost:8080/pedidos.php\",\"estado\":\"APROBADO\"}",
+    "location": "http://localhost:8080/pedidos.php?pago=APROBADO&order_id=6b091cf9ad137cc5412b4b8f&detalle=Pago+aprobado",
+    "respuesta": ""
+  }
+]

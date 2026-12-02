@@ -1,8 +1,8 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Queso Y Sabor - Catálogo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,15 +14,17 @@
 
 <header class="topbar">
   <div class="logo">Queso Y Sabor <span>desde 1978</span></div>
-  <div class="search">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="text" placeholder="Buscar quesos, quesillos, tablas…">
+  <form class="search" action="catalogo.php" method="get" role="search">
+    <button type="submit" class="search-btn" aria-label="Buscar en el catálogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <input type="search" name="q" maxlength="100" placeholder="Buscar quesos, quesillos, tablas…" aria-label="Buscar en el catálogo">
+  </form>
+  <div class="d-flex align-items-center gap-2" id="auth-invitado">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar sesión</button>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#RegisterModal">Registrarse</button>
   </div>
-  <div class="d-flex align-items-center gap-2">
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
-      Iniciar sesión
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#RegisterModal">
-      Registrarse
+  <div class="d-none align-items-center gap-2" id="auth-usuario">
+    <span class="small" id="saludo"></span>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-logout">Cerrar sesión</button>
   </div>
 </header>
 
@@ -33,22 +35,20 @@
           <h5 class="modal-title" id="loginModalLabel">Iniciar Sesión</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <form action="#" method="POST">
+        <form id="login-form">
           <div class="modal-body">
+            <div class="alert alert-danger d-none" id="login-error" role="alert"></div>
             <div class="mb-3">
               <label for="login-email" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" autocomplete="username" required>
             </div>
             <div class="mb-3">
               <label for="login-password" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
+              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" autocomplete="current-password" required>
             </div>
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="recordarme">
-                <label class="form-check-label small" for="recordarme">Recordarme</label>
-              </div>
-              <a href="#" class="small text-decoration-none">¿Olvidaste tu contraseña?</a>
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" id="recordarme">
+              <label class="form-check-label small" for="recordarme">Recordarme</label>
             </div>
           </div>
           <div class="modal-footer">
@@ -60,36 +60,31 @@
     </div>
   </div>
 
-  <div class="modal fade" id="RegisterModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal fade" id="RegisterModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="loginModalLabel">Resgitro</h5>
+          <h5 class="modal-title" id="registerModalLabel">Registro</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <form action="#" method="POST">
+        <form id="register-form">
           <div class="modal-body">
+            <div class="alert alert-danger d-none" id="register-error" role="alert"></div>
             <div class="mb-3">
-              <label for="login-email" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <label for="reg-email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="reg-email" placeholder="nombre@ejemplo.cl" autocomplete="email" required>
             </div>
             <div class="mb-3">
-              <label for="Name" class="form-label">Nombre</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <label for="reg-nombre" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="reg-nombre" placeholder="Tu nombre" maxlength="80" autocomplete="name" required>
             </div>
             <div class="mb-3">
-              <label for="Create-Password" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
+              <label for="reg-password" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="reg-password" placeholder="Mínimo 8 caracteres, con letras y números" minlength="8" autocomplete="new-password" required>
             </div>
             <div class="mb-3">
-              <label for="Create-Password" class="form-label">Repita la contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
-            </div>
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="recordarme">
-                <label class="form-check-label small" for="recordarme">Recordarme</label>
-              </div>
+              <label for="reg-password2" class="form-label">Repita la contraseña</label>
+              <input type="password" class="form-control" id="reg-password2" placeholder="Tu contraseña" minlength="8" autocomplete="new-password" required>
             </div>
           </div>
           <div class="modal-footer">
@@ -108,6 +103,12 @@
     <li><a href="Ofertas.php">Ofertas</a></li>
     <li><a href="Locales.php">Locales</a></li>
     <li><a href="Contacto.php">Contacto</a></li>
+    <li class="d-none" data-rol="cliente"><a href="pedidos.php">Mis pedidos</a></li>
+    <li class="d-none" data-rol="cliente"><a href="perfil.php">Mi perfil</a></li>
+    <li class="d-none" data-rol="despacho admin"><a href="despacho.php">Despacho</a></li>
+    <li class="d-none" data-rol="cajero admin dueno"><a href="caja.php">Caja</a></li>
+    <li class="d-none" data-rol="admin dueno"><a href="reportes.php">Reportes</a></li>
+    <li class="d-none" data-rol="admin"><a href="admin.php">Administración</a></li>
     <li class="nav-right">
       <a href="Carrito.php">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -144,82 +145,9 @@
     </form>
   </aside>
 
-  <section class="product-grid">
-
-    <div class="product-card-lg" data-category="madurado">
-      <div class="art">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#E8C471"/><circle cx="60" cy="60" r="54" fill="none" stroke="#C79A45" stroke-width="3"/><circle cx="44" cy="46" r="6" fill="#D9B15C"/><circle cx="72" cy="58" r="5" fill="#D9B15C"/><circle cx="56" cy="76" r="5.5" fill="#D9B15C"/></svg>
-      </div>
-      <h4>Mantecoso Añejo</h4>
-      <div class="price-row"><span class="price-now">$6.990</span></div>
-      <button class="btn-add" data-add-to-cart data-id="mantecoso-anejo" data-name="Mantecoso Añejo" data-price="6990">Agregar al carro</button>
-    </div>
-
-    <div class="product-card-lg" data-category="madurado">
-      <div class="art">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#B9722F"/><circle cx="60" cy="60" r="54" fill="none" stroke="#8B5E34" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D89A55"/><circle cx="60" cy="60" r="38" fill="none" stroke="#8B5E34" stroke-width="1.5"/></svg>
-      </div>
-      <h4>Chanco Ahumado</h4>
-      <div class="price-row"><span class="price-now">$5.490</span></div>
-      <button class="btn-add" data-add-to-cart data-id="chanco-ahumado" data-name="Chanco Ahumado" data-price="5490">Agregar al carro</button>
-    </div>
-
-    <div class="product-card-lg" data-category="especial">
-      <div class="art">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#F3EFE4"/><circle cx="60" cy="60" r="54" fill="none" stroke="#8B5E34" stroke-width="3"/><path d="M26 46q34 -18 68 0" stroke="#5B6B6E" stroke-width="2" fill="none" opacity="0.5"/><path d="M24 62q36 16 72 0" stroke="#5B6B6E" stroke-width="2" fill="none" opacity="0.5"/></svg>
-      </div>
-      <h4>Reserva de Cabra</h4>
-      <div class="price-row"><span class="price-now">$7.290</span></div>
-      <button class="btn-add" data-add-to-cart data-id="reserva-cabra" data-name="Reserva de Cabra" data-price="7290">Agregar al carro</button>
-    </div>
-
-    <div class="product-card-lg" data-category="fresco">
-      <div class="art">
-        <svg viewBox="0 0 120 120"><rect x="30" y="34" width="60" height="52" rx="26" fill="#FBF6E8"/><rect x="30" y="34" width="60" height="52" rx="26" fill="none" stroke="#D9CBA3" stroke-width="2"/><ellipse cx="60" cy="34" rx="30" ry="10" fill="#FFFDF6"/></svg>
-      </div>
-      <h4>Quesillo Fresco</h4>
-      <div class="price-row"><span class="price-now">$3.990</span></div>
-      <button class="btn-add" data-add-to-cart data-id="quesillo-fresco" data-name="Quesillo Fresco" data-price="3990">Agregar al carro</button>
-    </div>
-
-    <div class="product-card-lg" data-category="fresco">
-      <div class="art">
-        <svg viewBox="0 0 120 120"><rect x="34" y="42" width="52" height="44" rx="6" fill="#FFFFFF" stroke="#D9CBA3" stroke-width="2"/><rect x="30" y="34" width="60" height="12" rx="4" fill="#C0923C"/><text x="60" y="68" text-anchor="middle" font-family="Fraunces, serif" font-size="12" fill="#8B5E34">crema</text></svg>
-      </div>
-      <h4>Queso Crema Natural</h4>
-      <div class="price-row"><span class="price-now">$4.290</span></div>
-      <button class="btn-add" data-add-to-cart data-id="crema-natural" data-name="Queso Crema Natural" data-price="4290">Agregar al carro</button>
-    </div>
-
-    <div class="product-card-lg" data-category="madurado">
-      <div class="art">
-        <svg viewBox="0 0 120 120"><path d="M30 90 L90 30 L100 96 Z" fill="#F1D38C"/><path d="M30 90 L90 30 L100 96 Z" fill="none" stroke="#8B5E34" stroke-width="3"/><path d="M40 84 q30 -30 55 -46" stroke="#C79A45" stroke-width="2" fill="none" stroke-dasharray="2 5"/></svg>
-      </div>
-      <h4>Manchego Reserva</h4>
-      <div class="price-row"><span class="price-now">$8.900</span></div>
-      <button class="btn-add" data-add-to-cart data-id="manchego-reserva" data-name="Manchego Reserva" data-price="8900">Agregar al carro</button>
-    </div>
-
-    <div class="product-card-lg" data-category="especial">
-      <div class="art">
-        <svg viewBox="0 0 120 120"><path d="M28 92 L92 34 L104 96 Z" fill="#F3EFE4"/><path d="M28 92 L92 34 L104 96 Z" fill="none" stroke="#8B5E34" stroke-width="3"/><g stroke="#5B6B6E" stroke-width="1.6" opacity="0.6"><path d="M46 86 q18 8 8 -26"/><path d="M64 78 q16 12 4 -34"/><path d="M80 70 q12 18 -2 -40"/></g></svg>
-      </div>
-      <h4>Azul Andino</h4>
-      <div class="price-row"><span class="price-now">$9.490</span></div>
-      <button class="btn-add" data-add-to-cart data-id="azul-andino" data-name="Azul Andino" data-price="9490">Agregar al carro</button>
-    </div>
-
-    <div class="product-card-lg" data-category="especial">
-      <div class="art">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#EFE4C1"/><circle cx="60" cy="60" r="54" fill="none" stroke="#8B5E34" stroke-width="3"/><g fill="#6B8E4E"><circle cx="42" cy="46" r="3"/><circle cx="58" cy="38" r="2.5"/><circle cx="76" cy="50" r="3"/><circle cx="50" cy="66" r="2.5"/><circle cx="70" cy="72" r="3"/><circle cx="84" cy="60" r="2.2"/></g></svg>
-      </div>
-      <h4>Especiado a las Hierbas</h4>
-      <div class="price-row"><span class="price-now">$6.490</span></div>
-      <button class="btn-add" data-add-to-cart data-id="especiado-hierbas" data-name="Especiado a las Hierbas" data-price="6490">Agregar al carro</button>
-    </div>
-
+  <section class="product-grid" data-productos="catalogo">
+    <p class="empty-state show" id="estado-productos">Cargando productos desde el inventario…</p>
     <p class="empty-state" id="empty-state">No hay productos que coincidan con los filtros seleccionados.</p>
-
   </section>
 </div>
 
@@ -248,6 +176,8 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="api.js"></script>
 <script src="app.js"></script>
+<script src="productos.js"></script>
 </body>
 </html>

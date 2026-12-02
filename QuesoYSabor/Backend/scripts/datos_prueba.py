@@ -14,6 +14,9 @@ from pymongo import MongoClient
 
 VAULT_ADDR = os.getenv("VAULT_ADDR", "https://127.0.0.1:8200").rstrip("/")
 VAULT_TOKEN = os.getenv("VAULT_TOKEN")
+# En Windows MongoDB queda en 127.0.0.1:27018; dentro de Docker (modulo) es mongo:27017
+MONGO_HOST = os.getenv("MONGO_HOST", "127.0.0.1")
+MONGO_PORT = int(os.getenv("MONGO_PORT", "27018"))
 
 PRODUCTOS = [
     ("mantecoso-anejo", "Mantecoso Añejo", "madurado", 6990, 15, 40),
@@ -49,7 +52,7 @@ def main():
     r = httpx.get(f"{VAULT_ADDR}/v1/secret/data/quesoysabor/mongo-admin", headers={"X-Vault-Token": VAULT_TOKEN}, timeout=5.0)
     r.raise_for_status()
     admin = r.json()["data"]["data"]
-    client = MongoClient("127.0.0.1", 27018, username=admin["usuario"], password=admin["clave"],
+    client = MongoClient(MONGO_HOST, MONGO_PORT, username=admin["usuario"], password=admin["clave"],
                          authSource="admin", serverSelectionTimeoutMS=5000)
 
     productos = client["quesoysabor_inventory"]["productos"]

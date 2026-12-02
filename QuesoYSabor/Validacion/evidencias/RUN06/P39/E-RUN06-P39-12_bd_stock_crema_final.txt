@@ -1,0 +1,19 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-28T14:48:06-03:00
+Base: quesoysabor_inventory
+Coleccion: productos
+Filtro: {"_id":"crema-natural"}
+1 documentos
+
+[
+  {
+    "_id": "crema-natural",
+    "activo": true,
+    "categoria": "fresco",
+    "descripcion": "Queso Crema Natural artesanal de Queso & Sabor",
+    "nombre": "Queso Crema Natural",
+    "oferta_pct": 0,
+    "precio": 4290,
+    "stock": 29
+  }
+]

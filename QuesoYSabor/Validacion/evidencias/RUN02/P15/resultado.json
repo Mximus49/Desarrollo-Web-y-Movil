@@ -1,0 +1,67 @@
+{
+  "run": "RUN02",
+  "prueba": "P15",
+  "flujo": "F17 (RC3)",
+  "ca": [
+    "CA17"
+  ],
+  "escenario": "Acceso directo al backend",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T03:02:54-03:00",
+  "fin": "2026-11-27T03:02:56-03:00",
+  "esperado": "403 de inventory y línea de rechazo en su log",
+  "observado": [
+    "Respuesta de inventory: 403 {\"detail\":\"Llamada no autorizada\"}\n\nLog de inventory:\n\r\n[inventory][-] X-Service-Key invalida: no coincide con el secreto de Vault -> 403, llamada rechazada"
+  ],
+  "chequeos": [
+    {
+      "nombre": "inventory responde 403 a la llamada sin X-Service-Key",
+      "ok": true,
+      "detalle": "Respuesta de inventory: 403 {\"detail\":\"Llamada no autorizada\"}"
+    },
+    {
+      "nombre": "línea de rechazo en el log de inventory durante la prueba",
+      "ok": true,
+      "detalle": "[inventory][-] X-Service-Key invalida: no coincide con el secreto de Vault -> 403, llamada rechazada"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN02-P15-1",
+      "archivo": "RUN02/P15/E-RUN02-P15-1_salida_probar_acceso_directo.txt",
+      "tipo": "LOG",
+      "descripcion": "Salida del script de acceso directo a inventory"
+    },
+    {
+      "id": "E-RUN02-P15-2",
+      "archivo": "RUN02/P15/E-RUN02-P15-2_log_inventory_rechazo.txt",
+      "tipo": "LOG",
+      "descripcion": "Líneas de rechazo en el log de inventory durante la prueba"
+    },
+    {
+      "id": "E-RUN02-P15-3",
+      "archivo": "RUN02/P15/E-RUN02-P15-3_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 0,
+    "qys-auth": 0,
+    "qys-clients": 0,
+    "qys-inventory": 0,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

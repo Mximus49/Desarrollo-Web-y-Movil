@@ -1,0 +1,49 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-28T14:40:04-03:00
+Base: quesoysabor_orders
+Coleccion: pedidos
+Filtro: {"_id":{"$oid":"6b0b11f2a55187266d8fd343"}}
+1 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b0b11f2a55187266d8fd343"
+    },
+    "user_id": "6b0b11c300407487b5b96404",
+    "estado": "EN_REPARTO",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "mantecoso-anejo",
+        "nombre": "Mantecoso Añejo",
+        "cantidad": 1,
+        "precio_unitario": 5940,
+        "subtotal": 5940
+      }
+    ],
+    "total": 5940,
+    "creado": {
+      "$date": "2026-11-28T17:40:02.330Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Providencia",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56911112222"
+    },
+    "boleta": {
+      "folio": 5,
+      "neto": 4992,
+      "iva": 948,
+      "total": 5940,
+      "fecha": "2026-11-28T17:40:02.385275+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-28T17:40:02.385Z"
+    },
+    "payment_id": "6b0b11f2222b18dfe7dca1ba"
+  }
+]

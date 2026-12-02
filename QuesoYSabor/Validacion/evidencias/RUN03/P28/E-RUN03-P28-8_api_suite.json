@@ -1,0 +1,12 @@
+[
+  {
+    "hora": "2026-11-27T13:27:20-03:00",
+    "proposito": "preparacion: pedido de la precondicion",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "0f35410eb730",
+    "solicitud": "{\"items\":[{\"product_id\":\"crema-natural\",\"cantidad\":2}],\"modalidad\":\"RETIRO\",\"local_retiro\":\"Local Providencia\"}",
+    "respuesta": "{\"id\":\"6b09af68e4c0070c9299602d\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"crema-natural\",\"nombre\":\"Queso Crema Natural\",\"cantidad\":2,\"precio_unitario\":4290,\"subtotal\":8580}],\"total\":8580,\"creado\":\"2026-11-27T16:27:20.325311+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  }
+]

@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from datetime import date
 from typing import Literal, Optional
 import os
@@ -52,14 +53,25 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Clients Service", lifespan=lifespan)
 
 
-def verificar_llamada(x_service_key: str = Header(default="")):
+RID = ContextVar("rid", default="-")  # identificador de la solicitud que puso el gateway
+
+
+def log(texto: str):
+    print(f"[clients][{RID.get()}] {texto}", flush=True)
+
+
+async def verificar_llamada(x_service_key: str = Header(default=""), x_request_id: str = Header(default="-")):
+    RID.set(x_request_id)
     if not secrets.compare_digest(x_service_key, SERVICE_KEY):
+        log("X-Service-Key invalida: no coincide con el secreto de Vault -> 403, llamada rechazada")
         raise HTTPException(status_code=403, detail="Llamada no autorizada")
+    log("X-Service-Key verificada con el secreto de Vault: llamada permitida")
 
 
 def requiere_rol(*roles):
     def revisar(x_authenticated_roles: str = Header(default="")):
         if not set(x_authenticated_roles.split(",")) & set(roles):
+            log(f"rol {x_authenticated_roles or 'sin rol'} no permitido (se requiere {', '.join(roles)}) -> 403")
             raise HTTPException(status_code=403, detail="Rol sin permiso")
     return revisar
 
@@ -151,6 +163,8 @@ async def mi_perfil(
 ):
     # El user_id sale de la sesion verificada por el gateway, nunca de la URL
     doc = await coll.find_one({"_id": x_authenticated_user_id})
+    log(f"MongoDB find_one quesoysabor_clients.clientes _id={x_authenticated_user_id}: "
+        f"{'perfil encontrado' if doc else 'aun sin perfil'}")
     if not doc:
         return perfil_salida({"_id": x_authenticated_user_id, "email": x_authenticated_user})
     return perfil_salida(doc)
@@ -167,7 +181,9 @@ async def actualizar_perfil(
         raise HTTPException(409, "El RUT ya esta registrado por otro cliente")
     datos = datos_perfil(perfil)
     datos["email"] = x_authenticated_user
-    await coll.update_one({"_id": x_authenticated_user_id}, {"$set": datos}, upsert=True)
+    res = await coll.update_one({"_id": x_authenticated_user_id}, {"$set": datos}, upsert=True)
+    log(f"MongoDB update quesoysabor_clients.clientes _id={x_authenticated_user_id}: "
+        f"{'perfil creado' if res.upserted_id else 'perfil actualizado'} (campos {', '.join(k for k, v in datos.items() if v)})")
     return perfil_salida(await coll.find_one({"_id": x_authenticated_user_id}))
 
 
@@ -182,6 +198,7 @@ async def listar_clientes(skip: int = Query(0, ge=0), limit: int = Query(50, ge=
             "rut": enmascarar_rut(doc.get("rut")),
             "comuna": doc.get("comuna")
         })
+    log(f"MongoDB find quesoysabor_clients.clientes (RUT enmascarado): {len(clientes)} clientes")
     return clientes
 
 
@@ -203,6 +220,7 @@ async def registrar_cliente(nuevo: ClienteNuevo):
     datos = datos_perfil(nuevo)
     datos["email"] = cuenta["email"]
     await coll.update_one({"_id": cuenta["user_id"]}, {"$set": datos}, upsert=True)
+    log(f"MongoDB insert quesoysabor_clients.clientes _id={cuenta['user_id']}: cliente registrado en el local")
     return perfil_salida(await coll.find_one({"_id": cuenta["user_id"]}))
 
 
@@ -211,6 +229,8 @@ async def registrar_cliente(nuevo: ClienteNuevo):
 @app.get("/internal/clients/{user_id}", dependencies=[Depends(verificar_llamada)])
 async def cliente_interno(user_id: str):
     doc = await coll.find_one({"_id": user_id})
+    log(f"MongoDB find_one quesoysabor_clients.clientes _id={user_id} (datos de despacho para orders): "
+        f"{'encontrado' if doc else 'sin perfil'}")
     if not doc:
         raise HTTPException(404, "Cliente sin perfil")
     return {

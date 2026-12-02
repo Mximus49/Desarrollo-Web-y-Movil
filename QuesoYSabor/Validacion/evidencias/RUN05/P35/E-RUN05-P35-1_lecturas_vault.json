@@ -1,0 +1,40 @@
+Lecturas de Vault con el token propio de cada contenedor (/run/qys/token). Solo se registran el código HTTP y la ruta; el valor del secreto no sale del contenedor.
+
+[
+  {
+    "contenedor": "qys-payments",
+    "ruta": "secret/quesoysabor/pasarela",
+    "esperado": 200,
+    "codigo": 200
+  },
+  {
+    "contenedor": "qys-orders",
+    "ruta": "secret/quesoysabor/pasarela",
+    "esperado": 403,
+    "codigo": 403
+  },
+  {
+    "contenedor": "qys-inventory",
+    "ruta": "secret/quesoysabor/pasarela",
+    "esperado": 403,
+    "codigo": 403
+  },
+  {
+    "contenedor": "qys-payments",
+    "ruta": "secret/quesoysabor/payments",
+    "esperado": 200,
+    "codigo": 200
+  },
+  {
+    "contenedor": "qys-orders",
+    "ruta": "secret/quesoysabor/orders",
+    "esperado": 200,
+    "codigo": 200
+  },
+  {
+    "contenedor": "qys-inventory",
+    "ruta": "secret/quesoysabor/inventory",
+    "esperado": 200,
+    "codigo": 200
+  }
+]

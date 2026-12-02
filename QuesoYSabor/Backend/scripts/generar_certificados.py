@@ -15,6 +15,10 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import NameOID, ExtendedKeyUsageOID
 
 CERTS = Path(__file__).resolve().parent.parent / "certs"
+# Nombres de los contenedores de docker-compose.sistema.yml: dentro de la red de Docker
+# los servicios se llaman por estos nombres, asi que el certificado tambien debe cubrirlos.
+CONTENEDORES = ["gateway", "auth", "inventory", "clients", "mensajeria", "orders", "payments",
+                "analytics", "graphql", "notifications"]
 
 
 def guardar_clave(clave, ruta: Path):
@@ -54,8 +58,9 @@ def main():
                 .subject_name(nombre("localhost")).issuer_name(ca.subject)
                 .public_key(clave_srv.public_key()).serial_number(x509.random_serial_number())
                 .not_valid_before(ahora - timedelta(minutes=5)).not_valid_after(ahora + timedelta(days=90))
-                .add_extension(x509.SubjectAlternativeName([
-                    x509.DNSName("localhost"), x509.IPAddress(ip_address("127.0.0.1"))]), critical=False)
+                .add_extension(x509.SubjectAlternativeName(
+                    [x509.DNSName("localhost"), x509.IPAddress(ip_address("127.0.0.1"))]
+                    + [x509.DNSName(n) for n in CONTENEDORES]), critical=False)
                 .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]), critical=False)
                 .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
                 .sign(clave_ca, hashes.SHA256()))

@@ -1,0 +1,44 @@
+Extracto de logs de la prueba P33 (RUN04)
+Desde: 2026-11-27T13:31:47-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: 72f5d0409adf, f464043784dc, 747839d0b57a
+Referencias de negocio usadas para encontrar ids: (ninguna)
+
+--- qys-gateway (7 lineas) ---
+[72f5d0409adf] G05 GET /api/products: ruta publica, no requiere token
+[72f5d0409adf] enrutando a inventory: GET https://inventory:9001/products (con X-Service-Key de Vault)
+[72f5d0409adf] GET /api/products -> 502 (10003 ms)
+[f464043784dc] GET /health -> 200 (35 ms)
+[747839d0b57a] G05 GET /api/products: ruta publica, no requiere token
+[747839d0b57a] enrutando a inventory: GET https://inventory:9001/products (con X-Service-Key de Vault)
+[747839d0b57a] GET /api/products -> 200 (6 ms)
+
+--- qys-auth (0 lineas) ---
+
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (2 lineas) ---
+[inventory][747839d0b57a] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][747839d0b57a] MongoDB find quesoysabor_inventory.productos filtro {'activo': True}: 8 productos
+
+--- qys-orders (0 lineas) ---
+
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

@@ -1,0 +1,103 @@
+{
+  "run": "RUN06",
+  "prueba": "P33",
+  "flujo": "F18, F01",
+  "ca": [
+    "CA18",
+    "CA01"
+  ],
+  "escenario": "Respuesta demorada controlada de inventory",
+  "viewport": "1366x768",
+  "inicio": "2026-11-28T14:47:11-03:00",
+  "fin": "2026-11-28T14:47:22-03:00",
+  "esperado": "El gateway corta por tiempo y la interfaz informa que el inventario no está disponible, sin productos falsos; se registra el tiempo de corte observado. Tras reanudar, el catálogo vuelve a mostrar los productos",
+  "observado": [
+    "docker pause qys-inventory",
+    "Con inventory en pausa el gateway respondió 502 después de 10030 ms; la pantalla muestra \"No se pudo cargar el inventario: Servicio inventory no disponible Código de seguimiento: 423ca159c7d6\"",
+    "docker unpause qys-inventory",
+    "Tiempo de corte observado: 10030 ms (el gateway usa un timeout de 10 s para las llamadas a los servicios)."
+  ],
+  "chequeos": [
+    {
+      "nombre": "el gateway corta por tiempo y responde 5xx",
+      "ok": true,
+      "detalle": "502 en 10030 ms (X-Request-Id 423ca159c7d6)"
+    },
+    {
+      "nombre": "la interfaz informa que el inventario no está disponible, sin productos falsos",
+      "ok": true,
+      "detalle": "No se pudo cargar el inventario: Servicio inventory no disponible Código de seguimiento: 423ca159c7d6"
+    },
+    {
+      "nombre": "tras volver a levantarlo el gateway ve inventory OK",
+      "ok": true,
+      "detalle": "true"
+    },
+    {
+      "nombre": "tras reanudar el catálogo vuelve a mostrar los 8 productos",
+      "ok": true,
+      "detalle": "8 tarjetas"
+    },
+    {
+      "nombre": "LOG gateway: la solicitud demorada terminó en 5xx con su duración",
+      "ok": true,
+      "detalle": "[423ca159c7d6] GET /api/products -> 502 (10004 ms)"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN06-P33-1",
+      "archivo": "RUN06/P33/E-RUN06-P33-1_catalogo_inventory_en_pausa.png",
+      "tipo": "UI",
+      "descripcion": "Catálogo con inventory en pausa (respuesta demorada)"
+    },
+    {
+      "id": "E-RUN06-P33-2",
+      "archivo": "RUN06/P33/E-RUN06-P33-2_catalogo_recuperado.png",
+      "tipo": "UI",
+      "descripcion": "Catálogo después de reanudar inventory"
+    },
+    {
+      "id": "E-RUN06-P33-3",
+      "archivo": "RUN06/P33/E-RUN06-P33-3_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN06-P33-4",
+      "archivo": "RUN06/P33/E-RUN06-P33-4_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN06-P33-5",
+      "archivo": "RUN06/P33/E-RUN06-P33-5_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "76e8bd52a8d7",
+      "423ca159c7d6",
+      "9c02b31a66cd",
+      "ffebe7a37382"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 10,
+    "qys-auth": 0,
+    "qys-clients": 0,
+    "qys-inventory": 4,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

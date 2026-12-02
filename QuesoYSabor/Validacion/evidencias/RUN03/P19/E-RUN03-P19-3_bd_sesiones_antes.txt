@@ -1,0 +1,7 @@
+Consulta independiente de la pantalla
+Hora: 2026-11-27T13:26:32-03:00
+Sesiones vigentes del usuario 6b09af368ce13fc7cfe9a186 en quesoysabor_auth.sesiones (sin token_hash)
+
+{
+  "sesiones": 1
+}

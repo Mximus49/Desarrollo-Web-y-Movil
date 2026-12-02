@@ -1,0 +1,1 @@
+[inventory][-] X-Service-Key invalida: no coincide con el secreto de Vault -> 403, llamada rechazada

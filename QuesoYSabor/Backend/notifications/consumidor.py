@@ -6,6 +6,7 @@
 #
 # Uso: python consumidor.py   (con VAULT_ADDR y VAULT_TOKEN definidos)
 
+from contextvars import ContextVar
 from datetime import datetime, timezone
 import json
 import os
@@ -31,6 +32,18 @@ ASUNTOS = {
     "cambio_estado": "Tu pedido {order_id} ahora esta {estado}",
     "pedido_anulado": "Tu pedido {order_id} fue anulado",
 }
+
+
+RID = ContextVar("rid", default="-")  # identificador de la solicitud original, viene en la cabecera x-request-id
+
+
+def log(texto: str):
+    print(f"[notifications][{RID.get()}] {texto}", flush=True)
+
+
+def ocultar(email: str) -> str:
+    usuario, _, dominio = email.partition("@")
+    return f"{usuario[:1]}***@{dominio}"
 
 
 def leer_secreto_vault(ruta: str) -> dict:
@@ -66,46 +79,58 @@ class Escuchador(stomp.ConnectionListener):
         self.http = httpx.Client(timeout=10.0)
 
     def on_error(self, frame):
-        print(f"ERROR del broker: {frame.body}")
+        log(f"ERROR del broker: {frame.body}")
 
     def on_disconnected(self):
-        print("Conexion STOMP cerrada")
+        log("Conexion STOMP cerrada")
 
     def procesar(self, evento: dict):
         asunto = ASUNTOS[evento["tipo"]].format(**evento)
         # El correo no viaja en la cola: se consulta a auth solo al momento de enviar
-        r = self.http.get(f"{AUTH_URL}/internal/users/{evento['user_id']}", headers={"X-Service-Key": self.claves["auth"]})
+        log(f"llamando a auth: GET {AUTH_URL}/internal/users/{evento['user_id']} (con X-Service-Key de Vault y X-Request-Id)")
+        r = self.http.get(f"{AUTH_URL}/internal/users/{evento['user_id']}",
+                          headers={"X-Service-Key": self.claves["auth"], "X-Request-Id": RID.get()})
+        log(f"respuesta de auth: {r.status_code}")
         registro = {"user_id": evento["user_id"], "tipo": evento["tipo"], "order_id": evento["order_id"],
                     "asunto": asunto, "creado": datetime.now(timezone.utc)}
         if r.status_code == 404:
             self.coll.insert_one({**registro, "texto": "", "estado": "SIN_CORREO"})
+            log("usuario sin correo activo: MongoDB insert quesoysabor_notifications.bandeja_salida estado SIN_CORREO")
             return
         r.raise_for_status()
         usuario = r.json()
         texto = armar_texto(evento, usuario["nombre"])
+        log(f"enviando correo por la API de mensajeria: POST {MENSAJERIA_URL}/v1/enviar para {ocultar(usuario['email'])}")
         envio = self.http.post(f"{MENSAJERIA_URL}/v1/enviar",
                                json={"para": usuario["email"], "asunto": asunto, "texto": texto},
                                headers={"Authorization": f"Bearer {self.claves['mensajeria']}"})
         envio.raise_for_status()
-        self.coll.insert_one({**registro, "texto": texto, "estado": "ENVIADO", "message_id": envio.json()["message_id"]})
-        print(f"[CORREO ENVIADO] {evento['tipo']} pedido {evento['order_id']}")
+        message_id = envio.json()["message_id"]
+        log(f"[CORREO ENVIADO] {evento['tipo']} pedido {evento['order_id']} a {ocultar(usuario['email'])}, "
+            f"asunto '{asunto}', message_id {message_id} ({message_id}.eml en mensajeria/enviados)")
+        self.coll.insert_one({**registro, "texto": texto, "estado": "ENVIADO", "message_id": message_id})
+        log("MongoDB insert quesoysabor_notifications.bandeja_salida: envio registrado con estado ENVIADO")
 
     def on_message(self, frame):
         # STOMP 1.2 manda "ack"; algunos brokers solo mandan "message-id"
         ack_id = frame.headers.get("ack", frame.headers.get("message-id"))
+        RID.set(frame.headers.get("x-request-id", "-"))
+        log(f"mensaje STOMP recibido de {DESTINO} (message-id {frame.headers.get('message-id')})")
         try:
             evento = json.loads(frame.body)
             ASUNTOS[evento["tipo"]]
+            log(f"evento {evento['tipo']} del pedido {evento['order_id']}")
         except (ValueError, KeyError, TypeError):
-            print("[MENSAJE NO VALIDO] se descarta")
+            log("[MENSAJE NO VALIDO] se descarta (NACK sin reencolar)")
             self.conexion.nack(id=ack_id, requeue="false")
             return
         try:
             self.procesar(evento)
             self.conexion.ack(id=ack_id)
+            log("ACK enviado al broker: mensaje procesado")
         except (httpx.HTTPError, KeyError) as exc:
             # auth o la mensajeria no respondieron: el mensaje vuelve a la cola para reintentar
-            print(f"[REINTENTO] {evento['tipo']} pedido {evento['order_id']}: {type(exc).__name__}")
+            log(f"[REINTENTO] {evento['tipo']} pedido {evento['order_id']}: {type(exc).__name__}")
             time.sleep(ESPERA_REINTENTO)
             self.conexion.nack(id=ack_id, requeue="true")
 
@@ -116,6 +141,7 @@ def main():
     broker = leer_secreto_vault("quesoysabor/broker")
     claves = {"auth": leer_secreto_vault("quesoysabor/auth")["service_key"],
               "mensajeria": leer_secreto_vault("quesoysabor/mensajeria")["api_key"]}
+    log(f"secretos leidos desde Vault ({VAULT_ADDR}): broker, clave de auth, API key de mensajeria y db/notifications")
     coll = MongoClient(leer_secreto_vault("quesoysabor/db/notifications")["uri"])["quesoysabor_notifications"]["bandeja_salida"]
 
     try:
@@ -126,11 +152,11 @@ def main():
                 conexion.connect(broker["usuario"], broker["clave"], wait=True)
                 conexion.subscribe(destination=DESTINO, id="notificaciones",
                                    ack="client-individual", headers={"prefetch-count": "1"})
-                print(f"Escuchando {DESTINO}. Presiona Ctrl+C para salir.")
+                log(f"conectado al broker STOMP {STOMP_HOST}:{STOMP_PORT} con el usuario de Vault, escuchando {DESTINO}")
                 while conexion.is_connected():
                     time.sleep(0.5)
             except stomp.exception.ConnectFailedException:
-                print(f"Broker no disponible, reintento en {ESPERA_REINTENTO} s")
+                log(f"Broker no disponible, reintento en {ESPERA_REINTENTO} s")
             time.sleep(ESPERA_REINTENTO)
     except KeyboardInterrupt:
         print("\nDeteniendo consumidor...")

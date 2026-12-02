@@ -1,0 +1,112 @@
+[
+  {
+    "hora": "2026-11-27T13:29:55-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "4e2c6b649f52",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T16:59:50.539000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:55-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/products",
+    "status": 403,
+    "x_request_id": "2430b6414dd2",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:55-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 403,
+    "x_request_id": "3ae78e394ead",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:55-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/clients",
+    "status": 403,
+    "x_request_id": "c25a6cab4a3c",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:55-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "b8a85cb1c541",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T16:59:50.539000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:55-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=PAGADO",
+    "status": 403,
+    "x_request_id": "e34d1400ad3b",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:56-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "8d51bd4df167",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T16:59:50.539000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:56-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/caja?fecha=2026-11-27",
+    "status": 403,
+    "x_request_id": "c78c32ab1fd9",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:56-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "16adac77dee0",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T16:59:50.539000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:56-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/analytics/ventas?desde=2026-11-01&hasta=2026-11-27",
+    "status": 403,
+    "x_request_id": "78df74ffcbfd",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:56-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "3af2ad8b5a4b",
+    "solicitud": "{\"query\":\"query Panel($limite: Int) { panelAdmin { ventas { pedidosPagados totalVendido ticketPromedio } productosBajoStock(limite: $limite) { id nombre categoria stock disponible } } }\",\"variables\":{\"limite\":5}}",
+    "respuesta": "{\"errors\":[{\"message\":\"No autorizado\",\"locations\":[{\"line\":1,\"column\":29}],\"path\":[\"panelAdmin\"],\"extensions\":{\"code\":\"FORBIDDEN\"}}],\"data\":{\"panelAdmin\":null}}"
+  }
+]

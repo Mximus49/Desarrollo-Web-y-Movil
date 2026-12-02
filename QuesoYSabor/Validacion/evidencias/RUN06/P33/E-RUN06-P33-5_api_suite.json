@@ -1,0 +1,11 @@
+[
+  {
+    "hora": "2026-11-28T14:47:22-03:00",
+    "proposito": "verificacion: el gateway ve inventory de vuelta",
+    "metodo": "GET",
+    "url": "https://localhost:8000/health",
+    "status": 200,
+    "x_request_id": "9c02b31a66cd",
+    "respuesta": "{\"gateway\":\"OK\",\"servicios\":{\"auth\":\"OK\",\"inventory\":\"OK\",\"orders\":\"OK\",\"clients\":\"OK\",\"payments\":\"OK\",\"analytics\":\"OK\",\"graphql\":\"OK\"}}"
+  }
+]

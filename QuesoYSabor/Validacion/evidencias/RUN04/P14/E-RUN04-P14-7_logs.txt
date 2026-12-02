@@ -1,0 +1,72 @@
+Extracto de logs de la prueba P14 (RUN04)
+Desde: 2026-11-27T13:30:01-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: e2d49735687f, a706c272fb6a, 67b700f92c7d, 429029a2afc5
+Referencias de negocio usadas para encontrar ids: (ninguna)
+
+--- qys-gateway (22 lineas) ---
+[e2d49735687f] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[e2d49735687f] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[e2d49735687f] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[e2d49735687f] autorizacion OK
+[e2d49735687f] respondido por el gateway con la identidad que entrego el Auth Service
+[e2d49735687f] GET /api/auth/me -> 200 (9 ms)
+[a706c272fb6a] G11 GET /api/clients/me: ruta protegida, roles permitidos ['cliente']
+[a706c272fb6a] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[a706c272fb6a] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[a706c272fb6a] autorizacion OK
+[a706c272fb6a] enrutando a clients: GET https://clients:9003/clients/me (con X-Service-Key de Vault)
+[a706c272fb6a] GET /api/clients/me -> 200 (15 ms)
+[67b700f92c7d] G03 POST /api/auth/logout: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[67b700f92c7d] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[67b700f92c7d] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[67b700f92c7d] autorizacion OK
+[67b700f92c7d] enrutando a auth: POST https://auth:8100/logout (con X-Service-Key de Vault)
+[67b700f92c7d] POST /api/auth/logout -> 200 (12 ms)
+[429029a2afc5] G12 PUT /api/clients/me: ruta protegida, roles permitidos ['cliente']
+[429029a2afc5] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[429029a2afc5] Auth Service: token invalido o expirado -> 401
+[429029a2afc5] PUT /api/clients/me -> 401 (6 ms)
+
+--- qys-auth (14 lineas) ---
+[auth][e2d49735687f] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][e2d49735687f] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][e2d49735687f] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][a706c272fb6a] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][a706c272fb6a] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][a706c272fb6a] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][67b700f92c7d] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][67b700f92c7d] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][67b700f92c7d] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][67b700f92c7d] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][67b700f92c7d] logout: MongoDB delete quesoysabor_auth.sesiones (1 sesion revocada)
+[auth][429029a2afc5] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][429029a2afc5] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][429029a2afc5] introspect: token desconocido o revocado -> active=false
+
+--- qys-clients (2 lineas) ---
+[clients][a706c272fb6a] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[clients][a706c272fb6a] MongoDB find_one quesoysabor_clients.clientes _id=6b09afc837ae18aaad202b77: perfil encontrado
+
+--- qys-inventory (0 lineas) ---
+
+
+--- qys-orders (0 lineas) ---
+
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

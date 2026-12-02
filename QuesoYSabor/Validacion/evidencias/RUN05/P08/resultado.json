@@ -1,0 +1,106 @@
+{
+  "run": "RUN05",
+  "prueba": "P08",
+  "flujo": "F09 (RC2)",
+  "ca": [
+    "CA09"
+  ],
+  "escenario": "Rechazo: anular en preparación",
+  "viewport": "1366x768",
+  "inicio": "2026-11-28T14:39:59-03:00",
+  "fin": "2026-11-28T14:40:02-03:00",
+  "esperado": "409 y mensaje; pedido sin cambio",
+  "observado": [
+    "Mis pedidos: \"No se pudo anular: No se puede anular un pedido en estado EN_PREPARACION Código de seguimiento: 98e7cee196f0\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "POST cancel responde 409",
+      "ok": true,
+      "detalle": "409 {\"detail\":\"No se puede anular un pedido en estado EN_PREPARACION\"} (X-Request-Id 98e7cee196f0)"
+    },
+    {
+      "nombre": "BD: pedido sin cambio (EN_PREPARACION, sin motivo)",
+      "ok": true,
+      "detalle": "EN_PREPARACION, motivo undefined"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN05-P08-1",
+      "archivo": "RUN05/P08/E-RUN05-P08-1_mis_pedidos_antes.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos abierto con el pedido pagado (la página no se recarga)"
+    },
+    {
+      "id": "E-RUN05-P08-2",
+      "archivo": "RUN05/P08/E-RUN05-P08-2_bd_pedido_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b11efa55187266d8fd342\"}}"
+    },
+    {
+      "id": "E-RUN05-P08-3",
+      "archivo": "RUN05/P08/E-RUN05-P08-3_anular_rechazado.png",
+      "tipo": "UI",
+      "descripcion": "Mensaje de rechazo y pedido en preparación"
+    },
+    {
+      "id": "E-RUN05-P08-4",
+      "archivo": "RUN05/P08/E-RUN05-P08-4_bd_pedido_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b11efa55187266d8fd342\"}}"
+    },
+    {
+      "id": "E-RUN05-P08-5",
+      "archivo": "RUN05/P08/E-RUN05-P08-5_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN05-P08-6",
+      "archivo": "RUN05/P08/E-RUN05-P08-6_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    },
+    {
+      "id": "E-RUN05-P08-7",
+      "archivo": "RUN05/P08/E-RUN05-P08-7_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "6697012ae0c9",
+      "753d44a286ab",
+      "acbe1b14c446",
+      "72a0c27adace",
+      "fc405a0d494b",
+      "8e623a3666de",
+      "98e7cee196f0",
+      "a2d6af1cf906",
+      "e693706c5a62",
+      "51d3b8e4c08b",
+      "8a45dc9f8859"
+    ],
+    "referencias": [
+      "6b0b11efa55187266d8fd342",
+      "6b0b11ef222b18dfe7dca1b8"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 52,
+    "qys-auth": 27,
+    "qys-clients": 2,
+    "qys-inventory": 6,
+    "qys-orders": 29,
+    "qys-payments": 13,
+    "qys-analytics": 0,
+    "qys-graphql": 14,
+    "qys-notifications": 16,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 4
+  }
+}

@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from typing import List, Optional
 import os
 import secrets
@@ -49,10 +50,20 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Inventory Service", lifespan=lifespan)
 
 
-def verificar_llamada(x_service_key: str = Header(default="")):
+RID = ContextVar("rid", default="-")  # identificador de la solicitud que puso el gateway
+
+
+def log(texto: str):
+    print(f"[inventory][{RID.get()}] {texto}", flush=True)
+
+
+async def verificar_llamada(x_service_key: str = Header(default=""), x_request_id: str = Header(default="-")):
+    RID.set(x_request_id)
     # Sin la clave del servicio nadie puede llamar directo a este backend
     if not secrets.compare_digest(x_service_key, SERVICE_KEY):
+        log("X-Service-Key invalida: no coincide con el secreto de Vault -> 403, llamada rechazada")
         raise HTTPException(status_code=403, detail="Llamada no autorizada")
+    log("X-Service-Key verificada con el secreto de Vault: llamada permitida")
 
 
 def requiere_rol(*roles):
@@ -60,6 +71,7 @@ def requiere_rol(*roles):
     # verificar_llamada ya comprobo que la llamada viene de un componente interno.
     def revisar(x_authenticated_roles: str = Header(default="")):
         if not set(x_authenticated_roles.split(",")) & set(roles):
+            log(f"rol {x_authenticated_roles or 'sin rol'} no permitido (se requiere {', '.join(roles)}) -> 403")
             raise HTTPException(status_code=403, detail="Rol sin permiso")
     return revisar
 
@@ -134,12 +146,15 @@ async def listar_productos(
         query["oferta_pct"] = {"$gt": 0}
     if ids:
         query["_id"] = {"$in": ids.split(",")[:50]}
-    return [producto_publico(doc) async for doc in coll.find(query).sort("nombre")]
+    productos = [producto_publico(doc) async for doc in coll.find(query).sort("nombre")]
+    log(f"MongoDB find quesoysabor_inventory.productos filtro {query}: {len(productos)} productos")
+    return productos
 
 
 @app.get("/products/{product_id}", dependencies=[Depends(verificar_llamada)])
 async def obtener_producto(product_id: str):
     doc = await coll.find_one({"_id": product_id, "activo": True})
+    log(f"MongoDB find_one quesoysabor_inventory.productos _id={product_id}: {'encontrado' if doc else 'no existe'}")
     if not doc:
         raise HTTPException(404, "Producto no encontrado")
     return producto_publico(doc)
@@ -150,7 +165,9 @@ async def listar_productos_admin(bajo_stock: Optional[int] = Query(None, ge=0)):
     query = {}
     if bajo_stock is not None:
         query["stock"] = {"$lte": bajo_stock}
-    return [producto_admin(doc) async for doc in coll.find(query).sort("nombre")]
+    productos = [producto_admin(doc) async for doc in coll.find(query).sort("nombre")]
+    log(f"MongoDB find quesoysabor_inventory.productos (vista admin con stock): {len(productos)} productos")
+    return productos
 
 
 @app.post("/admin/products", status_code=201, dependencies=[Depends(verificar_llamada), Depends(requiere_rol("admin"))])
@@ -160,12 +177,15 @@ async def crear_producto(producto: ProductoNuevo):
     if await coll.find_one({"_id": datos["_id"]}):
         raise HTTPException(409, "Ya existe un producto con ese id")
     await coll.insert_one(datos)
+    log(f"MongoDB insert quesoysabor_inventory.productos: {datos['_id']} creado con stock {datos['stock']}")
     return producto_admin(datos)
 
 
 @app.put("/admin/products/{product_id}", dependencies=[Depends(verificar_llamada), Depends(requiere_rol("admin"))])
 async def actualizar_producto(product_id: str, producto: ProductoIn):
     res = await coll.update_one({"_id": product_id}, {"$set": producto.model_dump()})
+    log(f"MongoDB update quesoysabor_inventory.productos _id={product_id}: precio {producto.precio}, "
+        f"stock {producto.stock}, modificados {res.modified_count}")
     if res.matched_count == 0:
         raise HTTPException(404, "Producto no encontrado")
     return producto_admin(await coll.find_one({"_id": product_id}))
@@ -175,6 +195,7 @@ async def actualizar_producto(product_id: str, producto: ProductoIn):
 async def eliminar_producto(product_id: str):
     # Baja logica: los pedidos antiguos guardan nombre y precio, asi el historial no se pierde
     res = await coll.update_one({"_id": product_id}, {"$set": {"activo": False}})
+    log(f"MongoDB update quesoysabor_inventory.productos _id={product_id}: baja logica (activo=false)")
     if res.matched_count == 0:
         raise HTTPException(404, "Producto no encontrado")
     return {"id": product_id, "activo": False}
@@ -208,6 +229,8 @@ async def reservar_stock(reserva: ReservaIn):
             "cantidad": linea.cantidad,
             "precio_unitario": precio_final(doc)
         })
+        log(f"MongoDB find_one_and_update quesoysabor_inventory.productos _id={linea.product_id}: "
+            f"stock {doc['stock']} -> {doc['stock'] - linea.cantidad} (reserva de {linea.cantidad})")
     return {"items": reservados}
 
 
@@ -215,4 +238,5 @@ async def reservar_stock(reserva: ReservaIn):
 async def liberar_stock(reserva: ReservaIn):
     for linea in reserva.items:
         await coll.update_one({"_id": linea.product_id}, {"$inc": {"stock": linea.cantidad}})
+        log(f"MongoDB update quesoysabor_inventory.productos _id={linea.product_id}: stock devuelto +{linea.cantidad}")
     return {"message": "Stock devuelto"}

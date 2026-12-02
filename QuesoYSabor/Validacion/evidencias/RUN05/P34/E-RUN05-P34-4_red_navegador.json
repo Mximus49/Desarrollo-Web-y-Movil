@@ -1,0 +1,82 @@
+[
+  {
+    "hora": "2026-11-28T14:42:18-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products?en_oferta=true",
+    "status": 200,
+    "x_request_id": "d2fae2805b2c",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"manchego-reserva\",\"nombre\":\"Manchego Reserva\",\"categoria\":\"madurado\",\"descripcion\":\"Manchego Reserva artesanal de Queso & Sabor\",\"precio\":8900,\"oferta_pct\":10,\"precio_final\":8010,\"disponible\":true},{\"id\"… [recortado, 797 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:42:18-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "6c4a5f12192d",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96408\",\"email\":\"dueno@quesoysabor.cl\",\"nombre\":\"Dueno Queso y Sabor\",\"roles\":[\"dueno\"],\"expires_at\":\"2026-11-28T18:10:49.107000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:42:24-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "1349816cb8f9",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96408\",\"email\":\"dueno@quesoysabor.cl\",\"nombre\":\"Dueno Queso y Sabor\",\"roles\":[\"dueno\"],\"expires_at\":\"2026-11-28T18:10:49.107000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:42:24-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "52308e51dda3",
+    "solicitud": "{\"query\":\"query Panel($limite: Int) { panelAdmin { ventas { pedidosPagados totalVendido ticketPromedio } productosBajoStock(limite: $limite) { id nombre categoria stock disponible } } }\",\"variables\":{\"limite\":5}}",
+    "respuesta": "{\"errors\":[{\"message\":\"analytics no disponible\",\"locations\":[{\"line\":1,\"column\":42}],\"path\":[\"panelAdmin\",\"ventas\"],\"extensions\":{\"code\":\"SERVICE_UNAVAILABLE\"}}],\"data\":{\"panelAdmin\":{\"ventas\":null,\"productosBajoStock\":[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"stock\":3,\"disponible\":true}]}}}"
+  },
+  {
+    "hora": "2026-11-28T14:42:27-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/analytics/ventas?desde=2026-11-01&hasta=2026-11-28",
+    "status": 502,
+    "x_request_id": "fb1768d48e9c",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Servicio analytics no disponible\"}"
+  },
+  {
+    "hora": "2026-11-28T14:42:30-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "26cc95970ecc",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96408\",\"email\":\"dueno@quesoysabor.cl\",\"nombre\":\"Dueno Queso y Sabor\",\"roles\":[\"dueno\"],\"expires_at\":\"2026-11-28T18:10:49.107000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:42:30-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/analytics/ventas?desde=2026-11-01&hasta=2026-11-28",
+    "status": 200,
+    "x_request_id": "3386156b6685",
+    "solicitud": null,
+    "respuesta": "{\"pedidos_pagados\":6,\"total_vendido\":39070,\"ticket_promedio\":6512,\"ventas_por_dia\":[{\"fecha\":\"2026-11-28\",\"total\":39070}],\"productos_mas_vendidos\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"unidades\":4,\"monto\":17560},{\"product_id\":\"mantecoso-anejo\",\"nombre\":\"Mantecoso Añejo\",\"unidades\":1,\"monto\":5940},{\"product_id\":\"crema-natural\",\"nombre\":\"Queso Crema Natural\",\"unidades\":1,\"monto\":4290},{\"product_id\":\"quesillo-fresco\",\"nombre\":\"Quesillo Fresco\",\"unidades\":1,\"monto\":3990},{\"product_id\":\"reserva-cabra\",\"nombre\":\"Reserva de Cabra\",\"unidades\":1,\"monto\":7290}]}"
+  },
+  {
+    "hora": "2026-11-28T14:42:30-03:00",
+    "sesion": "dueno@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "16a35defa1c1",
+    "solicitud": "{\"query\":\"query Panel($limite: Int) { panelAdmin { ventas { pedidosPagados totalVendido ticketPromedio } productosBajoStock(limite: $limite) { id nombre categoria stock disponible } } }\",\"variables\":{\"limite\":5}}",
+    "respuesta": "{\"data\":{\"panelAdmin\":{\"ventas\":{\"pedidosPagados\":6,\"totalVendido\":39070,\"ticketPromedio\":6512},\"productosBajoStock\":[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"stock\":3,\"disponible\":true}]}}}"
+  }
+]

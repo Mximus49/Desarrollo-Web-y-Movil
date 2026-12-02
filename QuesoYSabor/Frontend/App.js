@@ -88,10 +88,10 @@
 
     list.innerHTML = cart.map(function (item) {
       return (
-        '<div class="cart-item" data-id="' + item.id + '">' +
+        '<div class="cart-item" data-id="' + QYS.escapar(item.id) + '">' +
           '<div class="art">' + item.art + '</div>' +
           '<div class="info">' +
-            '<h4>' + item.name + '</h4>' +
+            '<h4>' + QYS.escapar(item.name) + '</h4>' +
             '<div class="qty-control">' +
               '<button type="button" data-action="dec" aria-label="Restar">\u2212</button>' +
               '<span>' + item.qty + '</span>' +
@@ -127,18 +127,19 @@
     if (payBtn) payBtn.disabled = total === 0;
   }
 
+  // Delegacion de eventos: tambien funciona con las tarjetas que productos.js arma despues de cargar
   function setupAddButtons() {
-    document.querySelectorAll('[data-add-to-cart]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        var card = btn.closest('.product-card-lg');
-        var art = card ? card.querySelector('.art') : null;
-        addToCart({
-          id: btn.getAttribute('data-id'),
-          name: btn.getAttribute('data-name'),
-          price: parseInt(btn.getAttribute('data-price'), 10),
-          art: art ? art.innerHTML : ''
-        });
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-add-to-cart]');
+      if (!btn) return;
+      e.preventDefault();
+      var card = btn.closest('.product-card-lg');
+      var art = card ? card.querySelector('.art') : null;
+      addToCart({
+        id: btn.getAttribute('data-id'),
+        name: btn.getAttribute('data-name'),
+        price: parseInt(btn.getAttribute('data-price'), 10),
+        art: art ? art.innerHTML : ''
       });
     });
   }
@@ -177,16 +178,32 @@
   function setupContactForm() {
     var form = document.getElementById('contact-form');
     if (!form) return;
+    // No hay servicio de contacto en el backend: se arma un correo (mailto) y lo envia el programa de correo de la persona
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var d = form.elements;
+      var cuerpo = 'Nombre: ' + d.nombre.value.trim() + '\nEmail: ' + d.email.value.trim() +
+        (d.telefono.value.trim() ? '\nTeléfono: ' + d.telefono.value.trim() : '') + '\n\n' + d.mensaje.value.trim();
+      var enlace = 'mailto:contacto@quesoysabor.cl?subject=' + encodeURIComponent('Contacto desde el sitio') +
+        '&body=' + encodeURIComponent(cuerpo);
       var note = document.getElementById('form-note');
-      form.reset();
-      if (note) {
-        note.textContent = 'Gracias, tu mensaje quedó registrado. Te contactaremos pronto.';
-        note.classList.add('show');
-      }
+      note.textContent = 'Se abrió tu programa de correo con el mensaje. El sitio no lo envía ni lo guarda; si no se abrió, ';
+      var a = document.createElement('a');
+      a.href = enlace;
+      a.id = 'contacto-mailto';
+      a.textContent = 'usa este enlace';
+      note.appendChild(a);
+      note.appendChild(document.createTextNode('.'));
+      note.classList.add('show');
+      location.href = enlace;
     });
   }
+
+  // Lo usa carrito.js para armar el pedido y vaciar el carro cuando el backend lo acepta
+  window.Carrito = {
+    leer: getCart,
+    vaciar: function () { saveCart([]); renderCart(); }
+  };
 
   document.addEventListener('DOMContentLoaded', function () {
     updateCartBadge();

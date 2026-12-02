@@ -1,0 +1,19 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-27T03:02:08-03:00
+Base: quesoysabor_inventory
+Coleccion: productos
+Filtro: {"_id":"chanco-ahumado"}
+1 documentos
+
+[
+  {
+    "_id": "chanco-ahumado",
+    "activo": true,
+    "categoria": "madurado",
+    "descripcion": "Chanco Ahumado artesanal de Queso & Sabor",
+    "nombre": "Chanco Ahumado",
+    "oferta_pct": 20,
+    "precio": 5490,
+    "stock": 33
+  }
+]

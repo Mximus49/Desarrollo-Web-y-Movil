@@ -1,0 +1,53 @@
+[
+  {
+    "hora": "2026-11-28T14:39:59-03:00",
+    "proposito": "preparacion: pedido de la precondicion",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "6697012ae0c9",
+    "solicitud": "{\"items\":[{\"product_id\":\"crema-natural\",\"cantidad\":1}],\"modalidad\":\"DESPACHO\"}",
+    "respuesta": "{\"id\":\"6b0b11efa55187266d8fd342\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"crema-natural\",\"nombre\":\"Queso Crema Natural\",\"cantidad\":1,\"precio_unitario\":4290,\"subtotal\":4290}],\"total\":4290,\"creado\":\"2026-11-28T17:39:59.631186+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:59-03:00",
+    "proposito": "preparacion: iniciar el pago",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/payments",
+    "status": 201,
+    "x_request_id": "753d44a286ab",
+    "solicitud": "{\"order_id\":\"6b0b11efa55187266d8fd342\"}",
+    "respuesta": "{\"payment_id\":\"6b0b11ef222b18dfe7dca1b8\",\"order_id\":\"6b0b11efa55187266d8fd342\",\"monto\":4290,\"estado\":\"PENDIENTE\",\"creado\":\"2026-11-28T17:39:59.658462+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:59-03:00",
+    "proposito": "preparacion: confirmar en la pasarela simulada",
+    "metodo": "POST",
+    "url": "https://localhost:8400/confirmar",
+    "status": 303,
+    "x_request_id": null,
+    "solicitud": "{\"payment_id\":\"6b0b11ef222b18dfe7dca1b8\",\"monto\":\"4290\",\"order_id\":\"6b0b11efa55187266d8fd342\",\"volver\":\"http://localhost:8080/pedidos.php\",\"estado\":\"APROBADO\"}",
+    "location": "http://localhost:8080/pedidos.php?pago=APROBADO&order_id=6b0b11efa55187266d8fd342&detalle=Pago+aprobado",
+    "respuesta": ""
+  },
+  {
+    "hora": "2026-11-28T14:40:00-03:00",
+    "proposito": "preparacion: sesion para llamadas de la suite",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "fc405a0d494b",
+    "solicitud": "{\"email\":\"despacho@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-28T14:40:00-03:00",
+    "proposito": "preparacion: despacho pasa el pedido a EN_PREPARACION",
+    "metodo": "PATCH",
+    "url": "https://localhost:8000/api/admin/orders/6b0b11efa55187266d8fd342/estado",
+    "status": 200,
+    "x_request_id": "8e623a3666de",
+    "solicitud": "{\"estado\":\"EN_PREPARACION\"}",
+    "respuesta": "{\"id\":\"6b0b11efa55187266d8fd342\",\"estado\":\"EN_PREPARACION\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"crema-natural\",\"nombre\":\"Queso Crema Natural\",\"cantidad\":1,\"precio_unitario\":4290,\"subtotal\":4290}],\"total\":4290,\"creado\":\"2026-11-28T17:39:59.631000\",\"boleta\":{\"folio\":4,\"neto\":3605,\"iva\":685,\"total\":4290,\"fecha\":\"2026-11-28T17:39:59.685938+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b0b11c300407487b5b96404\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+569111… [recortado, 608 caracteres]"
+  }
+]

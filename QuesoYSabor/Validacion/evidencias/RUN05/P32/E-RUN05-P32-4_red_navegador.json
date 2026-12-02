@@ -1,0 +1,62 @@
+[
+  {
+    "hora": "2026-11-28T14:41:53-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "717535c85ba9",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:11:19.622000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:41:53-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products?en_oferta=true",
+    "status": 200,
+    "x_request_id": "9006c804091e",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"manchego-reserva\",\"nombre\":\"Manchego Reserva\",\"categoria\":\"madurado\",\"descripcion\":\"Manchego Reserva artesanal de Queso & Sabor\",\"precio\":8900,\"oferta_pct\":10,\"precio_final\":8010,\"disponible\":true},{\"id\"… [recortado, 797 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:41:59-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "dbe68dfde611",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:11:19.622000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:42:02-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 502,
+    "x_request_id": "34863b31990e",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"detail\":\"Servicio graphql no disponible\"}"
+  },
+  {
+    "hora": "2026-11-28T14:42:05-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "f4440af55a7f",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:11:19.622000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:42:05-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "fdc65c01dc94",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b125d9d7a60e8b951e720\",\"estado\":\"PAGADO\",\"modalidad\":\"RETIRO\",\"total\":7290,\"creado\":\"2026-11-28T17:41:49.049000\",\"boleta\":{\"folio\":7,\"neto\":6126,\"iva\":1164,\"total\":7290},\"lineas\":[{\"nombre\":\"Reserva de Cabra\",\"cantidad\":1,\"subtotal\":7290,\"producto\":{\"id\":\"reserva-cabra\",\"disponible\":true}}]},{\"id\":\"6b0b1246a55187266d8fd345\",\"estado\":\"ANULADO\",\"modalidad\":\"RETIRO\",\"total\":8580,\"creado\":\"2026-11-28T17:41:26.079000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":2,\"subtotal\":8580,\"producto\":{\"id\":\"crema-natural\",\"disponible\":true}}]},{\"id\":\"6b0… [recortado, 3505 caracteres]"
+  }
+]

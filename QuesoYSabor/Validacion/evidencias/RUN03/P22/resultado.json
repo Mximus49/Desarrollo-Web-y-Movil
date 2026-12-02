@@ -1,0 +1,102 @@
+{
+  "run": "RUN03",
+  "prueba": "P22",
+  "flujo": "F13",
+  "ca": [
+    "CA13"
+  ],
+  "escenario": "Reportes: lectura y rechazo",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:26:44-03:00",
+  "fin": "2026-11-27T13:26:47-03:00",
+  "esperado": "Totales iguales a los pedidos pagados; error 400 visible",
+  "observado": [
+    "Con desde 2026-12-31 y hasta 2026-11-01 la pantalla llamó a /api/analytics/ventas (400) y muestra: \"La fecha desde es mayor que hasta Código de seguimiento: 4ab205d36bb6\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "totales del período 2026-11-01 a 2026-11-27 iguales a los pedidos pagados de la base",
+      "ok": true,
+      "detalle": "pantalla {\"pedidos\":4,\"total\":23000}, base {\"pedidos\":4,\"total\":23000}"
+    },
+    {
+      "nombre": "panel de bajo stock (límite 5) igual a la base",
+      "ok": true,
+      "detalle": "pantalla azul-andino; base azul-andino"
+    },
+    {
+      "nombre": "la pantalla envía el rango y el backend responde 400",
+      "ok": true,
+      "detalle": "400 {\"detail\":\"La fecha desde es mayor que hasta\"} (X-Request-Id 4ab205d36bb6)"
+    },
+    {
+      "nombre": "(verificación INC01) el error 400 del backend se ve en pantalla con su código de seguimiento",
+      "ok": true,
+      "detalle": "La fecha desde es mayor que hasta Código de seguimiento: 4ab205d36bb6"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN03-P22-1",
+      "archivo": "RUN03/P22/E-RUN03-P22-1_bd_pedidos_pagados.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"estado\":{\"$in\":[\"PAGADO\",\"EN_PREPARACION\",\"EN_REPARTO\",\"LISTO_RETIRO\",\"ENTREGADO\"]}}"
+    },
+    {
+      "id": "E-RUN03-P22-2",
+      "archivo": "RUN03/P22/E-RUN03-P22-2_bd_bajo_stock.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"stock\":{\"$lte\":5}}"
+    },
+    {
+      "id": "E-RUN03-P22-3",
+      "archivo": "RUN03/P22/E-RUN03-P22-3_reportes_periodo.png",
+      "tipo": "UI",
+      "descripcion": "Reportes del período y panel de bajo stock"
+    },
+    {
+      "id": "E-RUN03-P22-4",
+      "archivo": "RUN03/P22/E-RUN03-P22-4_reportes_rango_invalido.png",
+      "tipo": "UI",
+      "descripcion": "Error 400 del backend visible con desde mayor que hasta"
+    },
+    {
+      "id": "E-RUN03-P22-5",
+      "archivo": "RUN03/P22/E-RUN03-P22-5_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN03-P22-6",
+      "archivo": "RUN03/P22/E-RUN03-P22-6_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "6a59b84b87e9",
+      "0cce7b462c20",
+      "13470e4a54f5",
+      "9891e19cb095",
+      "a7f82d05d41e",
+      "4ab205d36bb6"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 33,
+    "qys-auth": 17,
+    "qys-clients": 0,
+    "qys-inventory": 2,
+    "qys-orders": 4,
+    "qys-payments": 0,
+    "qys-analytics": 9,
+    "qys-graphql": 7,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

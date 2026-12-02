@@ -1,0 +1,101 @@
+{
+  "run": "RUN02",
+  "prueba": "P17",
+  "flujo": "F02",
+  "ca": [
+    "CA02"
+  ],
+  "escenario": "Éxito y rechazo de registro",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T03:02:58-03:00",
+  "fin": "2026-11-27T03:03:02-03:00",
+  "esperado": "Primera cuenta creada con hash; segunda rechazada 422",
+  "observado": [
+    "Modal de registro muestra: \"El correo no existe o no esta activo Código de seguimiento: 1272dd48be20\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "registro de camila responde 201 con rol cliente",
+      "ok": true,
+      "detalle": "201 {\"user_id\":\"6b091d13ec582c24e7bb6335\",\"email\":\"camila@correo.cl\",\"roles\":[\"cliente\"]} (X-Request-Id 6396bed85a54)"
+    },
+    {
+      "nombre": "BD: usuario creado con hash pbkdf2$ y rol cliente",
+      "ok": true,
+      "detalle": "{\"email\":\"camila@correo.cl\",\"roles\":[\"cliente\"],\"activo\":true,\"hash_pbkdf2\":true,\"hash_distinto_de_texto_plano\":true}"
+    },
+    {
+      "nombre": "registro de noexiste@correo.cl responde 422",
+      "ok": true,
+      "detalle": "422 {\"detail\":\"El correo no existe o no esta activo\"} (X-Request-Id 1272dd48be20)"
+    },
+    {
+      "nombre": "BD: no se creó la cuenta rechazada",
+      "ok": true,
+      "detalle": "0 documentos"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN02-P17-1",
+      "archivo": "RUN02/P17/E-RUN02-P17-1_registro_camila.png",
+      "tipo": "UI",
+      "descripcion": "Cuenta creada y sesión iniciada como Camila"
+    },
+    {
+      "id": "E-RUN02-P17-2",
+      "archivo": "RUN02/P17/E-RUN02-P17-2_bd_hash_camila.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_auth.usuarios: solo si el hash tiene formato pbkdf2$ (el hash no se extrae)"
+    },
+    {
+      "id": "E-RUN02-P17-3",
+      "archivo": "RUN02/P17/E-RUN02-P17-3_registro_rechazado.png",
+      "tipo": "UI",
+      "descripcion": "Mensaje de correo inexistente en el registro"
+    },
+    {
+      "id": "E-RUN02-P17-4",
+      "archivo": "RUN02/P17/E-RUN02-P17-4_bd_noexiste.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_auth.usuarios {\"email\":\"noexiste@correo.cl\"}"
+    },
+    {
+      "id": "E-RUN02-P17-5",
+      "archivo": "RUN02/P17/E-RUN02-P17-5_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN02-P17-6",
+      "archivo": "RUN02/P17/E-RUN02-P17-6_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "6396bed85a54",
+      "76e1f0ac8479",
+      "8f3f8d2aa5cf",
+      "0794672c53ce",
+      "1272dd48be20"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 21,
+    "qys-auth": 14,
+    "qys-clients": 0,
+    "qys-inventory": 0,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

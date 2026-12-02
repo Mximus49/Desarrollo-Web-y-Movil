@@ -3,6 +3,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Queso Y Sabor - Carrito</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,45 +11,45 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="index.css" rel="stylesheet">
 </head>
-<body>
+<body data-requiere-sesion>
 
 <header class="topbar">
   <div class="logo">Queso Y Sabor <span>desde 1978</span></div>
-  <div class="search">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="text" placeholder="Buscar quesos, quesillos, tablas…">
+  <form class="search" action="catalogo.php" method="get" role="search">
+    <button type="submit" class="search-btn" aria-label="Buscar en el catálogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <input type="search" name="q" maxlength="100" placeholder="Buscar quesos, quesillos, tablas…" aria-label="Buscar en el catálogo">
+  </form>
+  <div class="d-flex align-items-center gap-2" id="auth-invitado">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar sesión</button>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#RegisterModal">Registrarse</button>
   </div>
-  <div class="d-flex align-items-center gap-2">
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
-      Iniciar sesión
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#RegisterModal">
-      Registrarse
+  <div class="d-none align-items-center gap-2" id="auth-usuario">
+    <span class="small" id="saludo"></span>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-logout">Cerrar sesión</button>
   </div>
 </header>
 
-<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="loginModalLabel">Iniciar Sesión</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <form action="#" method="POST">
+        <form id="login-form">
           <div class="modal-body">
+            <div class="alert alert-danger d-none" id="login-error" role="alert"></div>
             <div class="mb-3">
               <label for="login-email" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" autocomplete="username" required>
             </div>
             <div class="mb-3">
               <label for="login-password" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
+              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" autocomplete="current-password" required>
             </div>
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="recordarme">
-                <label class="form-check-label small" for="recordarme">Recordarme</label>
-              </div>
-              <a href="#" class="small text-decoration-none">¿Olvidaste tu contraseña?</a>
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" id="recordarme">
+              <label class="form-check-label small" for="recordarme">Recordarme</label>
             </div>
           </div>
           <div class="modal-footer">
@@ -60,36 +61,31 @@
     </div>
   </div>
 
-  <div class="modal fade" id="RegisterModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal fade" id="RegisterModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="loginModalLabel">Resgitro</h5>
+          <h5 class="modal-title" id="registerModalLabel">Registro</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <form action="#" method="POST">
+        <form id="register-form">
           <div class="modal-body">
+            <div class="alert alert-danger d-none" id="register-error" role="alert"></div>
             <div class="mb-3">
-              <label for="login-email" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <label for="reg-email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="reg-email" placeholder="nombre@ejemplo.cl" autocomplete="email" required>
             </div>
             <div class="mb-3">
-              <label for="Name" class="form-label">Nombre</label>
-              <input type="email" class="form-control" id="login-email" placeholder="nombre@ejemplo.cl" required>
+              <label for="reg-nombre" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="reg-nombre" placeholder="Tu nombre" maxlength="80" autocomplete="name" required>
             </div>
             <div class="mb-3">
-              <label for="Create-Password" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
+              <label for="reg-password" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="reg-password" placeholder="Mínimo 8 caracteres, con letras y números" minlength="8" autocomplete="new-password" required>
             </div>
             <div class="mb-3">
-              <label for="Create-Password" class="form-label">Repita la contraseña</label>
-              <input type="password" class="form-control" id="login-password" placeholder="Tu contraseña" required>
-            </div>
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="recordarme">
-                <label class="form-check-label small" for="recordarme">Recordarme</label>
-              </div>
+              <label for="reg-password2" class="form-label">Repita la contraseña</label>
+              <input type="password" class="form-control" id="reg-password2" placeholder="Tu contraseña" minlength="8" autocomplete="new-password" required>
             </div>
           </div>
           <div class="modal-footer">
@@ -108,6 +104,12 @@
     <li><a href="Ofertas.php">Ofertas</a></li>
     <li><a href="Locales.php">Locales</a></li>
     <li><a href="Contacto.php">Contacto</a></li>
+    <li class="d-none" data-rol="cliente"><a href="pedidos.php">Mis pedidos</a></li>
+    <li class="d-none" data-rol="cliente"><a href="perfil.php">Mi perfil</a></li>
+    <li class="d-none" data-rol="despacho admin"><a href="despacho.php">Despacho</a></li>
+    <li class="d-none" data-rol="cajero admin dueno"><a href="caja.php">Caja</a></li>
+    <li class="d-none" data-rol="admin dueno"><a href="reportes.php">Reportes</a></li>
+    <li class="d-none" data-rol="admin"><a href="admin.php">Administración</a></li>
     <li class="nav-right active">
       <a href="Carrito.php">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -135,11 +137,40 @@
     </div>
     <div class="summary-row">
       <span>Envío</span>
-      <span>Se calcula al pagar</span>
+      <span>Sin costo</span>
     </div>
     <div class="summary-row total">
       <span>Total</span>
       <span id="cart-total">$0</span>
+    </div>
+    <div class="mt-3">
+      <div class="d-none" id="checkout-login">
+        <p class="small mb-2">Inicia sesión con tu cuenta de cliente para pagar.</p>
+        <button type="button" class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar sesión</button>
+      </div>
+      <div class="d-none" id="checkout-opciones">
+        <fieldset class="mb-2">
+          <legend class="form-label small fw-semibold mb-1">Entrega</legend>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="modalidad" id="mod-despacho" value="DESPACHO" checked>
+            <label class="form-check-label" for="mod-despacho">Despacho a domicilio</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="modalidad" id="mod-retiro" value="RETIRO">
+            <label class="form-check-label" for="mod-retiro">Retiro en local</label>
+          </div>
+        </fieldset>
+        <div class="small mb-2" id="despacho-info">Cargando tu dirección…</div>
+        <div class="d-none mb-2" id="retiro-info">
+          <label for="local-retiro" class="form-label small">Local de retiro</label>
+          <select class="form-select form-select-sm" id="local-retiro">
+            <option value="Local Providencia">Local Providencia</option>
+            <option value="Local Nunoa">Local Ñuñoa</option>
+            <option value="Local Las Condes">Local Las Condes</option>
+          </select>
+        </div>
+      </div>
+      <div class="alert d-none small mt-2 mb-0" id="checkout-aviso" role="alert"></div>
     </div>
     <button class="btn-primary btn-pay" id="btn-pay" type="button" disabled>Pagar</button>
   </aside>
@@ -170,6 +201,8 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="api.js"></script>
 <script src="app.js"></script>
+<script src="carrito.js"></script>
 </body>
 </html>

@@ -1,0 +1,326 @@
+# Sistema completo de Queso & Sabor en contenedores.
+#
+#   qys-frontend       FrontEnd servido con Apache                      http://localhost:8080
+#   qys-gateway        API Gateway, unica entrada al backend             https://localhost:8000
+#   qys-pasarela       pasarela de pagos simulada (doble de prueba)      https://localhost:8400
+#   qys-vault          Secret Manager (HashiCorp Vault)                  https://localhost:8200
+#   qys-auth           Auth Service (login, tokens, usuarios)
+#   qys-clients        backend de clientes (perfil)
+#   qys-inventory      backend de inventario (catalogo y stock)
+#   qys-orders         backend de pedidos (estados, boleta, caja)
+#   qys-payments       backend de pagos (recibe el aviso firmado de la pasarela)
+#   qys-analytics      reportes de ventas
+#   qys-graphql        GraphQL Gateway privado (Node)
+#   qys-notifications  consumidor STOMP que envia los correos
+#   qys-mensajeria     proveedor de correo simulado (deja los .eml en mensajeria/enviados)
+#   qys-rabbitmq       broker de mensajes (STOMP)
+#   qys-mongo          persistencia (MongoDB)
+#
+# Solo el frontend, el gateway, la pasarela y Vault (solo en 127.0.0.1) publican puertos.
+# El resto vive en la red privada y no se puede llamar desde el navegador.
+# Uso: .\scripts\iniciar_sistema.ps1   (para bajar todo: .\scripts\detener_sistema.ps1)
+
+name: quesoysabor
+
+x-servicio: &servicio
+  image: quesoysabor-python
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  networks: [privada]
+  depends_on:
+    setup:
+      condition: service_completed_successfully
+
+x-entorno: &entorno
+  VAULT_ADDR: https://vault:8200
+  AUTH_SERVICE_URL: https://auth:8100
+  INVENTORY_URL: https://inventory:9001
+  ORDERS_URL: https://orders:9002
+  CLIENTS_URL: https://clients:9003
+  PAYMENTS_URL: https://payments:9004
+  ANALYTICS_URL: https://analytics:9005
+  GRAPHQL_URL: https://graphql:8090
+  MENSAJERIA_URL: https://mensajeria:8300
+  STOMP_HOST: rabbitmq
+
+services:
+  vault:
+    image: hashicorp/vault:2.1.1
+    container_name: qys-vault
+    # Modo desarrollo con TLS, igual que en clases. Genera su propia CA en /vault/file.
+    # El token raiz lo genera iniciar_sistema.ps1 al azar en cada arranque y no queda en ningun archivo.
+    command: >
+      server -dev -dev-tls -dev-tls-cert-dir=/vault/file -dev-tls-san=vault
+      -dev-listen-address=0.0.0.0:8200
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: ${QYS_VAULT_ROOT_TOKEN:?arranque el sistema con scripts/iniciar_sistema.ps1}
+    cap_add: [IPC_LOCK]
+    volumes:
+      - vault-tls:/vault/file
+    ports:
+      - "127.0.0.1:8200:8200"
+    networks: [privada, publica]
+
+  vault-init:
+    image: hashicorp/vault:2.1.1
+    container_name: qys-vault-init
+    user: root
+    entrypoint: ["sh", "/vault-init.sh"]
+    environment:
+      VAULT_TOKEN: ${QYS_VAULT_ROOT_TOKEN:?arranque el sistema con scripts/iniciar_sistema.ps1}
+    volumes:
+      - ./docker/vault-init.sh:/vault-init.sh:ro
+      - vault-tls:/vault-tls:ro
+      - tokens:/tokens
+    networks: [privada]
+    depends_on: [vault]
+
+  mongo:
+    image: mongo:8.0
+    container_name: qys-mongo
+    # slowms 0 hace que MongoDB escriba en su log cada consulta y modificacion (evidencia de persistencia)
+    command: ["--slowms", "0"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/qys/root_password
+    tmpfs:
+      - /data/db
+    volumes:
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: mongo}}
+    networks: [privada]
+    depends_on:
+      vault-init:
+        condition: service_completed_successfully
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: qys-rabbitmq
+    # Usuario y clave salen de Vault: vault-init deja este archivo de configuracion en el volumen tokens
+    command: sh -c "rabbitmq-plugins enable --offline rabbitmq_stomp && rabbitmq-server"
+    volumes:
+      - type: volume
+        source: tokens
+        target: /etc/rabbitmq/conf.d/20-quesoysabor.conf
+        read_only: true
+        volume: {subpath: rabbitmq/20-quesoysabor.conf}
+    networks: [privada]
+    depends_on:
+      vault-init:
+        condition: service_completed_successfully
+
+  setup:
+    image: quesoysabor-python
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: qys-setup
+    # Crea colecciones, validadores, indices y un usuario de MongoDB por servicio, y carga los datos de prueba
+    command: ["sh", "-c", "python scripts/crear_bd.py && python scripts/datos_prueba.py"]
+    environment:
+      <<: *entorno
+      VAULT_TOKEN: ${QYS_VAULT_ROOT_TOKEN:?arranque el sistema con scripts/iniciar_sistema.ps1}
+      MONGO_HOST: mongo
+      MONGO_PORT: "27017"
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+    networks: [privada]
+    depends_on:
+      mongo:
+        condition: service_started
+
+  mensajeria:
+    <<: *servicio
+    container_name: qys-mensajeria
+    working_dir: /app/mensajeria
+    command: uvicorn mensajeria_api:app --host 0.0.0.0 --port 8300 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment: *entorno
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: mensajeria}}
+      # Los correos quedan como .eml en la carpeta del host
+      - ./mensajeria/enviados:/app/mensajeria/enviados
+
+  auth:
+    <<: *servicio
+    container_name: qys-auth
+    working_dir: /app/auth-service
+    command: uvicorn auth_service:app --host 0.0.0.0 --port 8100 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment: *entorno
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: auth}}
+
+  clients:
+    <<: *servicio
+    container_name: qys-clients
+    working_dir: /app/clients
+    command: uvicorn clients_api:app --host 0.0.0.0 --port 9003 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment: *entorno
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: clients}}
+
+  inventory:
+    <<: *servicio
+    container_name: qys-inventory
+    working_dir: /app/inventory
+    command: uvicorn inventory_api:app --host 0.0.0.0 --port 9001 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment: *entorno
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: inventory}}
+
+  orders:
+    <<: *servicio
+    container_name: qys-orders
+    working_dir: /app/orders
+    command: uvicorn orders_api:app --host 0.0.0.0 --port 9002 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment: *entorno
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: orders}}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_started
+
+  payments:
+    <<: *servicio
+    container_name: qys-payments
+    working_dir: /app/payments
+    command: uvicorn payments_api:app --host 0.0.0.0 --port 9004 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment: *entorno
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: payments}}
+
+  analytics:
+    <<: *servicio
+    container_name: qys-analytics
+    working_dir: /app/analytics
+    command: uvicorn analytics_api:app --host 0.0.0.0 --port 9005 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment: *entorno
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: analytics}}
+
+  graphql:
+    image: quesoysabor-graphql
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.graphql
+    container_name: qys-graphql
+    command: ["node", "server.js"]
+    environment:
+      <<: *entorno
+      GRAPHQL_HOST: 0.0.0.0
+      CERTS_DIR: /certs
+      # Node lee este archivo al partir; el entrypoint lo arma antes de lanzar el proceso
+      NODE_EXTRA_CA_CERTS: /tmp/confianza.pem
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: graphql}}
+    networks: [privada]
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  notifications:
+    <<: *servicio
+    container_name: qys-notifications
+    working_dir: /app/notifications
+    command: python consumidor.py
+    environment: *entorno
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: notifications}}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_started
+
+  pasarela:
+    <<: *servicio
+    container_name: qys-pasarela
+    working_dir: /app/pasarela
+    command: uvicorn pasarela_api:app --host 0.0.0.0 --port 8400 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment:
+      VAULT_ADDR: https://vault:8200
+      GATEWAY_URL: https://gateway:8000
+      FRONTEND_URL: http://localhost:8080/
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: pasarela}}
+    ports:
+      - "8400:8400"
+    # Privada para llegar a Vault y al gateway, publica para que el navegador abra la pagina de pago
+    networks: [privada, publica]
+
+  gateway:
+    <<: *servicio
+    container_name: qys-gateway
+    working_dir: /app/gateway
+    command: uvicorn gateway:app --host 0.0.0.0 --port 8000 --ssl-keyfile /certs/servidor.key --ssl-certfile /certs/servidor.crt
+    environment:
+      <<: *entorno
+      CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - ./certs/servidor.crt:/certs/servidor.crt:ro
+      - ./certs/servidor.key:/certs/servidor.key:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - vault-tls:/vault-tls:ro
+      - {type: volume, source: tokens, target: /run/qys, read_only: true, volume: {subpath: gateway}}
+    ports:
+      - "8000:8000"
+    networks: [privada, publica]
+    depends_on: [auth, clients, inventory, orders, payments, analytics, graphql, mensajeria]
+
+  frontend:
+    image: php:8.3-apache
+    container_name: qys-frontend
+    volumes:
+      - ../FrontEnd:/var/www/html:ro
+    ports:
+      - "8080:80"
+    networks: [publica]
+
+networks:
+  publica: {}
+  privada:
+    internal: true
+
+volumes:
+  vault-tls: {}
+  tokens: {}

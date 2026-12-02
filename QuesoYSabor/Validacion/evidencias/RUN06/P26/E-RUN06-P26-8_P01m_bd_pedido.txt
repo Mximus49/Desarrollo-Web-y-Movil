@@ -1,0 +1,50 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-28T14:46:19-03:00
+Base: quesoysabor_orders
+Coleccion: pedidos
+Filtro: {"_id":{"$oid":"6b0b1368d61dc290645a650f"}}
+1 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b0b1368d61dc290645a650f"
+    },
+    "user_id": "6b0b12f128cecd092234b760",
+    "estado": "PAGADO",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "chanco-ahumado",
+        "nombre": "Chanco Ahumado",
+        "cantidad": 2,
+        "precio_unitario": 4390,
+        "subtotal": 8780
+      }
+    ],
+    "total": 8780,
+    "creado": {
+      "$date": "2026-11-28T17:46:16.666Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Ñuñoa",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56933334444"
+    },
+    "idempotency_key": "78645c52-7a41-47c7-9e2c-0958374dc80a",
+    "boleta": {
+      "folio": 6,
+      "neto": 7378,
+      "iva": 1402,
+      "total": 8780,
+      "fecha": "2026-11-28T17:46:18.339267+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-28T17:46:18.339Z"
+    },
+    "payment_id": "6b0b136aca7a2b1d30f43aa5"
+  }
+]

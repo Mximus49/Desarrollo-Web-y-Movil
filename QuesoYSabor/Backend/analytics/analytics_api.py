@@ -1,5 +1,6 @@
 from collections import defaultdict
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 import os
 import secrets
 
@@ -38,20 +39,32 @@ def leer_secreto_vault(ruta: str) -> dict:
 async def lifespan(app: FastAPI):
     SECRETOS["propia"] = leer_secreto_vault("quesoysabor/analytics")["service_key"]
     SECRETOS["orders"] = leer_secreto_vault("quesoysabor/orders")["service_key"]
+    print(f"[analytics][-] secretos leidos desde Vault ({VAULT_ADDR}): clave propia y clave de orders", flush=True)
     yield
 
 
 app = FastAPI(title="Analytics Service", lifespan=lifespan)
 
 
-def verificar_llamada(x_service_key: str = Header(default="")):
+RID = ContextVar("rid", default="-")  # identificador de la solicitud que puso el gateway
+
+
+def log(texto: str):
+    print(f"[analytics][{RID.get()}] {texto}", flush=True)
+
+
+async def verificar_llamada(x_service_key: str = Header(default=""), x_request_id: str = Header(default="-")):
+    RID.set(x_request_id)
     if not secrets.compare_digest(x_service_key, SECRETOS["propia"]):
+        log("X-Service-Key invalida: no coincide con el secreto de Vault -> 403, llamada rechazada")
         raise HTTPException(status_code=403, detail="Llamada no autorizada")
+    log("X-Service-Key verificada con el secreto de Vault: llamada permitida")
 
 
 def requiere_rol(*roles):
     def revisar(x_authenticated_roles: str = Header(default="")):
         if not set(x_authenticated_roles.split(",")) & set(roles):
+            log(f"rol {x_authenticated_roles or 'sin rol'} no permitido (se requiere {', '.join(roles)}) -> 403")
             raise HTTPException(status_code=403, detail="Rol sin permiso")
     return revisar
 
@@ -89,14 +102,21 @@ def health():
 async def reporte_ventas(desde: Optional[date] = None, hasta: Optional[date] = None):
     if desde and hasta and desde > hasta:
         raise HTTPException(400, "La fecha desde es mayor que hasta")
+    # analytics no tiene base propia: pide las ventas a orders
+    log(f"llamando a orders: GET {ORDERS_URL}/internal/ventas (con X-Service-Key de Vault y X-Request-Id)")
     try:
         async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.get(f"{ORDERS_URL}/internal/ventas", headers={"X-Service-Key": SECRETOS["orders"]})
+            resp = await client.get(f"{ORDERS_URL}/internal/ventas",
+                                    headers={"X-Service-Key": SECRETOS["orders"], "X-Request-Id": RID.get()})
     except httpx.RequestError:
+        log("orders no responde -> 503")
         raise HTTPException(503, "orders no disponible")
+    log(f"respuesta de orders: {resp.status_code}")
     if resp.status_code != 200:
         raise HTTPException(502, "No se pudieron obtener las ventas")
     ventas = [v for v in resp.json()
               if (not desde or v["fecha"] >= desde.isoformat()) and (not hasta or v["fecha"] <= hasta.isoformat())]
-    return resumir(ventas)
+    resumen = resumir(ventas)
+    log(f"reporte calculado: {resumen['pedidos_pagados']} pedidos pagados, total {resumen['total_vendido']}")
+    return resumen
 

@@ -5,7 +5,7 @@
 | Evaluación | Unidad 2: diseño e implementación de un backend seguro completo |
 | Caso | 31 Queso & Sabor, tienda de quesos artesanales (requisitos del Caso 19, Sistema de Ventas On-line Fukusuke Sushi-Delivery) |
 | Integrantes | Andrés Peña y Máximo Pérez |
-| Versión del frontend | Evaluación 1, carpeta `../Frontend` (PHP + Bootstrap, diseño responsivo) |
+| Versión del frontend | Evaluación 1, carpeta `../FrontEnd` (PHP + Bootstrap, diseño responsivo), integrada con el backend en el módulo de usuarios e inventario |
 | Fecha de entrega | 09 de noviembre de 2026 |
 
 ## Índice
@@ -26,6 +26,7 @@
 14. [Conclusión](#14-conclusión)
 15. [Anexo A: Ejecución](#anexo-a-ejecución)
 16. [Anexo B: Usuarios de prueba](#anexo-b-usuarios-de-prueba)
+17. [Anexo C: Sistema completo en Docker](#anexo-c-sistema-completo-en-docker)
 
 ## 1. Introducción
 
@@ -111,7 +112,7 @@ Requisitos funcionales del Caso 19 adaptados a la quesería:
 
 Brechas y limitaciones declaradas:
 
-- **Datos del frontend, sin integración.** Por indicación del docente, esta entrega se construye con los datos del frontend y no con el frontend integrado. El catálogo, las ofertas (con el mismo precio final redondeado a la decena), las categorías, los locales de retiro y los campos de los formularios de login y registro son los de las pantallas de la Evaluación 1. Las pantallas P07 a P12 están diseñadas en este informe pero no construidas. Todas las operaciones están disponibles en el gateway y se prueban con Postman.
+- **Integración con el frontend.** El módulo de usuarios (login, registro, perfil y lista de usuarios) y el de inventario (catálogo, ofertas y administración de productos) están conectados al frontend y corren en contenedores (Anexo C). Se agregaron las pantallas P07 Mi perfil y P09 Administración. Pedidos, pagos, despacho y reportes siguen disponibles en el gateway y se prueban con Postman, pero sus pantallas (P08, P10 a P12) aún no están construidas.
 - **Proveedores externos.** No se dispone de cuentas de prueba de una pasarela de pagos ni de un proveedor de correo. Se entregan adaptadores de prueba que conservan el contrato, la autenticación (firma HMAC y API key) y las transiciones; los correos quedan como archivos `.eml` en `mensajeria/enviados/`.
 - **Ambiente local.** Vault corre en modo desarrollo (datos en memoria) y MongoDB guarda sus datos en memoria del contenedor, por lo que cada arranque parte de cero y se recarga con los scripts. La caja diaria se calcula en horario UTC.
 
@@ -796,7 +797,7 @@ Límites aplicados:
 - *Batching*: `crearCargadorProductos` reúne los ids de todas las líneas de la consulta y los pide a inventory en una sola llamada (`/products?ids=...`), evitando una llamada por ítem.
 - Errores parciales: si inventory no responde, el pedido se muestra con `producto: null` y un error en ese campo (comprobado en `evidencias/prueba-fallos.txt`).
 
-El navegador no puede llegar al GraphQL Gateway: escucha solo en `127.0.0.1:8090` con TLS y exige la clave `graphql` (probado: responde 403 sin clave). La pantalla destinada a `resumenPedido` y `misPedidos` es P08 Mis pedidos, y `panelAdmin` alimentará P12; como la entrega es con datos del frontend y no con el frontend integrado (sección 3), la agregación se ejecuta y se prueba por el API Gateway con Postman.
+El navegador no puede llegar al GraphQL Gateway: escucha solo en `127.0.0.1:8090` con TLS y exige la clave `graphql` (probado: responde 403 sin clave). La pantalla destinada a `resumenPedido` y `misPedidos` es P08 Mis pedidos, y `panelAdmin` alimentará P12; como esas pantallas aún no están construidas (sección 3), la agregación se ejecuta y se prueba por el API Gateway con Postman.
 
 ## 12. Módulo 9: Analítica y gRPC
 
@@ -879,7 +880,7 @@ Demostración del flujo principal, en el orden de la colección: ana inicia sesi
 
 ## 14. Conclusión
 
-El backend implementa los requisitos funcionales del caso con una arquitectura de microservicios en la que cada sistema es dueño de sus datos y las decisiones sensibles (precios, montos, identidad, roles y estado del pago) se toman siempre en el servidor. La seguridad se aplica en capas y se comprueba en ejecución: el gateway como única entrada con TLS, rutas y verbos explícitos, límites de intentos, claves de servicio independientes, tokens de Vault con permisos mínimos, un usuario de base de datos por servicio, validación de esquema en MongoDB, verificación de propiedad en cada servicio y webhooks firmados e idempotentes. Las pruebas automatizadas cubren el flujo de compra completo, el rechazo de los intentos de abuso, la recuperación ante fallos y la carga proyectada con margen amplio. Siguiendo la indicación del docente, el backend se entrega con los datos del frontend; conectar las pantallas a las rutas del gateway queda para cuando se pida la integración.
+El backend implementa los requisitos funcionales del caso con una arquitectura de microservicios en la que cada sistema es dueño de sus datos y las decisiones sensibles (precios, montos, identidad, roles y estado del pago) se toman siempre en el servidor. La seguridad se aplica en capas y se comprueba en ejecución: el gateway como única entrada con TLS, rutas y verbos explícitos, límites de intentos, claves de servicio independientes, tokens de Vault con permisos mínimos, un usuario de base de datos por servicio, validación de esquema en MongoDB, verificación de propiedad en cada servicio y webhooks firmados e idempotentes. Las pruebas automatizadas cubren el flujo de compra completo, el rechazo de los intentos de abuso, la recuperación ante fallos y la carga proyectada con margen amplio. El módulo de usuarios e inventario ya está integrado con el frontend y corre completo en contenedores (Anexo C); falta construir las pantallas de pedidos, pagos, despacho y reportes.
 
 ## Anexo A: Ejecución
 
@@ -943,3 +944,80 @@ Los crea `scripts/datos_prueba.py`. Son ficticios y válidos solo en el ambiente
 | despacho@quesoysabor.cl | Despacho12345 | despacho |
 | cajero@quesoysabor.cl | Cajero12345 | cajero virtual |
 | dueno@quesoysabor.cl | Dueno12345 | dueño |
+
+## Anexo C: Sistema completo en Docker
+
+Todo el backend corre en contenedores, con el frontend de la Evaluación 1 (`../FrontEnd`) conectado al API Gateway. Lo define `docker-compose.sistema.yml`.
+
+| Contenedor | Rol | Acceso |
+|---|---|---|
+| `qys-frontend` | Frontend (Apache sirviendo FrontEnd) | http://localhost:8080 |
+| `qys-gateway` | API Gateway, única entrada al backend | https://localhost:8000 |
+| `qys-auth` | Auth Service: login, registro, validación de tokens | solo red privada |
+| `qys-clients` | Backend de clientes (perfil) | solo red privada |
+| `qys-inventory` | Backend de inventario (catálogo y stock) | solo red privada |
+| `qys-orders` | Backend de pedidos (estados, boleta, caja, impresión de órdenes) | solo red privada |
+| `qys-payments` | Backend de pagos (recibe el aviso firmado de la pasarela) | solo red privada |
+| `qys-analytics` | Reportes de ventas | solo red privada |
+| `qys-graphql` | GraphQL Gateway privado (Node) | solo red privada |
+| `qys-notifications` | Consumidor STOMP que envía los correos de boleta y estado | solo red privada |
+| `qys-mensajeria` | Proveedor de correo simulado; los correos quedan en `mensajeria\enviados` | solo red privada |
+| `qys-rabbitmq` | Broker de mensajes (STOMP en 61613) | solo red privada |
+| `qys-pasarela` | Pasarela de pagos simulada (doble de prueba) | https://localhost:8400 |
+| `qys-vault` | Secret Manager (HashiCorp Vault) | https://localhost:8200, token raíz distinto en cada arranque (ver abajo) |
+| `qys-mongo` | Persistencia (MongoDB) | solo red privada |
+
+Al partir, `qys-vault-init` genera las claves de servicio, las credenciales de MongoDB, la clave del webhook de la pasarela y la del broker, crea una política por servicio y deja a cada contenedor un token de Vault propio. Como RabbitMQ no lee claves desde archivos, `vault-init` le deja un archivo de configuración (`conf.d/20-quesoysabor.conf`) con el usuario del broker. Después `qys-setup` crea las colecciones, los usuarios de MongoDB y los datos de prueba. Los backends viven en una red interna sin salida: desde el navegador solo se llega al gateway y a la pasarela.
+
+**Pasarela simulada:** es un doble de prueba del proveedor de pagos, no cobra dinero. El frontend abre `https://localhost:8400/pagar?payment_id=...&monto=...&order_id=...&volver=http://localhost:8080/...`; al apretar Aprobar o Rechazar, la pasarela firma el aviso con HMAC-SHA256 (clave `secret/quesoysabor/pasarela` de Vault), lo envía a `POST /api/payments/webhook` del gateway y devuelve al navegador a `volver` con `?pago=APROBADO|RECHAZADO|ERROR&order_id=...&detalle=...`. La casilla "Enviar el aviso dos veces" sirve para mostrar que payments ignora el aviso repetido; cambiar el monto en la URL produce `pago=ERROR`.
+
+**Pedidos sin duplicar:** `POST /api/orders` acepta la cabecera `Idempotency-Key` (1 a 64 caracteres `A-Z a-z 0-9 -`). Si el cliente reintenta con la misma clave, orders devuelve el mismo pedido con 200 y no reserva stock otra vez. Un índice único parcial `(user_id, idempotency_key)` en `quesoysabor_orders.pedidos` lo garantiza aunque lleguen dos reintentos al mismo tiempo.
+
+**Pantallas conectadas:**
+
+| Pantalla | Llamadas al gateway |
+|---|---|
+| Header de todas las páginas (login, registro, cerrar sesión) | `POST /api/auth/login`, `POST /api/auth/register`, `GET /api/auth/me`, `POST /api/auth/logout` |
+| Catálogo y Ofertas | `GET /api/products`, `GET /api/products?en_oferta=true` |
+| Mi perfil (nueva, solo clientes) | `GET /api/clients/me`, `PUT /api/clients/me` |
+| Administración (nueva, solo admin) | `GET`, `POST`, `PUT` y `DELETE /api/admin/products`, `GET /api/admin/users` |
+
+**Levantar y detener** (Docker Desktop abierto, PowerShell en la carpeta `BackEnd`):
+
+```powershell
+python scripts\generar_certificados.py      # solo la primera vez
+.\scripts\iniciar_sistema.ps1               # parte de cero cada vez y espera los 7 servicios en OK
+python scripts\prueba_humo.py               # recorre la compra completa, OK o FALLA por paso
+.\scripts\detener_sistema.ps1
+```
+
+**Token raíz de Vault:** `iniciar_sistema.ps1` genera un token raíz al azar en cada arranque y se lo pasa al compose en la variable `QYS_VAULT_ROOT_TOKEN` (solo para `vault`, `vault-init` y `setup`). No queda escrito en ningún archivo del repositorio; los servicios usan su propio token con permisos mínimos. Para entrar a la interfaz de Vault (https://localhost:8200, método *Token*) o usar la CLI, se lee desde el contenedor:
+
+```powershell
+docker exec qys-vault printenv VAULT_DEV_ROOT_TOKEN_ID
+```
+
+`consultar_bd.ps1` y la suite de `Validacion/pruebas` lo usan dentro del contenedor de Vault sin sacarlo al equipo. Levantar el compose a mano sin la variable falla a propósito con el mensaje "arranque el sistema con scripts/iniciar_sistema.ps1". El modo Windows de la Evaluación 2 (`iniciar_vault.ps1`, `entorno.ps1`) sigue usando su token de desarrollo fijo.
+
+**Pruebas en Docker:** la colección de Postman (`postman/`) corresponde al modo Windows de la Evaluación 2 (servicios en `127.0.0.1` y el token de desarrollo de ese modo). Con el sistema en Docker se usan `scripts\prueba_humo.py` y la suite Playwright de `Validacion/pruebas`.
+
+**Confiar en el certificado (una vez):** el frontend llama a `https://localhost:8000`, firmado por la CA local. Para que Chrome o Edge lo acepten hay que importar `certs\ca.crt` como raíz de confianza del usuario:
+
+```powershell
+certutil -user -addstore Root certs\ca.crt
+```
+
+Si se regeneran los certificados, hay que volver a importarlo. Sin este paso, el navegador bloquea las llamadas y el frontend muestra "No se pudo conectar con el API Gateway".
+
+**Guion de la demostración** (una evidencia por contenedor):
+
+1. **Frontend:** abrir http://localhost:8080, F12, pestaña Red (Network), filtro Fetch/XHR. Iniciar sesión como `ana@quesoysabor.cl`: se ven `POST https://localhost:8000/api/auth/login` y `GET .../api/auth/me`, con la cabecera `Authorization: Bearer ...`. Abrir Mi perfil y guardar: `GET` y `PUT .../api/clients/me`. Entrar a mano a `admin.php`: el gateway responde 403.
+2. **API Gateway:** `docker logs -f qys-gateway`. Cada solicitud muestra la ruta, la consulta al Auth Service (`pidiendo validacion del token al Auth Service`), el resultado, la decisión de autorización y el destino (`enrutando a clients: GET https://clients:9003/clients/me`). Al partir registra las claves leídas desde Vault (`[secret-manager]`).
+3. **Auth Service:** `docker logs -f qys-auth`. Muestra la autenticación del login (`autenticacion OK ... token emitido`) y cada `introspect` que pide el gateway antes de enrutar (`token valido de a***@quesoysabor.cl, roles ['cliente']`).
+4. **Backend:** `docker logs -f qys-clients`, `qys-inventory`, `qys-orders`, `qys-payments` o `qys-analytics`. Cada llamada muestra `X-Service-Key verificada con el secreto de Vault: llamada permitida`. Para mostrar una llamada impedida: `.\scripts\probar_acceso_directo.ps1`, que llama a inventory sin la clave y obtiene 403 (`X-Service-Key invalida ... llamada rechazada`).
+   Las llamadas entre servicios también quedan registradas (`llamando a POST https://inventory:9001/internal/reservar`), con el mismo identificador de la solicitud.
+5. **Persistencia:** en el log del backend, las líneas `MongoDB find`, `MongoDB update` o `MongoDB insert` con la colección afectada. En el contenedor de MongoDB: `docker logs qys-mongo | Select-String quesoysabor_` muestra cada consulta que llegó a la base. Para ver los documentos: `.\scripts\consultar_bd.ps1 quesoysabor_orders pedidos '{"estado":"PAGADO"}'` (lee la clave de administrador desde Vault y nunca muestra `password_hash` ni `token_hash`).
+6. **Pago y correo:** `docker logs -f qys-pasarela` muestra cada aviso firmado y la respuesta del webhook; `qys-payments` la verificación de la firma y el aviso duplicado ignorado; `qys-notifications` el mensaje STOMP recibido y el correo enviado (enmascarado). El `.eml` aparece en `mensajeria\enviados`.
+7. **GraphQL:** `docker logs -f qys-graphql` muestra la operación pedida, los roles, los subsistemas consultados y los errores parciales.
+
+Las líneas de log de una misma solicitud llevan el mismo identificador entre corchetes en el gateway, Auth Service y el backend. Así se puede seguir una llamada de punta a punta. Los correos aparecen enmascarados (`a***@quesoysabor.cl`) y nunca se registran tokens ni contraseñas.

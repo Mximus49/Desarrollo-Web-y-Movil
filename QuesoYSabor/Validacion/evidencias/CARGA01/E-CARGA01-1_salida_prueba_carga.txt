@@ -1,0 +1,15 @@
+﻿Prueba de carga opcional (PLAN.md seccion 8). Umbral: p95 menor a 1 s con 20 usuarios concurrentes sobre el catalogo.
+Comando: python scripts\prueba_carga.py --usuarios 20 --solicitudes 50 (desde Solemne2, SSL_CERT_FILE=certs\ca.crt)
+Sistema: el mismo de RUN02, en Docker, despues de terminar RUN02 (con los datos que dejo esa ejecucion)
+Versión: v2.3
+Inicio: 2026-11-27T03:04:32.7568975-03:00
+Fin: 2026-11-27T03:04:51.0013028-03:00
+
+Fecha: 2026-11-27 03:04 | Equipo: Windows 11, 12 nucleos logicos, 16 GB RAM
+Entorno: todos los servicios en la misma maquina con TLS, MongoDB y RabbitMQ en Docker, Vault en modo dev
+Usuarios concurrentes: 20, solicitudes por usuario: 50
+Catalogo GET /api/products: 1000 solicitudes en 7.6 s | 131 req/s | mediana 72 ms | p95 466 ms | errores 0
+  CPU backend promedio 2% / max 6% de un nucleo | memoria max 141 MB (2 procesos)
+Mis pedidos GET /api/orders/mine: 1000 solicitudes en 9.1 s | 110 req/s | mediana 168 ms | p95 296 ms | errores 0
+  CPU backend promedio 4% / max 9% de un nucleo | memoria max 141 MB (2 procesos)
+

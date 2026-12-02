@@ -1,0 +1,83 @@
+[
+  {
+    "hora": "2026-11-28T14:39:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "a4a8d99c75a7",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:09:27.437000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "ea6f4ac59b00",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b11dfa55187266d8fd33e\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:43.646000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\":\"6b0b11dda55187266d8fd33c\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":4390,\"creado\":\"2026-11-28T17:39:41.935000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":1,\"subtotal\":4390,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]},{\"id\":\"6b0b11dca55187266d8fd33b\",\"estado\"… [recortado, 1132 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/payments",
+    "status": 201,
+    "x_request_id": "799230ee51c7",
+    "solicitud": "{\"order_id\":\"6b0b11dfa55187266d8fd33e\"}",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:39:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8400/pagar?payment_id=6b0b11e0222b18dfe7dca1b0&monto=3990&order_id=6b0b11dfa55187266d8fd33e&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php",
+    "status": 200,
+    "x_request_id": null,
+    "solicitud": null,
+    "respuesta": "<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Pasarela de pagos simulada</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#222}\n.aviso{background:#fff3cd;border:1px solid #e0c36b;padding:8px 12px;border-radius:4px}\n.monto{font-size:2em;margin:16px 0}\nbutton{font-size:1em;padding:10px 20px;margin:8px 8px 0 0;border:0;border-radius:4px;cursor:pointer;color:#fff}\n.aprobar{background:#2e7d32}.rechazar{background:#c62828}\n</style><… [recortado, 1560 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8400/confirmar",
+    "status": 303,
+    "x_request_id": null,
+    "solicitud": "payment_id=6b0b11e0222b18dfe7dca1b0&monto=3990&order_id=6b0b11dfa55187266d8fd33e&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php&estado=RECHAZADO",
+    "location": "http://localhost:8080/pedidos.php?pago=RECHAZADO&order_id=6b0b11dfa55187266d8fd33e&detalle=Pago+rechazado",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:39:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "c7d93ba725e2",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:09:27.437000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "17b8d38108e9",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b11dfa55187266d8fd33e\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:43.646000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\":\"6b0b11dda55187266d8fd33c\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":4390,\"creado\":\"2026-11-28T17:39:41.935000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":1,\"subtotal\":4390,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]},{\"id\":\"6b0b11dca55187266d8fd33b\",\"estado\"… [recortado, 1132 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:44-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "fde4f5e2f297",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b11dfa55187266d8fd33e\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:43.646000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\":\"6b0b11dda55187266d8fd33c\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":4390,\"creado\":\"2026-11-28T17:39:41.935000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":1,\"subtotal\":4390,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]},{\"id\":\"6b0b11dca55187266d8fd33b\",\"estado\"… [recortado, 1132 caracteres]"
+  }
+]

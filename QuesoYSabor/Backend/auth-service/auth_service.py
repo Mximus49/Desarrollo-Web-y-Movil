@@ -1,3 +1,4 @@
+from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
 from contextlib import asynccontextmanager
 import hashlib
@@ -30,6 +31,7 @@ if not VAULT_TOKEN:
 
 db = None
 SERVICE_KEY = None
+RID = ContextVar("rid", default="-")  # identificador de la solicitud que puso el gateway
 MENSAJERIA_KEY = None
 
 
@@ -67,6 +69,15 @@ app = FastAPI(
 )
 
 
+def log(texto: str):
+    print(f"[auth][{RID.get()}] {texto}", flush=True)
+
+
+def ocultar(email: str) -> str:
+    usuario, _, dominio = email.partition("@")
+    return f"{usuario[:1]}***@{dominio}"
+
+
 def hash_password(password: str, sal: bytes | None = None) -> str:
     sal = sal or secrets.token_bytes(16)
     digest = hashlib.pbkdf2_hmac("sha256", password.encode(), sal, ITERACIONES)
@@ -84,13 +95,17 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def verificar_llamada(x_service_key: str = Header(default="")):
+async def verificar_llamada(x_service_key: str = Header(default=""), x_request_id: str = Header(default="-")):
+    RID.set(x_request_id)
     if not secrets.compare_digest(x_service_key, SERVICE_KEY):
+        log("X-Service-Key invalida: la llamada no viene del gateway -> 403")
         raise HTTPException(status_code=403, detail="Llamada no autorizada")
+    log("X-Service-Key verificada con la clave de Vault: llamada interna aceptada")
 
 
 def solo_admin(x_authenticated_roles: str = Header(default="")):
     if "admin" not in x_authenticated_roles.split(","):
+        log(f"autorizacion: rol {x_authenticated_roles} sin permiso de admin -> 403")
         raise HTTPException(status_code=403, detail="Rol sin permiso")
 
 
@@ -137,8 +152,10 @@ async def register(request: RegisterRequest):
     politica_password(request.password)
     email = request.email.lower()
     if await db.usuarios.find_one({"email": email}):
+        log(f"registro rechazado: {ocultar(email)} ya existe en quesoysabor_auth.usuarios")
         raise HTTPException(status_code=409, detail="El correo ya esta registrado")
     await verificar_correo(email)
+    log(f"registro: correo {ocultar(email)} validado con el proveedor de mensajeria")
     # Por esta ruta solo se crean clientes (desde la web o por el admin en el local).
     # El personal se crea en /admin/users.
     res = await db.usuarios.insert_one({
@@ -149,6 +166,7 @@ async def register(request: RegisterRequest):
         "activo": True,
         "email_verificado": True
     })
+    log(f"MongoDB insert quesoysabor_auth.usuarios: cliente {ocultar(email)} creado con contrasena en hash PBKDF2")
     return {"user_id": str(res.inserted_id), "email": email, "roles": ["cliente"]}
 
 
@@ -157,8 +175,10 @@ async def login(request: LoginRequest):
     user = await db.usuarios.find_one({"email": request.email.lower()})
     # Mismo mensaje si el correo no existe o la clave es mala, para no revelar cuentas
     if user is None or not password_correcta(request.password, user["password_hash"]):
+        log(f"autenticacion fallida para {ocultar(request.email.lower())}: credenciales incorrectas -> 401")
         raise HTTPException(status_code=401, detail="Credenciales incorrectas")
     if not user.get("activo", True):
+        log(f"autenticacion rechazada: {ocultar(user['email'])} esta desactivado -> 403")
         raise HTTPException(status_code=403, detail="Usuario desactivado")
     access_token = secrets.token_urlsafe(32)
     expiration = datetime.now(timezone.utc) + timedelta(minutes=TOKEN_LIFETIME_MINUTES)
@@ -167,6 +187,8 @@ async def login(request: LoginRequest):
         "user_id": str(user["_id"]),
         "expires_at": expiration
     })
+    log(f"autenticacion OK {ocultar(user['email'])} roles {user['roles']}: token emitido, sesion guardada "
+        f"en quesoysabor_auth.sesiones (solo el hash del token)")
     return {
         "access_token": access_token,
         "token_type": "bearer",
@@ -176,17 +198,22 @@ async def login(request: LoginRequest):
 
 @app.post("/introspect", dependencies=[Depends(verificar_llamada)])
 async def introspect(request: TokenRequest):
+    log("introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones")
     session = await db.sesiones.find_one({"token_hash": hash_token(request.token)})
     if session is None:
+        log("introspect: token desconocido o revocado -> active=false")
         return {"active": False}
     expires_at = session["expires_at"].replace(tzinfo=timezone.utc)
     if datetime.now(timezone.utc) > expires_at:
         await db.sesiones.delete_one({"_id": session["_id"]})
+        log("introspect: token expirado, sesion borrada -> active=false")
         return {"active": False}
 
     user = await db.usuarios.find_one({"_id": ObjectId(session["user_id"])})
     if user is None or not user.get("activo", True):
+        log("introspect: usuario inexistente o desactivado -> active=false")
         return {"active": False}
+    log(f"introspect: token valido de {ocultar(user['email'])}, roles {user['roles']} (la autorizacion la decide el gateway)")
     return {
         "active": True,
         "user_id": session["user_id"],
@@ -199,7 +226,8 @@ async def introspect(request: TokenRequest):
 
 @app.post("/logout", dependencies=[Depends(verificar_llamada)])
 async def logout(request: TokenRequest):
-    await db.sesiones.delete_one({"token_hash": hash_token(request.token)})
+    res = await db.sesiones.delete_one({"token_hash": hash_token(request.token)})
+    log(f"logout: MongoDB delete quesoysabor_auth.sesiones ({res.deleted_count} sesion revocada)")
     return {"message": "Sesion finalizada"}
 
 
@@ -216,6 +244,7 @@ async def listar_usuarios():
     async for u in db.usuarios.find({}, {"password_hash": 0}).sort("email"):
         usuarios.append({"user_id": str(u["_id"]), "email": u["email"], "nombre": u["nombre"],
                          "roles": u["roles"], "activo": u.get("activo", True)})
+    log(f"MongoDB find quesoysabor_auth.usuarios (sin hash de contrasena): {len(usuarios)} usuarios")
     return usuarios
 
 
@@ -255,6 +284,8 @@ async def desactivar_usuario(user_id: str, x_authenticated_user_id: str = Header
 @app.get("/internal/users/{user_id}", dependencies=[Depends(verificar_llamada)])
 async def usuario_interno(user_id: str):
     user = await db.usuarios.find_one({"_id": ObjectId(user_id)}) if ObjectId.is_valid(user_id) else None
+    log(f"MongoDB find_one quesoysabor_auth.usuarios _id={user_id} (destinatario para notifications): "
+        f"{ocultar(user['email']) if user else 'no existe'}")
     if user is None or not user.get("activo", True):
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
     return {"email": user["email"], "nombre": user["nombre"]}

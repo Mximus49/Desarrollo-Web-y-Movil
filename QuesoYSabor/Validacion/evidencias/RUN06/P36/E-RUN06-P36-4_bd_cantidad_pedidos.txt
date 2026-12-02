@@ -1,0 +1,8 @@
+Consulta independiente de la pantalla
+Hora: 2026-11-28T14:47:41-03:00
+Cantidad de documentos en quesoysabor_orders.pedidos antes y después
+
+{
+  "antes": 12,
+  "despues": 12
+}

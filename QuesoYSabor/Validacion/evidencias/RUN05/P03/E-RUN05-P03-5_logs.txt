@@ -1,0 +1,101 @@
+Extracto de logs de la prueba P03 (RUN05)
+Desde: 2026-11-28T14:39:39-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: e88854dc2a5e, f12746e73873, 89657614b6b8, 2fe49ef259ce
+Referencias de negocio usadas para encontrar ids: 6b0b11dca55187266d8fd33b, 6b0b11dda55187266d8fd33c
+
+--- qys-gateway (28 lineas) ---
+[e88854dc2a5e] G14 POST /api/orders: ruta protegida, roles permitidos ['cliente']
+[e88854dc2a5e] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[e88854dc2a5e] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[e88854dc2a5e] autorizacion OK
+[e88854dc2a5e] se reenvia la cabecera Idempotency-Key a orders
+[e88854dc2a5e] enrutando a orders: POST https://orders:9002/orders (con X-Service-Key de Vault)
+[e88854dc2a5e] POST /api/orders -> 201 (16 ms)
+[f12746e73873] G14 POST /api/orders: ruta protegida, roles permitidos ['cliente']
+[f12746e73873] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[f12746e73873] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[f12746e73873] autorizacion OK
+[f12746e73873] se reenvia la cabecera Idempotency-Key a orders
+[f12746e73873] enrutando a orders: POST https://orders:9002/orders (con X-Service-Key de Vault)
+[f12746e73873] POST /api/orders -> 200 (9 ms)
+[89657614b6b8] G14 POST /api/orders: ruta protegida, roles permitidos ['cliente']
+[89657614b6b8] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[2fe49ef259ce] G14 POST /api/orders: ruta protegida, roles permitidos ['cliente']
+[2fe49ef259ce] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[89657614b6b8] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[89657614b6b8] autorizacion OK
+[89657614b6b8] se reenvia la cabecera Idempotency-Key a orders
+[89657614b6b8] enrutando a orders: POST https://orders:9002/orders (con X-Service-Key de Vault)
+[2fe49ef259ce] Auth Service: token valido, usuario a***@quesoysabor.cl, roles ['cliente']
+[2fe49ef259ce] autorizacion OK
+[2fe49ef259ce] se reenvia la cabecera Idempotency-Key a orders
+[2fe49ef259ce] enrutando a orders: POST https://orders:9002/orders (con X-Service-Key de Vault)
+[89657614b6b8] POST /api/orders -> 201 (21 ms)
+[2fe49ef259ce] POST /api/orders -> 200 (34 ms)
+
+--- qys-auth (12 lineas) ---
+[auth][e88854dc2a5e] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][e88854dc2a5e] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][e88854dc2a5e] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][f12746e73873] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][f12746e73873] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][f12746e73873] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][89657614b6b8] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][89657614b6b8] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][89657614b6b8] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][2fe49ef259ce] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][2fe49ef259ce] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][2fe49ef259ce] introspect: token valido de a***@quesoysabor.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (8 lineas) ---
+[inventory][e88854dc2a5e] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][e88854dc2a5e] MongoDB find_one_and_update quesoysabor_inventory.productos _id=chanco-ahumado: stock 33 -> 32 (reserva de 1)
+[inventory][89657614b6b8] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][89657614b6b8] MongoDB find_one_and_update quesoysabor_inventory.productos _id=chanco-ahumado: stock 32 -> 31 (reserva de 1)
+[inventory][2fe49ef259ce] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][2fe49ef259ce] MongoDB find_one_and_update quesoysabor_inventory.productos _id=chanco-ahumado: stock 31 -> 30 (reserva de 1)
+[inventory][2fe49ef259ce] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][2fe49ef259ce] MongoDB update quesoysabor_inventory.productos _id=chanco-ahumado: stock devuelto +1
+
+--- qys-orders (20 lineas) ---
+[orders][e88854dc2a5e] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][e88854dc2a5e] MongoDB find_one quesoysabor_orders.pedidos por (user_id, idempotency_key): clave nueva
+[orders][e88854dc2a5e] llamando a POST https://inventory:9001/internal/reservar (con X-Service-Key de Vault y X-Request-Id)
+[orders][e88854dc2a5e] respuesta de https://inventory:9001/internal/reservar: 200
+[orders][e88854dc2a5e] MongoDB insert quesoysabor_orders.pedidos: pedido 6b0b11dca55187266d8fd33b RETIRO total 4390 estado PENDIENTE_PAGO con Idempotency-Key
+[orders][f12746e73873] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][f12746e73873] MongoDB find_one quesoysabor_orders.pedidos por (user_id, idempotency_key): ya existe 6b0b11dca55187266d8fd33b
+[orders][f12746e73873] Idempotency-Key repetida: se devuelve el pedido 6b0b11dca55187266d8fd33b sin crear otro ni reservar stock -> 200
+[orders][89657614b6b8] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][89657614b6b8] MongoDB find_one quesoysabor_orders.pedidos por (user_id, idempotency_key): clave nueva
+[orders][89657614b6b8] llamando a POST https://inventory:9001/internal/reservar (con X-Service-Key de Vault y X-Request-Id)
+[orders][2fe49ef259ce] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][2fe49ef259ce] MongoDB find_one quesoysabor_orders.pedidos por (user_id, idempotency_key): clave nueva
+[orders][2fe49ef259ce] llamando a POST https://inventory:9001/internal/reservar (con X-Service-Key de Vault y X-Request-Id)
+[orders][89657614b6b8] respuesta de https://inventory:9001/internal/reservar: 200
+[orders][89657614b6b8] MongoDB insert quesoysabor_orders.pedidos: pedido 6b0b11dda55187266d8fd33c RETIRO total 4390 estado PENDIENTE_PAGO con Idempotency-Key
+[orders][2fe49ef259ce] respuesta de https://inventory:9001/internal/reservar: 200
+[orders][2fe49ef259ce] llamando a POST https://inventory:9001/internal/liberar (con X-Service-Key de Vault y X-Request-Id)
+[orders][2fe49ef259ce] respuesta de https://inventory:9001/internal/liberar: 200
+[orders][2fe49ef259ce] MongoDB insert quesoysabor_orders.pedidos rechazado por el indice unico (user_id, idempotency_key): se devuelve el pedido 6b0b11dda55187266d8fd33c -> 200
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

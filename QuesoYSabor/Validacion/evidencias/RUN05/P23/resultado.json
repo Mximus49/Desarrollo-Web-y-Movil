@@ -1,0 +1,95 @@
+{
+  "run": "RUN05",
+  "prueba": "P23",
+  "flujo": "F08",
+  "ca": [
+    "CA08"
+  ],
+  "escenario": "GraphQL: límites y campos",
+  "viewport": "1366x768",
+  "inicio": "2026-11-28T14:40:51-03:00",
+  "fin": "2026-11-28T14:40:53-03:00",
+  "esperado": "Ambas rechazadas con error; datos permitidos sí llegan",
+  "observado": [
+    "Las dos consultas se envían desde la sesión de ana en el navegador con el cliente del frontend (QYS.api)."
+  ],
+  "chequeos": [
+    {
+      "nombre": "Mis pedidos carga los datos permitidos (misPedidos sin errores)",
+      "ok": true,
+      "detalle": "[e73752ab4ecf]"
+    },
+    {
+      "nombre": "consulta más profunda que el límite rechazada con error",
+      "ok": true,
+      "detalle": "400: Consulta demasiado profunda (7), maximo 5 | Field \"nombre\" must not have a selection since type \"String!\" has no subfields. (X-Request-Id cc7bac2abb59)"
+    },
+    {
+      "nombre": "el campo stock se rechaza para un cliente",
+      "ok": true,
+      "detalle": "200: No autorizado para ver el stock | No autorizado para ver el stock | No autorizado para ver el stock (X-Request-Id 7da889ee6111)"
+    },
+    {
+      "nombre": "los datos permitidos de la misma consulta sí llegan",
+      "ok": true,
+      "detalle": "3 líneas con nombre"
+    },
+    {
+      "nombre": "(verificación INC04) el rechazo del campo stock trae extensions.code FORBIDDEN",
+      "ok": true,
+      "detalle": "FORBIDDEN, FORBIDDEN, FORBIDDEN"
+    },
+    {
+      "nombre": "LOG graphql registra las dos consultas",
+      "ok": true,
+      "detalle": "9 líneas"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN05-P23-1",
+      "archivo": "RUN05/P23/E-RUN05-P23-1_mis_pedidos_graphql.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos cargado por GraphQL"
+    },
+    {
+      "id": "E-RUN05-P23-2",
+      "archivo": "RUN05/P23/E-RUN05-P23-2_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN05-P23-3",
+      "archivo": "RUN05/P23/E-RUN05-P23-3_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "07899d6ae749",
+      "6de4cfba0682",
+      "4d48f29bd9f0",
+      "ecdf6363f1ea",
+      "e73752ab4ecf",
+      "cc7bac2abb59",
+      "7da889ee6111"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 36,
+    "qys-auth": 17,
+    "qys-clients": 0,
+    "qys-inventory": 6,
+    "qys-orders": 4,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 16,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

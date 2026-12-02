@@ -1,0 +1,42 @@
+[
+  {
+    "hora": "2026-11-27T13:31:07-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "28fcbfcf4843",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T17:00:59.502000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:31:07-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "03d612350495",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b09b04ae3e54d7417463780\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":8580,\"creado\":\"2026-11-27T16:31:06.034000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":2,\"subtotal\":8580,\"producto\":{\"id\":\"crema-natural\",\"disponible\":true}}]},{\"id\":\"6b09b03be3e54d741746377f\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":8780,\"creado\":\"2026-11-27T16:30:51.459000\",\"boleta\":{\"folio\":6,\"neto\":7378,\"iva\":1402,\"total\":8780},\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"subtotal\":8780,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]},{\"… [recortado, 3209 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T13:31:07-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders/6b09b04ae3e54d7417463780/cancel",
+    "status": 200,
+    "x_request_id": "ab112bc18eb1",
+    "solicitud": "{\"motivo\":\"Ya no lo voy a retirar (prueba P28)\"}",
+    "respuesta": "{\"id\":\"6b09b04ae3e54d7417463780\",\"estado\":\"ANULADO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"crema-natural\",\"nombre\":\"Queso Crema Natural\",\"cantidad\":2,\"precio_unitario\":4290,\"subtotal\":8580}],\"total\":8580,\"creado\":\"2026-11-27T16:31:06.034000\",\"boleta\":null,\"motivo_anulacion\":\"Ya no lo voy a retirar (prueba P28)\",\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  },
+  {
+    "hora": "2026-11-27T13:31:07-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "18d6baf2afd5",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b09b04ae3e54d7417463780\",\"estado\":\"ANULADO\",\"modalidad\":\"RETIRO\",\"total\":8580,\"creado\":\"2026-11-27T16:31:06.034000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":2,\"subtotal\":8580,\"producto\":{\"id\":\"crema-natural\",\"disponible\":true}}]},{\"id\":\"6b09b03be3e54d741746377f\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":8780,\"creado\":\"2026-11-27T16:30:51.459000\",\"boleta\":{\"folio\":6,\"neto\":7378,\"iva\":1402,\"total\":8780},\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"subtotal\":8780,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]},{\"id\":\"6b… [recortado, 3202 caracteres]"
+  }
+]
