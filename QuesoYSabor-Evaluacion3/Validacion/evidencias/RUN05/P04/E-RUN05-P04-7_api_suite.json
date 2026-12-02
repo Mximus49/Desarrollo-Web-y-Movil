@@ -1,0 +1,12 @@
+[
+  {
+    "hora": "2026-11-28T14:39:43-03:00",
+    "proposito": "preparacion: pedido de la precondicion",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "15546f73e634",
+    "solicitud": "{\"items\":[{\"product_id\":\"quesillo-fresco\",\"cantidad\":1}],\"modalidad\":\"RETIRO\",\"local_retiro\":\"Local Providencia\"}",
+    "respuesta": "{\"id\":\"6b0b11dfa55187266d8fd33e\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"quesillo-fresco\",\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"precio_unitario\":3990,\"subtotal\":3990}],\"total\":3990,\"creado\":\"2026-11-28T17:39:43.646657+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  }
+]

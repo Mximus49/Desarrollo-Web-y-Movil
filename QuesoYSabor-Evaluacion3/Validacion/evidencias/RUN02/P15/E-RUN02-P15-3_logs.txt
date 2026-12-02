@@ -1,0 +1,37 @@
+Extracto de logs de la prueba P15 (RUN02)
+Desde: 2026-11-27T03:02:54-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: (ninguno)
+Referencias de negocio usadas para encontrar ids: (ninguna)
+
+--- qys-gateway (0 lineas) ---
+
+
+--- qys-auth (0 lineas) ---
+
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (0 lineas) ---
+
+
+--- qys-orders (0 lineas) ---
+
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

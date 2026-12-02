@@ -1,0 +1,22 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-27T03:02:39-03:00
+Base: quesoysabor_clients
+Coleccion: clientes
+Filtro: {"_id":"6b091cc4131eaad03c99af26"}
+1 documentos
+
+[
+  {
+    "_id": "6b091cc4131eaad03c99af26",
+    "comuna": "Providencia",
+    "direccion": "Av. Providencia 1234, depto 5",
+    "email": "ana@quesoysabor.cl",
+    "fecha_nacimiento": "1995-04-12",
+    "nombre": "Ana Rojas",
+    "provincia": "Santiago",
+    "region": "Metropolitana de Santiago",
+    "rut": "11111111-1",
+    "sexo": "F",
+    "telefono": "+56911112222"
+  }
+]

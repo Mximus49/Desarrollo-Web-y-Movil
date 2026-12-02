@@ -1,0 +1,102 @@
+[
+  {
+    "hora": "2026-11-28T14:45:41-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "afddebee5e65",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b762\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"expires_at\":\"2026-11-28T18:15:33.980000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:45:41-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/products",
+    "status": 200,
+    "x_request_id": "a9aeded0d481",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true,\"stock\":3,\"activo\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true,\"stock\":31,\"activo\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6… [recortado, 1820 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:45:41-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 200,
+    "x_request_id": "845c574ce964",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b0b12f128cecd092234b762\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"activo\":true},{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b0b12f128cecd092234b765\",\"email\":\"cajero@quesoysabor.cl\",\"nombre\":\"Cajero Virtual\",\"roles\":[\"cajero\"],\"activo\":true},{\"user_id\":\"6b0b13390e690d5a49223d51\",\"email\":\"camila@correo.cl\",\"nombre\":\"Camila Prueba\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b0b13400e690d5a49223d54\",\"email\":\"despacho2@quesoysabor.cl\",\"nombre\":\"Despacho Te… [recortado, 1042 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:45:41-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/clients",
+    "status": 200,
+    "x_request_id": "d070242c1ed5",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b0b12f128cecd092234b760\",\"nombre\":\"Ana Rojas\",\"email\":\"ana@quesoysabor.cl\",\"rut\":\"*****111-1\",\"comuna\":\"Ñuñoa\"}]"
+  },
+  {
+    "hora": "2026-11-28T14:45:42-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/admin/clients",
+    "status": 201,
+    "x_request_id": "64199fa6e5c5",
+    "solicitud": "{\"email\":\"marta@correo.cl\",\"password\":\"[DEPURADO]\",\"nombre\":\"Marta Local\",\"rut\":\"12345678-5\",\"telefono\":\"+56977778888\",\"direccion\":\"Calle de Prueba 123\",\"comuna\":\"Santiago\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1990-05-05\",\"sexo\":\"F\"}",
+    "respuesta": "{\"user_id\":\"6b0b13460e690d5a49223d56\",\"email\":\"marta@correo.cl\",\"nombre\":\"Marta Local\",\"rut\":\"12345678-5\",\"telefono\":\"+56977778888\",\"direccion\":\"Calle de Prueba 123\",\"comuna\":\"Santiago\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1990-05-05\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-28T14:45:42-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/clients",
+    "status": 200,
+    "x_request_id": "e756c16d1e63",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b0b12f128cecd092234b760\",\"nombre\":\"Ana Rojas\",\"email\":\"ana@quesoysabor.cl\",\"rut\":\"*****111-1\",\"comuna\":\"Ñuñoa\"},{\"user_id\":\"6b0b13460e690d5a49223d56\",\"nombre\":\"Marta Local\",\"email\":\"marta@correo.cl\",\"rut\":\"*****678-5\",\"comuna\":\"Santiago\"}]"
+  },
+  {
+    "hora": "2026-11-28T14:45:42-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 200,
+    "x_request_id": "5d907aab378c",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b0b12f128cecd092234b762\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"activo\":true},{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b0b12f128cecd092234b765\",\"email\":\"cajero@quesoysabor.cl\",\"nombre\":\"Cajero Virtual\",\"roles\":[\"cajero\"],\"activo\":true},{\"user_id\":\"6b0b13390e690d5a49223d51\",\"email\":\"camila@correo.cl\",\"nombre\":\"Camila Prueba\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b0b13400e690d5a49223d54\",\"email\":\"despacho2@quesoysabor.cl\",\"nombre\":\"Despacho Te… [recortado, 1164 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:45:44-03:00",
+    "sesion": "marta@correo.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products?en_oferta=true",
+    "status": 200,
+    "x_request_id": "a4ccaf06e1e0",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"manchego-reserva\",\"nombre\":\"Manchego Reserva\",\"categoria\":\"madurado\",\"descripcion\":\"Manchego Reserva artesanal de Queso & Sabor\",\"precio\":8900,\"oferta_pct\":10,\"precio_final\":8010,\"disponible\":true},{\"id\"… [recortado, 797 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:45:45-03:00",
+    "sesion": "marta@correo.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "0509ca5e30b3",
+    "solicitud": "{\"email\":\"marta@correo.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-28T14:45:45-03:00",
+    "sesion": "marta@correo.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "43f61da9e201",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b13460e690d5a49223d56\",\"email\":\"marta@correo.cl\",\"nombre\":\"Marta Local\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:15:45.102000+00:00\"}"
+  }
+]

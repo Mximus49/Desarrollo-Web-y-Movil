@@ -1,0 +1,116 @@
+{
+  "run": "RUN02",
+  "prueba": "P21",
+  "flujo": "F12, F07",
+  "ca": [
+    "CA12",
+    "CA07"
+  ],
+  "escenario": "Caja del día y reenvío de boleta",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T03:03:17-03:00",
+  "fin": "2026-11-27T03:03:22-03:00",
+  "esperado": "Venta con folio y total; nuevo correo",
+  "observado": [
+    "Base: 4 ventas válidas hoy (UTC 2026-11-27) por $23000; venta de referencia 6b091cd3ad137cc5412b4b86 folio 1"
+  ],
+  "chequeos": [
+    {
+      "nombre": "la caja lista la venta con su folio",
+      "ok": true,
+      "detalle": "1 #2b4b86 06:01 Pagado $8.780 Reenviar boleta"
+    },
+    {
+      "nombre": "cantidad y total recaudado iguales a la base",
+      "ok": true,
+      "detalle": "pantalla {\"cantidad\":4,\"total\":23000}, base {\"cantidad\":4,\"total\":23000}"
+    },
+    {
+      "nombre": "POST reenviar boleta responde 200",
+      "ok": true,
+      "detalle": "200 {\"order_id\":\"6b091cd3ad137cc5412b4b86\",\"folio\":1,\"reenviada\":true} (X-Request-Id 2eb6ca3d0110)"
+    },
+    {
+      "nombre": "BD: un registro ENVIADO más en bandeja_salida",
+      "ok": true,
+      "detalle": "1 -> 2"
+    },
+    {
+      "nombre": "nuevo correo .eml en mensajeria/enviados",
+      "ok": true,
+      "detalle": "948bfffccb2a4091a61da50b2dfe495e"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN02-P21-1",
+      "archivo": "RUN02/P21/E-RUN02-P21-1_bd_pedidos_con_boleta.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"boleta\":{\"$ne\":null}}"
+    },
+    {
+      "id": "E-RUN02-P21-2",
+      "archivo": "RUN02/P21/E-RUN02-P21-2_caja_del_dia.png",
+      "tipo": "UI",
+      "descripcion": "Caja del día vista por el cajero"
+    },
+    {
+      "id": "E-RUN02-P21-3",
+      "archivo": "RUN02/P21/E-RUN02-P21-3_boleta_reenviada.png",
+      "tipo": "UI",
+      "descripcion": "Aviso de boleta reenviada"
+    },
+    {
+      "id": "E-RUN02-P21-4",
+      "archivo": "RUN02/P21/E-RUN02-P21-4_bd_bandeja_salida.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_notifications.bandeja_salida {\"order_id\":\"6b091cd3ad137cc5412b4b86\",\"tipo\":\"pedido_pagado\"}"
+    },
+    {
+      "id": "E-RUN02-P21-5",
+      "archivo": "RUN02/P21/E-RUN02-P21-5_correo_reenviado.eml",
+      "tipo": "CORREO",
+      "descripcion": "Correo reenviado 948bfffccb2a4091a61da50b2dfe495e.eml"
+    },
+    {
+      "id": "E-RUN02-P21-6",
+      "archivo": "RUN02/P21/E-RUN02-P21-6_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN02-P21-7",
+      "archivo": "RUN02/P21/E-RUN02-P21-7_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "75a166abbd57",
+      "a8ff896dbf55",
+      "558317a49d1d",
+      "a7101c255da9",
+      "2eb6ca3d0110",
+      "edc28a8d9e1b"
+    ],
+    "referencias": [
+      "6b091cd3ad137cc5412b4b86"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 30,
+    "qys-auth": 16,
+    "qys-clients": 0,
+    "qys-inventory": 0,
+    "qys-orders": 6,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 8,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

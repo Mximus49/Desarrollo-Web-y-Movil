@@ -1,0 +1,102 @@
+[
+  {
+    "hora": "2026-11-27T13:29:49-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "fb861af281dd",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T16:59:08.164000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:49-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "377c4c44b93e",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56911112222\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-27T13:29:49-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "PUT",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "a9841df53d75",
+    "solicitud": "{\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56933334444\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Ñuñoa\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\"}",
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56933334444\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Ñuñoa\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-27T13:29:49-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "fb32c8b01002",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T16:59:08.164000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:49-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "0423867db7b3",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56933334444\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Ñuñoa\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-27T13:29:49-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/logout",
+    "status": 200,
+    "x_request_id": "69ac7c84b2c3",
+    "solicitud": null,
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-27T13:29:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "81bf28fc2716",
+    "solicitud": "{\"email\":\"ana@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-27T13:29:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "8558664d0d94",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T16:59:50.539000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "1e20b8e8027d",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T16:59:50.539000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:29:50-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "23fd44845bc8",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56933334444\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Ñuñoa\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  }
+]

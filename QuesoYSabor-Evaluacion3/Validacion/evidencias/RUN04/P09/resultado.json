@@ -1,0 +1,178 @@
+{
+  "run": "RUN04",
+  "prueba": "P09",
+  "flujo": "F10 (RC2)",
+  "ca": [
+    "CA10"
+  ],
+  "escenario": "Éxito y rechazo: avance de despacho",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:29:43-03:00",
+  "fin": "2026-11-27T13:29:47-03:00",
+  "esperado": "El salto responde 409; el avance llega a ENTREGADO en orden",
+  "observado": [
+    "Para intentar el salto se cambió en el navegador el destino del botón a ENTREGADO (la pantalla no ofrece saltos)."
+  ],
+  "chequeos": [
+    {
+      "nombre": "el salto PAGADO -> ENTREGADO responde 409",
+      "ok": true,
+      "detalle": "409 {\"detail\":\"Desde PAGADO solo se puede pasar a EN_PREPARACION\"} (X-Request-Id 613a9c3f24d3)"
+    },
+    {
+      "nombre": "BD: tras el salto el pedido sigue PAGADO",
+      "ok": true,
+      "detalle": "PAGADO"
+    },
+    {
+      "nombre": "avance a EN_PREPARACION responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id ceb912d8fcc1)"
+    },
+    {
+      "nombre": "BD: pedido EN_PREPARACION",
+      "ok": true,
+      "detalle": "EN_PREPARACION"
+    },
+    {
+      "nombre": "avance a EN_REPARTO responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id f0962b85ca82)"
+    },
+    {
+      "nombre": "BD: pedido EN_REPARTO",
+      "ok": true,
+      "detalle": "EN_REPARTO"
+    },
+    {
+      "nombre": "avance a ENTREGADO responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id d438521d896d)"
+    },
+    {
+      "nombre": "BD: pedido ENTREGADO",
+      "ok": true,
+      "detalle": "ENTREGADO"
+    },
+    {
+      "nombre": "LOG orders: salto rechazado con 409",
+      "ok": true,
+      "detalle": "[orders][613a9c3f24d3] cambio de estado rechazado: desde PAGADO solo se puede pasar a EN_PREPARACION -> 409"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN04-P09-1",
+      "archivo": "RUN04/P09/E-RUN04-P09-1_despacho_pagados.png",
+      "tipo": "UI",
+      "descripcion": "Cola de pedidos pagados en despacho"
+    },
+    {
+      "id": "E-RUN04-P09-2",
+      "archivo": "RUN04/P09/E-RUN04-P09-2_salto_rechazado.png",
+      "tipo": "UI",
+      "descripcion": "Mensaje de rechazo del salto de estado"
+    },
+    {
+      "id": "E-RUN04-P09-3",
+      "archivo": "RUN04/P09/E-RUN04-P09-3_bd_tras_salto.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09aff7e3e54d741746377e\"}}"
+    },
+    {
+      "id": "E-RUN04-P09-4",
+      "archivo": "RUN04/P09/E-RUN04-P09-4_avance_en_preparacion.png",
+      "tipo": "UI",
+      "descripcion": "Pedido avanzado a EN_PREPARACION"
+    },
+    {
+      "id": "E-RUN04-P09-5",
+      "archivo": "RUN04/P09/E-RUN04-P09-5_bd_en_preparacion.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09aff7e3e54d741746377e\"}}"
+    },
+    {
+      "id": "E-RUN04-P09-6",
+      "archivo": "RUN04/P09/E-RUN04-P09-6_avance_en_reparto.png",
+      "tipo": "UI",
+      "descripcion": "Pedido avanzado a EN_REPARTO"
+    },
+    {
+      "id": "E-RUN04-P09-7",
+      "archivo": "RUN04/P09/E-RUN04-P09-7_bd_en_reparto.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09aff7e3e54d741746377e\"}}"
+    },
+    {
+      "id": "E-RUN04-P09-8",
+      "archivo": "RUN04/P09/E-RUN04-P09-8_avance_entregado.png",
+      "tipo": "UI",
+      "descripcion": "Pedido avanzado a ENTREGADO"
+    },
+    {
+      "id": "E-RUN04-P09-9",
+      "archivo": "RUN04/P09/E-RUN04-P09-9_bd_entregado.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09aff7e3e54d741746377e\"}}"
+    },
+    {
+      "id": "E-RUN04-P09-10",
+      "archivo": "RUN04/P09/E-RUN04-P09-10_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN04-P09-11",
+      "archivo": "RUN04/P09/E-RUN04-P09-11_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN04-P09-12",
+      "archivo": "RUN04/P09/E-RUN04-P09-12_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "f1748ea30055",
+      "5d6f85581023",
+      "90d0194d4865",
+      "67242cad3ff2",
+      "613a9c3f24d3",
+      "3559e63ffbd4",
+      "aac417844f89",
+      "ceb912d8fcc1",
+      "24f1f010729a",
+      "8a98c6096f2c",
+      "f0962b85ca82",
+      "32ea3466a3e5",
+      "012c608929d4",
+      "d438521d896d",
+      "0791c0993857",
+      "168a3be34ce9",
+      "59ebeb1025cf",
+      "8d3737ae2bbb"
+    ],
+    "referencias": [
+      "6b09aff7e3e54d741746377e",
+      "6b09aff7ba22c1fd299d891d"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 99,
+    "qys-auth": 53,
+    "qys-clients": 2,
+    "qys-inventory": 2,
+    "qys-orders": 54,
+    "qys-payments": 13,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 32,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 4
+  }
+}

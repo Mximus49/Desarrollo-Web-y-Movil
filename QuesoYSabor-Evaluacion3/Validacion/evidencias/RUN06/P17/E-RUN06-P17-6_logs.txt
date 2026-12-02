@@ -1,0 +1,74 @@
+Extracto de logs de la prueba P17 (RUN06)
+Desde: 2026-11-28T14:45:28-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: d5e94abf22d2, 58f63c0f6aa3, 065cfd5ca599, d052a24a0c0a, eddff29d8d56, f763255c5d82
+Referencias de negocio usadas para encontrar ids: (ninguna)
+
+--- qys-gateway (24 lineas) ---
+[d5e94abf22d2] G05 GET /api/products: ruta publica, no requiere token
+[d5e94abf22d2] enrutando a inventory: GET https://inventory:9001/products (con X-Service-Key de Vault)
+[d5e94abf22d2] GET /api/products -> 200 (8 ms)
+[58f63c0f6aa3] G02 POST /api/auth/register: ruta publica, no requiere token
+[58f63c0f6aa3] enrutando a auth: POST https://auth:8100/register (con X-Service-Key de Vault)
+[58f63c0f6aa3] POST /api/auth/register -> 201 (62 ms)
+[065cfd5ca599] G01 POST /api/auth/login: ruta publica, no requiere token
+[065cfd5ca599] enrutando a auth: POST https://auth:8100/login (con X-Service-Key de Vault)
+[065cfd5ca599] POST /api/auth/login -> 200 (35 ms)
+[d052a24a0c0a] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[d052a24a0c0a] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[d052a24a0c0a] Auth Service: token valido, usuario c***@correo.cl, roles ['cliente']
+[d052a24a0c0a] autorizacion OK
+[d052a24a0c0a] respondido por el gateway con la identidad que entrego el Auth Service
+[d052a24a0c0a] GET /api/auth/me -> 200 (6 ms)
+[eddff29d8d56] G03 POST /api/auth/logout: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[eddff29d8d56] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[eddff29d8d56] Auth Service: token valido, usuario c***@correo.cl, roles ['cliente']
+[eddff29d8d56] autorizacion OK
+[eddff29d8d56] enrutando a auth: POST https://auth:8100/logout (con X-Service-Key de Vault)
+[eddff29d8d56] POST /api/auth/logout -> 200 (10 ms)
+[f763255c5d82] G02 POST /api/auth/register: ruta publica, no requiere token
+[f763255c5d82] enrutando a auth: POST https://auth:8100/register (con X-Service-Key de Vault)
+[f763255c5d82] POST /api/auth/register -> 422 (12 ms)
+
+--- qys-auth (14 lineas) ---
+[auth][58f63c0f6aa3] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][58f63c0f6aa3] registro: correo c***@correo.cl validado con el proveedor de mensajeria
+[auth][58f63c0f6aa3] MongoDB insert quesoysabor_auth.usuarios: cliente c***@correo.cl creado con contrasena en hash PBKDF2
+[auth][065cfd5ca599] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][065cfd5ca599] autenticacion OK c***@correo.cl roles ['cliente']: token emitido, sesion guardada en quesoysabor_auth.sesiones (solo el hash del token)
+[auth][d052a24a0c0a] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][d052a24a0c0a] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][d052a24a0c0a] introspect: token valido de c***@correo.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][eddff29d8d56] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][eddff29d8d56] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][eddff29d8d56] introspect: token valido de c***@correo.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][eddff29d8d56] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][eddff29d8d56] logout: MongoDB delete quesoysabor_auth.sesiones (1 sesion revocada)
+[auth][f763255c5d82] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (2 lineas) ---
+[inventory][d5e94abf22d2] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[inventory][d5e94abf22d2] MongoDB find quesoysabor_inventory.productos filtro {'activo': True, 'oferta_pct': {'$gt': 0}}: 4 productos
+
+--- qys-orders (0 lineas) ---
+
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

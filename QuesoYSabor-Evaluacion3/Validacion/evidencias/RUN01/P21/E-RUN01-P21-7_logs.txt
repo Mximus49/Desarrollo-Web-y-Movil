@@ -1,0 +1,93 @@
+Extracto de logs de la prueba P21 (RUN01)
+Desde: 2026-11-27T03:00:17-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: a714f1302672, 07125de0b8fd, e0a282d1155f, deb5fdb98aee, 37cfc2cab4f7, 8b4208480d2c
+Referencias de negocio usadas para encontrar ids: 6b091c1ef5b7e420e3e20902
+
+--- qys-gateway (30 lineas) ---
+[a714f1302672] G01 POST /api/auth/login: ruta publica, no requiere token
+[a714f1302672] enrutando a auth: POST https://auth:8100/login (con X-Service-Key de Vault)
+[a714f1302672] POST /api/auth/login -> 200 (38 ms)
+[07125de0b8fd] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[07125de0b8fd] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[07125de0b8fd] Auth Service: token valido, usuario c***@quesoysabor.cl, roles ['cajero']
+[07125de0b8fd] autorizacion OK
+[07125de0b8fd] respondido por el gateway con la identidad que entrego el Auth Service
+[07125de0b8fd] GET /api/auth/me -> 200 (7 ms)
+[e0a282d1155f] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[e0a282d1155f] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[e0a282d1155f] Auth Service: token valido, usuario c***@quesoysabor.cl, roles ['cajero']
+[e0a282d1155f] autorizacion OK
+[e0a282d1155f] respondido por el gateway con la identidad que entrego el Auth Service
+[e0a282d1155f] GET /api/auth/me -> 200 (8 ms)
+[deb5fdb98aee] G30 GET /api/admin/caja: ruta protegida, roles permitidos ['admin', 'cajero', 'dueno']
+[deb5fdb98aee] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[deb5fdb98aee] Auth Service: token valido, usuario c***@quesoysabor.cl, roles ['cajero']
+[deb5fdb98aee] autorizacion OK
+[deb5fdb98aee] enrutando a orders: GET https://orders:9002/admin/caja (con X-Service-Key de Vault)
+[deb5fdb98aee] GET /api/admin/caja -> 200 (19 ms)
+[8b4208480d2c] OPTIONS /api/admin/orders/6b091c1ef5b7e420e3e20902/boleta -> 200 (0 ms)
+INFO:     172.19.0.1:52600 - "OPTIONS /api/admin/orders/6b091c1ef5b7e420e3e20902/boleta HTTP/1.1" 200 OK
+[37cfc2cab4f7] G31 POST /api/admin/orders/6b091c1ef5b7e420e3e20902/boleta: ruta protegida, roles permitidos ['admin', 'cajero']
+[37cfc2cab4f7] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[37cfc2cab4f7] Auth Service: token valido, usuario c***@quesoysabor.cl, roles ['cajero']
+[37cfc2cab4f7] autorizacion OK
+[37cfc2cab4f7] enrutando a orders: POST https://orders:9002/admin/orders/6b091c1ef5b7e420e3e20902/boleta (con X-Service-Key de Vault)
+[37cfc2cab4f7] POST /api/admin/orders/6b091c1ef5b7e420e3e20902/boleta -> 200 (17 ms)
+INFO:     172.19.0.1:52608 - "POST /api/admin/orders/6b091c1ef5b7e420e3e20902/boleta HTTP/1.1" 200 OK
+
+--- qys-auth (16 lineas) ---
+[auth][a714f1302672] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][a714f1302672] autenticacion OK c***@quesoysabor.cl roles ['cajero']: token emitido, sesion guardada en quesoysabor_auth.sesiones (solo el hash del token)
+[auth][07125de0b8fd] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][07125de0b8fd] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][07125de0b8fd] introspect: token valido de c***@quesoysabor.cl, roles ['cajero'] (la autorizacion la decide el gateway)
+[auth][e0a282d1155f] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][e0a282d1155f] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][e0a282d1155f] introspect: token valido de c***@quesoysabor.cl, roles ['cajero'] (la autorizacion la decide el gateway)
+[auth][deb5fdb98aee] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][deb5fdb98aee] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][deb5fdb98aee] introspect: token valido de c***@quesoysabor.cl, roles ['cajero'] (la autorizacion la decide el gateway)
+[auth][37cfc2cab4f7] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][37cfc2cab4f7] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][37cfc2cab4f7] introspect: token valido de c***@quesoysabor.cl, roles ['cajero'] (la autorizacion la decide el gateway)
+[auth][37cfc2cab4f7] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][37cfc2cab4f7] MongoDB find_one quesoysabor_auth.usuarios _id=6b091c0f03594deb309bcd4d (destinatario para notifications): a***@quesoysabor.cl
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (0 lineas) ---
+
+
+--- qys-orders (6 lineas) ---
+[orders][deb5fdb98aee] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][deb5fdb98aee] MongoDB find quesoysabor_orders.pedidos con boleta del 2026-11-27 (caja WEB-01): 5 ventas
+[orders][37cfc2cab4f7] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][37cfc2cab4f7] MongoDB find_one quesoysabor_orders.pedidos _id=6b091c1ef5b7e420e3e20902: PAGADO
+[orders][37cfc2cab4f7] STOMP SEND /queue/pedidos en rabbitmq:61613: pedido_pagado pedido 6b091c1ef5b7e420e3e20902
+INFO:     172.18.0.15:47256 - "POST /admin/orders/6b091c1ef5b7e420e3e20902/boleta HTTP/1.1" 200 OK
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (8 lineas) ---
+[notifications][37cfc2cab4f7] mensaje STOMP recibido de /queue/pedidos (message-id T_notificaciones@@session-2vEC6pH-h9rlW1WWfzLErQ@@11)
+[notifications][37cfc2cab4f7] evento pedido_pagado del pedido 6b091c1ef5b7e420e3e20902
+[notifications][37cfc2cab4f7] llamando a auth: GET https://auth:8100/internal/users/6b091c0f03594deb309bcd4d (con X-Service-Key de Vault y X-Request-Id)
+[notifications][37cfc2cab4f7] respuesta de auth: 200
+[notifications][37cfc2cab4f7] enviando correo por la API de mensajeria: POST https://mensajeria:8300/v1/enviar para a***@quesoysabor.cl
+[notifications][37cfc2cab4f7] [CORREO ENVIADO] pedido_pagado pedido 6b091c1ef5b7e420e3e20902 a a***@quesoysabor.cl, asunto 'Boleta electronica N° 1 - Queso & Sabor', message_id b4793fb3751745e5b4df75ecf4ca5700 (b4793fb3751745e5b4df75ecf4ca5700.eml en mensajeria/enviados)
+[notifications][37cfc2cab4f7] MongoDB insert quesoysabor_notifications.bandeja_salida: envio registrado con estado ENVIADO
+[notifications][37cfc2cab4f7] ACK enviado al broker: mensaje procesado
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

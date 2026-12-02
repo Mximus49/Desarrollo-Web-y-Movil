@@ -1,0 +1,6 @@
+# No se envian al build: dependencias de Windows, claves privadas y correos generados
+graphql/node_modules
+**/__pycache__
+certs
+mensajeria/enviados
+evidencias

@@ -1,0 +1,164 @@
+[
+  {
+    "hora": "2026-11-28T14:39:26-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products?en_oferta=true",
+    "status": 200,
+    "x_request_id": "c43827771257",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"manchego-reserva\",\"nombre\":\"Manchego Reserva\",\"categoria\":\"madurado\",\"descripcion\":\"Manchego Reserva artesanal de Queso & Sabor\",\"precio\":8900,\"oferta_pct\":10,\"precio_final\":8010,\"disponible\":true},{\"id\"… [recortado, 797 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:27-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "b9e470d4b51b",
+    "solicitud": "{\"email\":\"ana@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-28T14:39:27-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "43e2527240e2",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:09:27.437000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:27-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "7bcefb248bf5",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:09:27.437000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:27-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products",
+    "status": 200,
+    "x_request_id": "b300588252a0",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6490,\"oferta_pct\":0,\"precio_final\":6490,\"disponibl… [recortado, 1622 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "d2d118cf8ad1",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:09:27.437000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "614c021166e8",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56911112222\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-28T14:39:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "925df2c85bc4",
+    "solicitud": "{\"items\":[{\"product_id\":\"chanco-ahumado\",\"cantidad\":2}],\"modalidad\":\"DESPACHO\"}",
+    "idempotency_key": "bb5da3f1-1c7e-4981-93d9-3d0a90b56174",
+    "respuesta": "{\"id\":\"6b0b11d0a55187266d8fd33a\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-28T17:39:28.740440+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:30-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/payments",
+    "status": 201,
+    "x_request_id": "cdf51087e746",
+    "solicitud": "{\"order_id\":\"6b0b11d0a55187266d8fd33a\"}",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:39:30-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8400/pagar?payment_id=6b0b11d2222b18dfe7dca1ae&monto=8780&order_id=6b0b11d0a55187266d8fd33a&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php",
+    "status": 200,
+    "x_request_id": null,
+    "solicitud": null,
+    "respuesta": "<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Pasarela de pagos simulada</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#222}\n.aviso{background:#fff3cd;border:1px solid #e0c36b;padding:8px 12px;border-radius:4px}\n.monto{font-size:2em;margin:16px 0}\nbutton{font-size:1em;padding:10px 20px;margin:8px 8px 0 0;border:0;border-radius:4px;cursor:pointer;color:#fff}\n.aprobar{background:#2e7d32}.rechazar{background:#c62828}\n</style><… [recortado, 1560 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:30-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8400/confirmar",
+    "status": 303,
+    "x_request_id": null,
+    "solicitud": "payment_id=6b0b11d2222b18dfe7dca1ae&monto=8780&order_id=6b0b11d0a55187266d8fd33a&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php&estado=APROBADO",
+    "location": "http://localhost:8080/pedidos.php?pago=APROBADO&order_id=6b0b11d0a55187266d8fd33a&detalle=Pago+aprobado",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:39:30-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "08065ae95d89",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:09:27.437000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:30-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/orders/6b0b11d0a55187266d8fd33a",
+    "status": 200,
+    "x_request_id": "ef117b38f603",
+    "solicitud": null,
+    "respuesta": "{\"id\":\"6b0b11d0a55187266d8fd33a\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-28T17:39:28.740000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-28T17:39:30.480263+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:30-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "afa743be14f9",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b11d0a55187266d8fd33a\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":8780,\"creado\":\"2026-11-28T17:39:28.740000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780},\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"subtotal\":8780,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]}]}}"
+  },
+  {
+    "hora": "2026-11-28T14:39:30-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "7321a6ee6230",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b11d0a55187266d8fd33a\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":8780,\"creado\":\"2026-11-28T17:39:28.740000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780},\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"subtotal\":8780,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]}]}}"
+  },
+  {
+    "hora": "2026-11-28T14:39:30-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "2898b48756b4",
+    "solicitud": "{\"query\":\"query Detalle($id: ID!) { resumenPedido(id: $id) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad precioUnitario subtotal producto { id nombre categoria precioFinal disponible } } } }\",\"variables\":{\"id\":\"6b0b11d0a55187266d8fd33a\"}}",
+    "respuesta": "{\"data\":{\"resumenPedido\":{\"id\":\"6b0b11d0a55187266d8fd33a\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":8780,\"creado\":\"2026-11-28T17:39:28.740000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780},\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precioUnitario\":4390,\"subtotal\":8780,\"producto\":{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"precioFinal\":4390,\"disponible\":true}}]}}}"
+  }
+]

@@ -1,0 +1,8 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-28T14:45:31-03:00
+Base: quesoysabor_auth
+Coleccion: usuarios
+Filtro: {"email":"noexiste@correo.cl"}
+0 documentos
+
+[]

@@ -1,0 +1,113 @@
+{
+  "run": "RUN02",
+  "prueba": "P02",
+  "flujo": "F05 (RC1)",
+  "ca": [
+    "CA05"
+  ],
+  "escenario": "Rechazo: más que el stock",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T03:02:02-03:00",
+  "fin": "2026-11-27T03:02:08-03:00",
+  "esperado": "409 \"Sin stock suficiente\", mensaje en pantalla, sin pedido nuevo y stock sin cambio",
+  "observado": [
+    "Carrito muestra: \"Algún producto ya no existe o no tiene stock suficiente. Ajusta el carrito y vuelve a intentar. Detalle: Sin stock suficiente de azul-andino Código de seguimiento: 057eae1c0e5b\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "POST /api/orders responde 409 \"Sin stock suficiente\"",
+      "ok": true,
+      "detalle": "409 {\"detail\":\"Sin stock suficiente de azul-andino\"} (X-Request-Id 057eae1c0e5b)"
+    },
+    {
+      "nombre": "mensaje de falta de stock en pantalla con código de seguimiento",
+      "ok": true,
+      "detalle": "Algún producto ya no existe o no tiene stock suficiente. Ajusta el carrito y vuelve a intentar. Detalle: Sin stock suficiente de azul-andino Código de seguimiento: 057eae1c0e5b"
+    },
+    {
+      "nombre": "BD: sin pedido nuevo",
+      "ok": true,
+      "detalle": "1 -> 1 pedidos de ana"
+    },
+    {
+      "nombre": "BD: stock de azul-andino sin cambio",
+      "ok": true,
+      "detalle": "3 -> 3"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN02-P02-1",
+      "archivo": "RUN02/P02/E-RUN02-P02-1_bd_pedidos_ana_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"user_id\":\"6b091cc4131eaad03c99af26\"}"
+    },
+    {
+      "id": "E-RUN02-P02-2",
+      "archivo": "RUN02/P02/E-RUN02-P02-2_bd_stock_azul_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"azul-andino\"}"
+    },
+    {
+      "id": "E-RUN02-P02-3",
+      "archivo": "RUN02/P02/E-RUN02-P02-3_carrito_20_azul.png",
+      "tipo": "UI",
+      "descripcion": "Carrito con 20 Azul Andino (stock 3)"
+    },
+    {
+      "id": "E-RUN02-P02-4",
+      "archivo": "RUN02/P02/E-RUN02-P02-4_carrito_rechazo_stock.png",
+      "tipo": "UI",
+      "descripcion": "Mensaje de stock insuficiente"
+    },
+    {
+      "id": "E-RUN02-P02-5",
+      "archivo": "RUN02/P02/E-RUN02-P02-5_bd_pedidos_ana_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"user_id\":\"6b091cc4131eaad03c99af26\"}"
+    },
+    {
+      "id": "E-RUN02-P02-6",
+      "archivo": "RUN02/P02/E-RUN02-P02-6_bd_stock_azul_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"azul-andino\"}"
+    },
+    {
+      "id": "E-RUN02-P02-7",
+      "archivo": "RUN02/P02/E-RUN02-P02-7_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN02-P02-8",
+      "archivo": "RUN02/P02/E-RUN02-P02-8_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "b21b30115bc0",
+      "b52da694c7b8",
+      "3561d4c9591e",
+      "6dc06db3410d",
+      "057eae1c0e5b"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 28,
+    "qys-auth": 12,
+    "qys-clients": 4,
+    "qys-inventory": 3,
+    "qys-orders": 6,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

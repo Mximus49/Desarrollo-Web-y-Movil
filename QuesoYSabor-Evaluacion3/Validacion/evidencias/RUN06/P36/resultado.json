@@ -1,0 +1,100 @@
+{
+  "run": "RUN06",
+  "prueba": "P36",
+  "flujo": "F05, F17",
+  "ca": [
+    "CA17",
+    "CA05"
+  ],
+  "escenario": "Compra sin sesión",
+  "viewport": "1366x768",
+  "inicio": "2026-11-28T14:47:37-03:00",
+  "fin": "2026-11-28T14:47:41-03:00",
+  "esperado": "El carrito no muestra Pagar sino un botón para iniciar sesión; la API responde 401; no se crea pedido ni cambia el stock",
+  "observado": [
+    "Se envía POST /api/orders sin token desde la página del visitante con el cliente del frontend (QYS.api)."
+  ],
+  "chequeos": [
+    {
+      "nombre": "el carrito de un visitante no muestra Pagar sino un botón para iniciar sesión",
+      "ok": true,
+      "detalle": "Inicia sesión con tu cuenta de cliente para pagar.\n\nIniciar sesión"
+    },
+    {
+      "nombre": "POST /api/orders sin token responde 401",
+      "ok": true,
+      "detalle": "{\"status\":401,\"cuerpo\":{\"detail\":\"Bearer token requerido\"},\"requestId\":\"134ad8a90099\"}"
+    },
+    {
+      "nombre": "BD: no se creó pedido ni cambió el stock",
+      "ok": true,
+      "detalle": "pedidos 12 -> 12; stock 39 -> 39"
+    },
+    {
+      "nombre": "LOG gateway: rechazo sin token antes de llegar a orders",
+      "ok": true,
+      "detalle": "[134ad8a90099] sin token Bearer -> 401"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN06-P36-1",
+      "archivo": "RUN06/P36/E-RUN06-P36-1_bd_stock_mantecoso_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"mantecoso-anejo\"}"
+    },
+    {
+      "id": "E-RUN06-P36-2",
+      "archivo": "RUN06/P36/E-RUN06-P36-2_carrito_sin_sesion.png",
+      "tipo": "UI",
+      "descripcion": "Carrito de un visitante con un producto"
+    },
+    {
+      "id": "E-RUN06-P36-3",
+      "archivo": "RUN06/P36/E-RUN06-P36-3_bd_stock_mantecoso_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"mantecoso-anejo\"}"
+    },
+    {
+      "id": "E-RUN06-P36-4",
+      "archivo": "RUN06/P36/E-RUN06-P36-4_bd_cantidad_pedidos.txt",
+      "tipo": "BD",
+      "descripcion": "Cantidad de documentos en quesoysabor_orders.pedidos antes y después"
+    },
+    {
+      "id": "E-RUN06-P36-5",
+      "archivo": "RUN06/P36/E-RUN06-P36-5_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN06-P36-6",
+      "archivo": "RUN06/P36/E-RUN06-P36-6_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "adb7172001b6",
+      "81c43fede6ee",
+      "134ad8a90099"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 9,
+    "qys-auth": 0,
+    "qys-clients": 0,
+    "qys-inventory": 4,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

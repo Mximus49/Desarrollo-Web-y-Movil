@@ -1,0 +1,62 @@
+[
+  {
+    "hora": "2026-11-27T03:00:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "b8b00157fb14",
+    "solicitud": "{\"email\":\"ana@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-27T03:00:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "f83472255d16",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4d\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:30:28.190000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "a0b8b94300ca",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4d\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:30:28.190000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "d6754d79eb02",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b091c44f5b7e420e3e2090b\",\"estado\":\"ENTREGADO\",\"modalidad\":\"DESPACHO\",\"total\":5940,\"creado\":\"2026-11-27T05:59:32.041000\",\"boleta\":{\"folio\":5,\"neto\":4992,\"iva\":948,\"total\":5940},\"lineas\":[{\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"subtotal\":5940,\"producto\":{\"id\":\"mantecoso-anejo\",\"disponible\":true}}]},{\"id\":\"6b091c41f5b7e420e3e2090a\",\"estado\":\"EN_PREPARACION\",\"modalidad\":\"DESPACHO\",\"total\":4290,\"creado\":\"2026-11-27T05:59:29.153000\",\"boleta\":{\"folio\":4,\"neto\":3605,\"iva\":685,\"total\":4290},\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":1,\"subtotal\":4290,\"producto… [recortado, 2634 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:00:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 400,
+    "x_request_id": "cc2da8ab93d4",
+    "solicitud": "{\"query\":\"{ misPedidos(limite: 1) { lineas { producto { nombre { a { b { c } } } } } } }\"}",
+    "respuesta": "{\"errors\":[{\"message\":\"Consulta demasiado profunda (7), maximo 5\",\"extensions\":{\"code\":\"GRAPHQL_VALIDATION_FAILED\"}},{\"message\":\"Field \\\"nombre\\\" must not have a selection since type \\\"String!\\\" has no subfields.\",\"extensions\":{\"code\":\"GRAPHQL_VALIDATION_FAILED\"}}]}"
+  },
+  {
+    "hora": "2026-11-27T03:00:28-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "02250f6e5e91",
+    "solicitud": "{\"query\":\"{ misPedidos(limite: 3) { id lineas { nombre producto { nombre stock } } } }\"}",
+    "respuesta": "{\"errors\":[{\"message\":\"No autorizado para ver el stock\",\"locations\":[{\"line\":1,\"column\":64}],\"path\":[\"misPedidos\",0,\"lineas\",0,\"producto\",\"stock\"],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"exception\":{\"message\":\"No autorizado para ver el stock\"}}},{\"message\":\"No autorizado para ver el stock\",\"locations\":[{\"line\":1,\"column\":64}],\"path\":[\"misPedidos\",1,\"lineas\",0,\"producto\",\"stock\"],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"exception\":{\"message\":\"No autorizado para ver el stock\"}}},{\"message\":\"No autorizado para ver el stock\",\"locations\":[{\"line\":1,\"column\":64}],\"path\":[\"misPedidos\",2,\"l… [recortado, 1148 caracteres]"
+  }
+]

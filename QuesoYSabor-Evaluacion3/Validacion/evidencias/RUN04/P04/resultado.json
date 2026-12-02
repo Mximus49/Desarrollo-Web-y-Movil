@@ -1,0 +1,116 @@
+{
+  "run": "RUN04",
+  "prueba": "P04",
+  "flujo": "F06 (RC1)",
+  "ca": [
+    "CA06"
+  ],
+  "escenario": "Rechazo en la pasarela",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:29:24-03:00",
+  "fin": "2026-11-27T13:29:27-03:00",
+  "esperado": "Pedido sigue PENDIENTE_PAGO, pago RECHAZADO, la interfaz lo informa",
+  "observado": [
+    "Mis pedidos: \"La pasarela rechazó el pago: Pago rechazado. El pedido sigue pendiente; puedes intentar pagarlo de nuevo.\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "la interfaz informa el rechazo",
+      "ok": true,
+      "detalle": "La pasarela rechazó el pago: Pago rechazado. El pedido sigue pendiente; puedes intentar pagarlo de nuevo."
+    },
+    {
+      "nombre": "BD: pedido sigue PENDIENTE_PAGO",
+      "ok": true,
+      "detalle": "PENDIENTE_PAGO"
+    },
+    {
+      "nombre": "BD: pago RECHAZADO",
+      "ok": true,
+      "detalle": "[\"RECHAZADO\"]"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN04-P04-1",
+      "archivo": "RUN04/P04/E-RUN04-P04-1_mis_pedidos_pendiente.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos con el pedido pendiente de pago"
+    },
+    {
+      "id": "E-RUN04-P04-2",
+      "archivo": "RUN04/P04/E-RUN04-P04-2_pasarela.png",
+      "tipo": "UI",
+      "descripcion": "Pasarela simulada antes de rechazar"
+    },
+    {
+      "id": "E-RUN04-P04-3",
+      "archivo": "RUN04/P04/E-RUN04-P04-3_pago_rechazado.png",
+      "tipo": "UI",
+      "descripcion": "Aviso de pago rechazado y pedido aún pendiente"
+    },
+    {
+      "id": "E-RUN04-P04-4",
+      "archivo": "RUN04/P04/E-RUN04-P04-4_bd_pedido.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09afe4e3e54d7417463779\"}}"
+    },
+    {
+      "id": "E-RUN04-P04-5",
+      "archivo": "RUN04/P04/E-RUN04-P04-5_bd_pago.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_payments.pagos {\"order_id\":\"6b09afe4e3e54d7417463779\"}"
+    },
+    {
+      "id": "E-RUN04-P04-6",
+      "archivo": "RUN04/P04/E-RUN04-P04-6_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN04-P04-7",
+      "archivo": "RUN04/P04/E-RUN04-P04-7_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    },
+    {
+      "id": "E-RUN04-P04-8",
+      "archivo": "RUN04/P04/E-RUN04-P04-8_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "6814b5922262",
+      "6811fd1e9290",
+      "ea5798be3a87",
+      "08e6b45f5cfd",
+      "c23414524bab",
+      "5063a7ce1699",
+      "05cb2c0ec4bd",
+      "770fbdcaf06f",
+      "4040511661b2",
+      "ba0f0c321d30"
+    ],
+    "referencias": [
+      "6b09afe4e3e54d7417463779",
+      "6b09afe5ba22c1fd299d8913"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 45,
+    "qys-auth": 21,
+    "qys-clients": 0,
+    "qys-inventory": 8,
+    "qys-orders": 13,
+    "qys-payments": 11,
+    "qys-analytics": 0,
+    "qys-graphql": 21,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 7
+  }
+}

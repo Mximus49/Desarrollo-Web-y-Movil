@@ -1,0 +1,42 @@
+[
+  {
+    "hora": "2026-11-27T03:02:46-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "d335e776e8e1",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091cc4131eaad03c99af26\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:32:41.053000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:02:46-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/products",
+    "status": 403,
+    "x_request_id": "58aa03cd594b",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-27T03:02:46-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 403,
+    "x_request_id": "5ab6466b170f",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-27T03:02:46-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/clients",
+    "status": 403,
+    "x_request_id": "b7361a7d0be4",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  }
+]

@@ -1,0 +1,343 @@
+{
+  "run": "RUN06",
+  "prueba": "P39",
+  "flujo": "Responsivo, F09, F10 (RC2)",
+  "ca": [
+    "CA09",
+    "CA10"
+  ],
+  "escenario": "RC2 en móvil 390x844 emulado (P07, P28, P09 y P29)",
+  "viewport": "390x844",
+  "inicio": "2026-11-28T14:47:58-03:00",
+  "fin": "2026-11-28T14:48:12-03:00",
+  "esperado": "Mismo resultado que en escritorio",
+  "observado": [
+    "Viewport móvil 390x844 emulado en Chromium (isMobile, hasTouch); no equivale a un dispositivo físico.",
+    "Precondición: pedido 6b0b13ce9c402039a98e9218 PAGADO; stock de quesillo-fresco 47 -> 45 por la reserva",
+    "Precondición: pedido 6b0b13d29c402039a98e9219 PENDIENTE_PAGO; stock de crema-natural 29 -> 27 por la reserva",
+    "Para intentar el salto se cambió en el navegador el destino del botón a ENTREGADO (la pantalla no ofrece saltos).",
+    "Cola en pantalla: 5a6505, 5a650a, 5a650f, 8e9216, 8e9217; base por creado: 5a6505 (2026-11-28T17:44:30.474Z), 5a650a (2026-11-28T17:44:48.307Z), 5a650f (2026-11-28T17:46:16.666Z), 8e9216 (2026-11-28T17:46:53.916Z), 8e9217 (2026-11-28T17:47:54.266Z)"
+  ],
+  "chequeos": [
+    {
+      "nombre": "POST cancel responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id 63c32383c38c)"
+    },
+    {
+      "nombre": "BD: ANULADO con motivo y reembolso pendiente",
+      "ok": true,
+      "detalle": "ANULADO, motivo \"Me equivoqué de producto (prueba P07)\", reembolso_pendiente true"
+    },
+    {
+      "nombre": "BD: stock devuelto a su valor anterior",
+      "ok": true,
+      "detalle": "47 -> 45 -> 47"
+    },
+    {
+      "nombre": "POST cancel responde 200 con el pedido ANULADO",
+      "ok": true,
+      "detalle": "200 (X-Request-Id f11b3c2e51ae)"
+    },
+    {
+      "nombre": "BD: ANULADO con motivo y sin reembolso pendiente",
+      "ok": true,
+      "detalle": "ANULADO, motivo \"Ya no lo voy a retirar (prueba P28)\", reembolso_pendiente undefined"
+    },
+    {
+      "nombre": "BD: stock devuelto al valor anterior al pedido",
+      "ok": true,
+      "detalle": "29 -> 27 -> 29"
+    },
+    {
+      "nombre": "el salto PAGADO -> ENTREGADO responde 409",
+      "ok": true,
+      "detalle": "409 {\"detail\":\"Desde PAGADO solo se puede pasar a EN_PREPARACION\"} (X-Request-Id 5251cfff4ebd)"
+    },
+    {
+      "nombre": "BD: tras el salto el pedido sigue PAGADO",
+      "ok": true,
+      "detalle": "PAGADO"
+    },
+    {
+      "nombre": "avance a EN_PREPARACION responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id 127ccf1fcce4)"
+    },
+    {
+      "nombre": "BD: pedido EN_PREPARACION",
+      "ok": true,
+      "detalle": "EN_PREPARACION"
+    },
+    {
+      "nombre": "avance a EN_REPARTO responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id e40457b2cdd3)"
+    },
+    {
+      "nombre": "BD: pedido EN_REPARTO",
+      "ok": true,
+      "detalle": "EN_REPARTO"
+    },
+    {
+      "nombre": "avance a ENTREGADO responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id 877a6cd0ae3c)"
+    },
+    {
+      "nombre": "BD: pedido ENTREGADO",
+      "ok": true,
+      "detalle": "ENTREGADO"
+    },
+    {
+      "nombre": "LOG orders: salto rechazado con 409",
+      "ok": true,
+      "detalle": "[orders][5251cfff4ebd] cambio de estado rechazado: desde PAGADO solo se puede pasar a EN_PREPARACION -> 409"
+    },
+    {
+      "nombre": "la cola muestra al menos tres pedidos pagados",
+      "ok": true,
+      "detalle": "5 tarjetas"
+    },
+    {
+      "nombre": "la cola en pantalla va del más antiguo al más nuevo, igual que la base",
+      "ok": true,
+      "detalle": "pantalla 5a6505,5a650a,5a650f,8e9216,8e9217; base 5a6505,5a650a,5a650f,8e9216,8e9217"
+    },
+    {
+      "nombre": "GET /api/admin/orders?estado=PAGADO responde 200",
+      "ok": true,
+      "detalle": "[bc1d62504570]"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN06-P39-1",
+      "archivo": "RUN06/P39/E-RUN06-P39-1_bd_stock_quesillo_inicial.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"quesillo-fresco\"}"
+    },
+    {
+      "id": "E-RUN06-P39-2",
+      "archivo": "RUN06/P39/E-RUN06-P39-2_bd_pedido_precondicion.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b13ce9c402039a98e9218\"}}"
+    },
+    {
+      "id": "E-RUN06-P39-3",
+      "archivo": "RUN06/P39/E-RUN06-P39-3_mis_pedidos_pagado.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos con el pedido pagado y el botón Anular"
+    },
+    {
+      "id": "E-RUN06-P39-4",
+      "archivo": "RUN06/P39/E-RUN06-P39-4_pedido_anulado.png",
+      "tipo": "UI",
+      "descripcion": "Pedido anulado en Mis pedidos"
+    },
+    {
+      "id": "E-RUN06-P39-5",
+      "archivo": "RUN06/P39/E-RUN06-P39-5_bd_pedido.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b13ce9c402039a98e9218\"}}"
+    },
+    {
+      "id": "E-RUN06-P39-6",
+      "archivo": "RUN06/P39/E-RUN06-P39-6_bd_stock_quesillo_final.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"quesillo-fresco\"}"
+    },
+    {
+      "id": "E-RUN06-P39-7",
+      "archivo": "RUN06/P39/E-RUN06-P39-7_bd_stock_crema_inicial.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"crema-natural\"}"
+    },
+    {
+      "id": "E-RUN06-P39-8",
+      "archivo": "RUN06/P39/E-RUN06-P39-8_bd_pedido_precondicion.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b13d29c402039a98e9219\"}}"
+    },
+    {
+      "id": "E-RUN06-P39-9",
+      "archivo": "RUN06/P39/E-RUN06-P39-9_mis_pedidos_pendiente.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos con el pedido pendiente y el botón Anular"
+    },
+    {
+      "id": "E-RUN06-P39-10",
+      "archivo": "RUN06/P39/E-RUN06-P39-10_pedido_anulado.png",
+      "tipo": "UI",
+      "descripcion": "Pedido pendiente anulado en Mis pedidos"
+    },
+    {
+      "id": "E-RUN06-P39-11",
+      "archivo": "RUN06/P39/E-RUN06-P39-11_bd_pedido.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b13d29c402039a98e9219\"}}"
+    },
+    {
+      "id": "E-RUN06-P39-12",
+      "archivo": "RUN06/P39/E-RUN06-P39-12_bd_stock_crema_final.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"crema-natural\"}"
+    },
+    {
+      "id": "E-RUN06-P39-13",
+      "archivo": "RUN06/P39/E-RUN06-P39-13_despacho_pagados.png",
+      "tipo": "UI",
+      "descripcion": "Cola de pedidos pagados en despacho"
+    },
+    {
+      "id": "E-RUN06-P39-14",
+      "archivo": "RUN06/P39/E-RUN06-P39-14_salto_rechazado.png",
+      "tipo": "UI",
+      "descripcion": "Mensaje de rechazo del salto de estado"
+    },
+    {
+      "id": "E-RUN06-P39-15",
+      "archivo": "RUN06/P39/E-RUN06-P39-15_bd_tras_salto.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b13d69c402039a98e921a\"}}"
+    },
+    {
+      "id": "E-RUN06-P39-16",
+      "archivo": "RUN06/P39/E-RUN06-P39-16_avance_en_preparacion.png",
+      "tipo": "UI",
+      "descripcion": "Pedido avanzado a EN_PREPARACION"
+    },
+    {
+      "id": "E-RUN06-P39-17",
+      "archivo": "RUN06/P39/E-RUN06-P39-17_bd_en_preparacion.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b13d69c402039a98e921a\"}}"
+    },
+    {
+      "id": "E-RUN06-P39-18",
+      "archivo": "RUN06/P39/E-RUN06-P39-18_avance_en_reparto.png",
+      "tipo": "UI",
+      "descripcion": "Pedido avanzado a EN_REPARTO"
+    },
+    {
+      "id": "E-RUN06-P39-19",
+      "archivo": "RUN06/P39/E-RUN06-P39-19_bd_en_reparto.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b13d69c402039a98e921a\"}}"
+    },
+    {
+      "id": "E-RUN06-P39-20",
+      "archivo": "RUN06/P39/E-RUN06-P39-20_avance_entregado.png",
+      "tipo": "UI",
+      "descripcion": "Pedido avanzado a ENTREGADO"
+    },
+    {
+      "id": "E-RUN06-P39-21",
+      "archivo": "RUN06/P39/E-RUN06-P39-21_bd_entregado.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b0b13d69c402039a98e921a\"}}"
+    },
+    {
+      "id": "E-RUN06-P39-22",
+      "archivo": "RUN06/P39/E-RUN06-P39-22_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN06-P39-23",
+      "archivo": "RUN06/P39/E-RUN06-P39-23_bd_pagados_orden_llegada.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"estado\":\"PAGADO\"}"
+    },
+    {
+      "id": "E-RUN06-P39-24",
+      "archivo": "RUN06/P39/E-RUN06-P39-24_cola_despacho.png",
+      "tipo": "UI",
+      "descripcion": "Cola de despacho con el filtro Pagados"
+    },
+    {
+      "id": "E-RUN06-P39-25",
+      "archivo": "RUN06/P39/E-RUN06-P39-25_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN06-P39-26",
+      "archivo": "RUN06/P39/E-RUN06-P39-26_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN06-P39-27",
+      "archivo": "RUN06/P39/E-RUN06-P39-27_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "e027544773bb",
+      "0b3436e5943b",
+      "a9e23d08afba",
+      "d581d6c14747",
+      "63c32383c38c",
+      "57157d73dc8c",
+      "a1eef85ab4f3",
+      "bd991d315529",
+      "fb0959a68a8d",
+      "f11b3c2e51ae",
+      "65d6c4f58db6",
+      "4c19d6a484e1",
+      "b7abee8d5ba2",
+      "13c96742fccd",
+      "5e7d72d0abf3",
+      "5251cfff4ebd",
+      "736e0a582c20",
+      "b313945f214e",
+      "127ccf1fcce4",
+      "61b2e554bae5",
+      "b5ce407ca976",
+      "e40457b2cdd3",
+      "00a9e8e25663",
+      "be2ae698a8c1",
+      "877a6cd0ae3c",
+      "95fa0534407c",
+      "bed5f369d5b8",
+      "bc1d62504570",
+      "4e67c4b42626",
+      "096f46484fee",
+      "dabb107852c6",
+      "44b64215fc46",
+      "67e88e7ff821",
+      "e061dec3ece7",
+      "4ecdaabc661f"
+    ],
+    "referencias": [
+      "6b0b13ce9c402039a98e9218",
+      "6b0b13ceca7a2b1d30f43aab",
+      "6b0b13d29c402039a98e9219",
+      "6b0b13d69c402039a98e921a",
+      "6b0b13d6ca7a2b1d30f43aad",
+      "6b0b12fed61dc290645a6505",
+      "6b0b1310d61dc290645a650a",
+      "6b0b1368d61dc290645a650f",
+      "6b0b138d9c402039a98e9216",
+      "6b0b13ca9c402039a98e9217"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 186,
+    "qys-auth": 98,
+    "qys-clients": 4,
+    "qys-inventory": 18,
+    "qys-orders": 100,
+    "qys-payments": 26,
+    "qys-analytics": 0,
+    "qys-graphql": 28,
+    "qys-notifications": 56,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 8
+  }
+}

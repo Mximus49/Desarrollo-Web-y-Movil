@@ -1,0 +1,22 @@
+[
+  {
+    "hora": "2026-11-27T13:27:18-03:00",
+    "sesion": "visitante",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 401,
+    "x_request_id": "b10a8c2a8679",
+    "solicitud": "{\"email\":\"ana@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"detail\":\"Credenciales incorrectas\"}"
+  },
+  {
+    "hora": "2026-11-27T13:27:18-03:00",
+    "sesion": "visitante",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 401,
+    "x_request_id": "6a7e855f8aa3",
+    "solicitud": "{\"email\":\"nadie@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"detail\":\"Credenciales incorrectas\"}"
+  }
+]

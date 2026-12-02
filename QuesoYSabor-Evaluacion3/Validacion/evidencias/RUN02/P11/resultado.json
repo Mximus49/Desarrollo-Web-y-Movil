@@ -1,0 +1,102 @@
+{
+  "run": "RUN02",
+  "prueba": "P11",
+  "flujo": "F04 (RC3)",
+  "ca": [
+    "CA04"
+  ],
+  "escenario": "Rechazo: RUT inválido",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T03:02:42-03:00",
+  "fin": "2026-11-27T03:02:46-03:00",
+  "esperado": "422 RUT inválido; base sin cambio",
+  "observado": [
+    "Perfil muestra: \"RUT invalido Código de seguimiento: 86491b4ff17e\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "PUT /api/clients/me responde 422 RUT inválido",
+      "ok": true,
+      "detalle": "422 {\"detail\":\"RUT invalido\"} (X-Request-Id 86491b4ff17e)"
+    },
+    {
+      "nombre": "BD: perfil sin cambio",
+      "ok": true,
+      "detalle": "rut 11111111-1"
+    },
+    {
+      "nombre": "al recargar se ve el RUT original",
+      "ok": true,
+      "detalle": "11111111-1"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN02-P11-1",
+      "archivo": "RUN02/P11/E-RUN02-P11-1_bd_perfil_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_clients.clientes {\"_id\":\"6b091cc4131eaad03c99af26\"}"
+    },
+    {
+      "id": "E-RUN02-P11-2",
+      "archivo": "RUN02/P11/E-RUN02-P11-2_rut_invalido.png",
+      "tipo": "UI",
+      "descripcion": "Perfil con RUT 11111111-2 antes de guardar"
+    },
+    {
+      "id": "E-RUN02-P11-3",
+      "archivo": "RUN02/P11/E-RUN02-P11-3_rut_rechazado.png",
+      "tipo": "UI",
+      "descripcion": "Mensaje de RUT inválido"
+    },
+    {
+      "id": "E-RUN02-P11-4",
+      "archivo": "RUN02/P11/E-RUN02-P11-4_bd_perfil_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_clients.clientes {\"_id\":\"6b091cc4131eaad03c99af26\"}"
+    },
+    {
+      "id": "E-RUN02-P11-5",
+      "archivo": "RUN02/P11/E-RUN02-P11-5_perfil_recargado.png",
+      "tipo": "UI",
+      "descripcion": "Perfil recargado con el RUT original"
+    },
+    {
+      "id": "E-RUN02-P11-6",
+      "archivo": "RUN02/P11/E-RUN02-P11-6_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN02-P11-7",
+      "archivo": "RUN02/P11/E-RUN02-P11-7_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "7a14f22fd709",
+      "cfb59dd9366f",
+      "86491b4ff17e",
+      "7555485c1d0e",
+      "ce6ec7f7242f"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 30,
+    "qys-auth": 15,
+    "qys-clients": 5,
+    "qys-inventory": 0,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

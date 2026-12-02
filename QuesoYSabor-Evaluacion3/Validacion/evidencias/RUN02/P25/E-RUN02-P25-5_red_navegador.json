@@ -1,0 +1,32 @@
+[
+  {
+    "hora": "2026-11-27T03:03:43-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "7152c681d179",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091cc4131eaad03c99af29\",\"email\":\"despacho@quesoysabor.cl\",\"nombre\":\"Encargado Despacho\",\"roles\":[\"despacho\"],\"expires_at\":\"2026-11-27T06:32:31.577000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:03:43-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=PAGADO",
+    "status": 200,
+    "x_request_id": "3b452f95bcb4",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091cd3ad137cc5412b4b86\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-27T06:01:55.810000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-27T06:01:57.628766+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091cc4131eaad03c99af26\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222\"}},{… [recortado, 1127 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:03:43-03:00",
+    "sesion": "despacho@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders/imprimir?estado=PAGADO",
+    "status": 200,
+    "x_request_id": "855779a3d967",
+    "solicitud": null,
+    "respuesta": "<!doctype html><html lang='es'><head><meta charset='utf-8'><title>Ordenes de despacho</title><style>body{font-family:sans-serif;margin:16px}.orden{border:1px solid #000;padding:8px;margin:8px 0;page-break-inside:avoid}table{border-collapse:collapse}td,th{border:1px solid #999;padding:2px 8px}</style></head><body><h1>Ordenes de despacho (PAGADO)</h1><p>Generado: 2026-11-27 06:03 UTC | 2 pedidos en orden de llegada</p><section class='orden'><h2>1. Pedido 6b091cd3ad137cc5412b4b86</h2><p>Recibido: 2026-11-27 06:01 UTC | Boleta: 1</p><p>Despacho a: Av. Providencia 1234, depto 5, Providencia<br>Clie… [recortado, 1050 caracteres]"
+  }
+]

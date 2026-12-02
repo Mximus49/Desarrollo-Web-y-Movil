@@ -1,0 +1,344 @@
+[
+  {
+    "hora": "2026-11-28T14:46:15-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products",
+    "status": 200,
+    "x_request_id": "ef6006f307e1",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6490,\"oferta_pct\":0,\"precio_final\":6490,\"disponibl… [recortado, 1621 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:46:15-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "c3c2cdf19ce2",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:15:56.414000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:16-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "51d330bc3d24",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:15:56.414000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:16-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "e70a92e9d29f",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56933334444\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Ñuñoa\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-28T14:46:16-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "193a2d5c399a",
+    "solicitud": "{\"items\":[{\"product_id\":\"chanco-ahumado\",\"cantidad\":2}],\"modalidad\":\"DESPACHO\"}",
+    "idempotency_key": "78645c52-7a41-47c7-9e2c-0958374dc80a",
+    "respuesta": "{\"id\":\"6b0b1368d61dc290645a650f\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-28T17:46:16.666517+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Ñuñoa\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:18-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/payments",
+    "status": 201,
+    "x_request_id": "71ab196be6b1",
+    "solicitud": "{\"order_id\":\"6b0b1368d61dc290645a650f\"}",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:46:18-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8400/pagar?payment_id=6b0b136aca7a2b1d30f43aa5&monto=8780&order_id=6b0b1368d61dc290645a650f&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php",
+    "status": 200,
+    "x_request_id": null,
+    "solicitud": null,
+    "respuesta": "<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Pasarela de pagos simulada</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#222}\n.aviso{background:#fff3cd;border:1px solid #e0c36b;padding:8px 12px;border-radius:4px}\n.monto{font-size:2em;margin:16px 0}\nbutton{font-size:1em;padding:10px 20px;margin:8px 8px 0 0;border:0;border-radius:4px;cursor:pointer;color:#fff}\n.aprobar{background:#2e7d32}.rechazar{background:#c62828}\n</style><… [recortado, 1560 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:46:18-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8400/confirmar",
+    "status": 303,
+    "x_request_id": null,
+    "solicitud": "payment_id=6b0b136aca7a2b1d30f43aa5&monto=8780&order_id=6b0b1368d61dc290645a650f&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php&estado=APROBADO",
+    "location": "http://localhost:8080/pedidos.php?pago=APROBADO&order_id=6b0b1368d61dc290645a650f&detalle=Pago+aprobado",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:46:18-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "3993bef23a7d",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:15:56.414000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:18-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/orders/6b0b1368d61dc290645a650f",
+    "status": 200,
+    "x_request_id": "f4a128ba726e",
+    "solicitud": null,
+    "respuesta": "{\"id\":\"6b0b1368d61dc290645a650f\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-28T17:46:16.666000\",\"boleta\":{\"folio\":6,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-28T17:46:18.339267+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Ñuñoa\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:18-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "54825db8d365",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b1368d61dc290645a650f\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":8780,\"creado\":\"2026-11-28T17:46:16.666000\",\"boleta\":{\"folio\":6,\"neto\":7378,\"iva\":1402,\"total\":8780},\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"subtotal\":8780,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]},{\"id\":\"6b0b1320d61dc290645a650e\",\"estado\":\"ENTREGADO\",\"modalidad\":\"DESPACHO\",\"total\":5940,\"creado\":\"2026-11-28T17:45:04.266000\",\"boleta\":{\"folio\":5,\"neto\":4992,\"iva\":948,\"total\":5940},\"lineas\":[{\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"subtotal\":5940,\"producto\":{\"id\":\"mant… [recortado, 2938 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:46:18-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "0dd779d528bf",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b1368d61dc290645a650f\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":8780,\"creado\":\"2026-11-28T17:46:16.666000\",\"boleta\":{\"folio\":6,\"neto\":7378,\"iva\":1402,\"total\":8780},\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"subtotal\":8780,\"producto\":{\"id\":\"chanco-ahumado\",\"disponible\":true}}]},{\"id\":\"6b0b1320d61dc290645a650e\",\"estado\":\"ENTREGADO\",\"modalidad\":\"DESPACHO\",\"total\":5940,\"creado\":\"2026-11-28T17:45:04.266000\",\"boleta\":{\"folio\":5,\"neto\":4992,\"iva\":948,\"total\":5940},\"lineas\":[{\"nombre\":\"Mantecoso Añejo\",\"cantidad\":1,\"subtotal\":5940,\"producto\":{\"id\":\"mant… [recortado, 2938 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:46:18-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "d2f47976e53b",
+    "solicitud": "{\"query\":\"query Detalle($id: ID!) { resumenPedido(id: $id) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad precioUnitario subtotal producto { id nombre categoria precioFinal disponible } } } }\",\"variables\":{\"id\":\"6b0b1368d61dc290645a650f\"}}",
+    "respuesta": "{\"data\":{\"resumenPedido\":{\"id\":\"6b0b1368d61dc290645a650f\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":8780,\"creado\":\"2026-11-28T17:46:16.666000\",\"boleta\":{\"folio\":6,\"neto\":7378,\"iva\":1402,\"total\":8780},\"lineas\":[{\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precioUnitario\":4390,\"subtotal\":8780,\"producto\":{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"precioFinal\":4390,\"disponible\":true}}]}}}"
+  },
+  {
+    "hora": "2026-11-28T14:46:23-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "c4ea8a4621f4",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:15:56.414000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:23-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "4f80f2ccea3b",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56933334444\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Ñuñoa\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-28T14:46:23-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "PUT",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "5d7464a93f6b",
+    "solicitud": "{\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56955556666\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\"}",
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56955556666\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-28T14:46:23-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "9caa1a14dbbc",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:15:56.414000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:23-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "53a1eaf4cdb5",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56955556666\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-28T14:46:23-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/logout",
+    "status": 200,
+    "x_request_id": "12ebe8f03784",
+    "solicitud": null,
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:46:24-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "9e6cdb295d89",
+    "solicitud": "{\"email\":\"ana@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-28T14:46:24-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "f9cc785bbbd8",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:16:24.608000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:24-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "340f30e12a96",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:16:24.608000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:24-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/clients/me",
+    "status": 200,
+    "x_request_id": "9cde1aa26a45",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"rut\":\"11111111-1\",\"telefono\":\"+56955556666\",\"direccion\":\"Av. Providencia 1234, depto 5\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana de Santiago\",\"fecha_nacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"perfil_completo\":true}"
+  },
+  {
+    "hora": "2026-11-28T14:46:25-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "5665512ba9d5",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:16:24.608000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:25-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/products",
+    "status": 403,
+    "x_request_id": "0c4baf516ae8",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:25-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 403,
+    "x_request_id": "f93cead838f3",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:25-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/clients",
+    "status": 403,
+    "x_request_id": "555e80b69a61",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:25-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "416d2ca76c32",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:16:24.608000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:25-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=PAGADO",
+    "status": 403,
+    "x_request_id": "2bf6dfc85ee2",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:26-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "97a730332f81",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:16:24.608000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:26-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/caja?fecha=2026-11-28",
+    "status": 403,
+    "x_request_id": "623242ee38a8",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:27-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "28db9eec2f91",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:16:24.608000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:27-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/analytics/ventas?desde=2026-11-01&hasta=2026-11-28",
+    "status": 403,
+    "x_request_id": "df62749b432c",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Su rol no tiene permiso para esta operacion\"}"
+  },
+  {
+    "hora": "2026-11-28T14:46:27-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "9707a39565f6",
+    "solicitud": "{\"query\":\"query Panel($limite: Int) { panelAdmin { ventas { pedidosPagados totalVendido ticketPromedio } productosBajoStock(limite: $limite) { id nombre categoria stock disponible } } }\",\"variables\":{\"limite\":5}}",
+    "respuesta": "{\"errors\":[{\"message\":\"No autorizado\",\"locations\":[{\"line\":1,\"column\":29}],\"path\":[\"panelAdmin\"],\"extensions\":{\"code\":\"FORBIDDEN\"}}],\"data\":{\"panelAdmin\":null}}"
+  }
+]

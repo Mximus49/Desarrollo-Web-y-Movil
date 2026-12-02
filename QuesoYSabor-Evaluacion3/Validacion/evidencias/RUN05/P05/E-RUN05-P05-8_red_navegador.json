@@ -1,0 +1,93 @@
+[
+  {
+    "hora": "2026-11-28T14:39:46-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "b4464e9b6b3e",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:09:27.437000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:46-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "7dcefb105321",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b11e2a55187266d8fd33f\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:46.345000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\":\"6b0b11dfa55187266d8fd33e\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:43.646000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\":\"6b0b11dda55187266d8fd33c\",\"estad… [recortado, 1401 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:46-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/payments",
+    "status": 201,
+    "x_request_id": "be9cd978e08c",
+    "solicitud": "{\"order_id\":\"6b0b11e2a55187266d8fd33f\"}",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:39:46-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8400/pagar?payment_id=6b0b11e2222b18dfe7dca1b2&monto=3990&order_id=6b0b11e2a55187266d8fd33f&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php",
+    "status": 200,
+    "x_request_id": null,
+    "solicitud": null,
+    "respuesta": "<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Pasarela de pagos simulada</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#222}\n.aviso{background:#fff3cd;border:1px solid #e0c36b;padding:8px 12px;border-radius:4px}\n.monto{font-size:2em;margin:16px 0}\nbutton{font-size:1em;padding:10px 20px;margin:8px 8px 0 0;border:0;border-radius:4px;cursor:pointer;color:#fff}\n.aprobar{background:#2e7d32}.rechazar{background:#c62828}\n</style><… [recortado, 1560 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:47-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8400/confirmar",
+    "status": 303,
+    "x_request_id": null,
+    "solicitud": "payment_id=6b0b11e2222b18dfe7dca1b2&monto=3990&order_id=6b0b11e2a55187266d8fd33f&volver=http%3A%2F%2Flocalhost%3A8080%2Fpedidos.php&duplicar=1&estado=APROBADO",
+    "location": "http://localhost:8080/pedidos.php?pago=APROBADO&order_id=6b0b11e2a55187266d8fd33f&detalle=Pago+aprobado%3B+segundo+aviso+duplicado",
+    "respuesta": "(sin cuerpo: redireccion o navegacion)"
+  },
+  {
+    "hora": "2026-11-28T14:39:47-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "f27cec8f90d6",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b11c300407487b5b96404\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:09:27.437000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:39:47-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/orders/6b0b11e2a55187266d8fd33f",
+    "status": 200,
+    "x_request_id": "fbef3d7c4577",
+    "solicitud": null,
+    "respuesta": "{\"id\":\"6b0b11e2a55187266d8fd33f\",\"estado\":\"PAGADO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"quesillo-fresco\",\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"precio_unitario\":3990,\"subtotal\":3990}],\"total\":3990,\"creado\":\"2026-11-28T17:39:46.345000\",\"boleta\":{\"folio\":2,\"neto\":3353,\"iva\":637,\"total\":3990,\"fecha\":\"2026-11-28T17:39:47.096179+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  },
+  {
+    "hora": "2026-11-28T14:39:47-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "aa7c08d29a1d",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b11e2a55187266d8fd33f\",\"estado\":\"PAGADO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:46.345000\",\"boleta\":{\"folio\":2,\"neto\":3353,\"iva\":637,\"total\":3990},\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\":\"6b0b11dfa55187266d8fd33e\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:43.646000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\"… [recortado, 1435 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:39:47-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "958c77b227aa",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b11e2a55187266d8fd33f\",\"estado\":\"PAGADO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:46.345000\",\"boleta\":{\"folio\":2,\"neto\":3353,\"iva\":637,\"total\":3990},\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\":\"6b0b11dfa55187266d8fd33e\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"total\":3990,\"creado\":\"2026-11-28T17:39:43.646000\",\"boleta\":null,\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":1,\"subtotal\":3990,\"producto\":{\"id\":\"quesillo-fresco\",\"disponible\":true}}]},{\"id\"… [recortado, 1435 caracteres]"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "hora": "2026-11-27T02:59:48-03:00",
+    "sesion": "pedro@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "716b3db93cd9",
+    "solicitud": "{\"email\":\"pedro@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-27T02:59:48-03:00",
+    "sesion": "pedro@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "1ab4fe0a7d34",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4e\",\"email\":\"pedro@quesoysabor.cl\",\"nombre\":\"Pedro Soto\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:29:48.713000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T02:59:48-03:00",
+    "sesion": "pedro@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "4776c301b0b9",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c0f03594deb309bcd4e\",\"email\":\"pedro@quesoysabor.cl\",\"nombre\":\"Pedro Soto\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-27T06:29:48.713000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T02:59:48-03:00",
+    "sesion": "pedro@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "0470ba1aeb8e",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[]}}"
+  },
+  {
+    "hora": "2026-11-27T02:59:48-03:00",
+    "sesion": "pedro@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/orders/6b091c44f5b7e420e3e2090b",
+    "status": 404,
+    "x_request_id": "929ce05bf38b",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Pedido no encontrado\"}"
+  },
+  {
+    "hora": "2026-11-27T02:59:48-03:00",
+    "sesion": "pedro@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "5c9222fd219c",
+    "solicitud": "{\"query\":\"query($id: ID!) { resumenPedido(id: $id) { id estado total lineas { nombre } } }\",\"variables\":{\"id\":\"6b091c44f5b7e420e3e2090b\"}}",
+    "respuesta": "{\"errors\":[{\"message\":\"Pedido no encontrado\",\"locations\":[{\"line\":1,\"column\":19}],\"path\":[\"resumenPedido\"],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\",\"exception\":{\"message\":\"Pedido no encontrado\"}}}],\"data\":{\"resumenPedido\":null}}"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "hora": "2026-11-28T14:45:02-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "93b640111e48",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b0b12f128cecd092234b760\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"expires_at\":\"2026-11-28T18:14:29.204000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-28T14:45:02-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "6a2e8f476856",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b131dd61dc290645a650d\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"total\":4290,\"creado\":\"2026-11-28T17:45:01.615000\",\"boleta\":{\"folio\":4,\"neto\":3605,\"iva\":685,\"total\":4290},\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":1,\"subtotal\":4290,\"producto\":{\"id\":\"crema-natural\",\"disponible\":true}}]},{\"id\":\"6b0b1319d61dc290645a650c\",\"estado\":\"ANULADO\",\"modalidad\":\"DESPACHO\",\"total\":7980,\"creado\":\"2026-11-28T17:44:57.984000\",\"boleta\":{\"folio\":3,\"neto\":6706,\"iva\":1274,\"total\":7980},\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":2,\"subtotal\":7980,\"producto\":{\"id\":\"qu… [recortado, 2318 caracteres]"
+  },
+  {
+    "hora": "2026-11-28T14:45:02-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders/6b0b131dd61dc290645a650d/cancel",
+    "status": 409,
+    "x_request_id": "d1f2f5b58482",
+    "solicitud": "{\"motivo\":\"Quiero anular aunque ya se prepara (P08)\"}",
+    "respuesta": "{\"detail\":\"No se puede anular un pedido en estado EN_PREPARACION\"}"
+  },
+  {
+    "hora": "2026-11-28T14:45:02-03:00",
+    "sesion": "ana@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/graphql",
+    "status": 200,
+    "x_request_id": "de8a54f8ff00",
+    "solicitud": "{\"query\":\"query MisPedidos($limite: Int) { misPedidos(limite: $limite) { id estado modalidad total creado boleta { folio neto iva total } lineas { nombre cantidad subtotal producto { id disponible } } } }\",\"variables\":{\"limite\":20}}",
+    "respuesta": "{\"data\":{\"misPedidos\":[{\"id\":\"6b0b131dd61dc290645a650d\",\"estado\":\"EN_PREPARACION\",\"modalidad\":\"DESPACHO\",\"total\":4290,\"creado\":\"2026-11-28T17:45:01.615000\",\"boleta\":{\"folio\":4,\"neto\":3605,\"iva\":685,\"total\":4290},\"lineas\":[{\"nombre\":\"Queso Crema Natural\",\"cantidad\":1,\"subtotal\":4290,\"producto\":{\"id\":\"crema-natural\",\"disponible\":true}}]},{\"id\":\"6b0b1319d61dc290645a650c\",\"estado\":\"ANULADO\",\"modalidad\":\"DESPACHO\",\"total\":7980,\"creado\":\"2026-11-28T17:44:57.984000\",\"boleta\":{\"folio\":3,\"neto\":6706,\"iva\":1274,\"total\":7980},\"lineas\":[{\"nombre\":\"Quesillo Fresco\",\"cantidad\":2,\"subtotal\":7980,\"producto\":{… [recortado, 2326 caracteres]"
+  }
+]

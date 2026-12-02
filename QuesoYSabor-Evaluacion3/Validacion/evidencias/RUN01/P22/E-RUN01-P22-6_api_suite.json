@@ -1,0 +1,11 @@
+[
+  {
+    "hora": "2026-11-27T03:00:26-03:00",
+    "proposito": "verificacion: el mismo rango contra el backend responde 400",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/analytics/ventas?desde=2026-12-31&hasta=2026-11-01",
+    "status": 400,
+    "x_request_id": "b46a3d074348",
+    "respuesta": "{\"detail\":\"La fecha desde es mayor que hasta\"}"
+  }
+]

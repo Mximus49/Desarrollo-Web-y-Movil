@@ -1,0 +1,72 @@
+[
+  {
+    "hora": "2026-11-27T13:31:13-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "7b875a9029d6",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b09afc837ae18aaad202b79\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"expires_at\":\"2026-11-27T17:00:13.235000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T13:31:13-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/products",
+    "status": 200,
+    "x_request_id": "0c5ad309b589",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true,\"stock\":3,\"activo\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true,\"stock\":29,\"activo\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6… [recortado, 1820 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T13:31:13-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 200,
+    "x_request_id": "2a950e37deb6",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b09afc837ae18aaad202b79\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"activo\":true},{\"user_id\":\"6b09afc837ae18aaad202b77\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b09afc837ae18aaad202b7c\",\"email\":\"cajero@quesoysabor.cl\",\"nombre\":\"Cajero Virtual\",\"roles\":[\"cajero\"],\"activo\":true},{\"user_id\":\"6b09b01051e590795825a8e0\",\"email\":\"camila@correo.cl\",\"nombre\":\"Camila Prueba\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b09b01851e590795825a8e3\",\"email\":\"despacho2@quesoysabor.cl\",\"nombre\":\"Despacho Te… [recortado, 1164 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T13:31:13-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/clients",
+    "status": 200,
+    "x_request_id": "c53aec527d1c",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b09afc837ae18aaad202b77\",\"nombre\":\"Ana Rojas\",\"email\":\"ana@quesoysabor.cl\",\"rut\":\"*****111-1\",\"comuna\":\"Providencia\"},{\"user_id\":\"6b09b01e51e590795825a8e5\",\"nombre\":\"Marta Local\",\"email\":\"marta@correo.cl\",\"rut\":\"*****678-5\",\"comuna\":\"Santiago\"}]"
+  },
+  {
+    "hora": "2026-11-27T13:31:13-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "PUT",
+    "url": "https://localhost:8000/api/admin/products/quesillo-fresco",
+    "status": 200,
+    "x_request_id": "8a4f29e6dad6",
+    "solicitud": "{\"nombre\":\"Quesillo Fresco\",\"categoria\":\"fresco\",\"precio\":4190,\"oferta_pct\":0,\"stock\":47,\"activo\":true,\"descripcion\":\"Quesillo Fresco artesanal de Queso & Sabor\"}",
+    "respuesta": "{\"id\":\"quesillo-fresco\",\"nombre\":\"Quesillo Fresco\",\"categoria\":\"fresco\",\"descripcion\":\"Quesillo Fresco artesanal de Queso & Sabor\",\"precio\":4190,\"oferta_pct\":0,\"precio_final\":4190,\"disponible\":true,\"stock\":47,\"activo\":true}"
+  },
+  {
+    "hora": "2026-11-27T13:31:13-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/products",
+    "status": 200,
+    "x_request_id": "a57eec7cf0ed",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true,\"stock\":3,\"activo\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true,\"stock\":29,\"activo\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6… [recortado, 1820 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T13:31:13-03:00",
+    "sesion": "visitante",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/products",
+    "status": 200,
+    "x_request_id": "e3f8022c89ac",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6490,\"oferta_pct\":0,\"precio_final\":6490,\"disponibl… [recortado, 1621 caracteres]"
+  }
+]

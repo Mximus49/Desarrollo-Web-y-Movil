@@ -1,0 +1,33 @@
+[
+  {
+    "hora": "2026-11-27T03:02:26-03:00",
+    "proposito": "preparacion: pedido de la precondicion",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "4e86e41bb79c",
+    "solicitud": "{\"items\":[{\"product_id\":\"quesillo-fresco\",\"cantidad\":2}],\"modalidad\":\"DESPACHO\"}",
+    "respuesta": "{\"id\":\"6b091cf2ad137cc5412b4b8d\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"quesillo-fresco\",\"nombre\":\"Quesillo Fresco\",\"cantidad\":2,\"precio_unitario\":3990,\"subtotal\":7980}],\"total\":7980,\"creado\":\"2026-11-27T06:02:26.475036+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\"}"
+  },
+  {
+    "hora": "2026-11-27T03:02:26-03:00",
+    "proposito": "preparacion: iniciar el pago",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/payments",
+    "status": 201,
+    "x_request_id": "7ec61e379ecb",
+    "solicitud": "{\"order_id\":\"6b091cf2ad137cc5412b4b8d\"}",
+    "respuesta": "{\"payment_id\":\"6b091cf2938f53c00366ebf3\",\"order_id\":\"6b091cf2ad137cc5412b4b8d\",\"monto\":7980,\"estado\":\"PENDIENTE\",\"creado\":\"2026-11-27T06:02:26.508368+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:02:26-03:00",
+    "proposito": "preparacion: confirmar en la pasarela simulada",
+    "metodo": "POST",
+    "url": "https://localhost:8400/confirmar",
+    "status": 303,
+    "x_request_id": null,
+    "solicitud": "{\"payment_id\":\"6b091cf2938f53c00366ebf3\",\"monto\":\"7980\",\"order_id\":\"6b091cf2ad137cc5412b4b8d\",\"volver\":\"http://localhost:8080/pedidos.php\",\"estado\":\"APROBADO\"}",
+    "location": "http://localhost:8080/pedidos.php?pago=APROBADO&order_id=6b091cf2ad137cc5412b4b8d&detalle=Pago+aprobado",
+    "respuesta": ""
+  }
+]

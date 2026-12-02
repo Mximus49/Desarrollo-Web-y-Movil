@@ -1,0 +1,52 @@
+[
+  {
+    "hora": "2026-11-27T03:00:19-03:00",
+    "sesion": "cajero@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "a714f1302672",
+    "solicitud": "{\"email\":\"cajero@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-27T03:00:19-03:00",
+    "sesion": "cajero@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "07125de0b8fd",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c1003594deb309bcd52\",\"email\":\"cajero@quesoysabor.cl\",\"nombre\":\"Cajero Virtual\",\"roles\":[\"cajero\"],\"expires_at\":\"2026-11-27T06:30:19.675000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:19-03:00",
+    "sesion": "cajero@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "e0a282d1155f",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091c1003594deb309bcd52\",\"email\":\"cajero@quesoysabor.cl\",\"nombre\":\"Cajero Virtual\",\"roles\":[\"cajero\"],\"expires_at\":\"2026-11-27T06:30:19.675000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:00:19-03:00",
+    "sesion": "cajero@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/caja?fecha=2026-11-27",
+    "status": 200,
+    "x_request_id": "deb5fdb98aee",
+    "solicitud": null,
+    "respuesta": "{\"caja\":\"WEB-01\",\"operada_por\":\"cajero virtual\",\"fecha\":\"2026-11-27\",\"ventas\":[{\"folio\":1,\"order_id\":\"6b091c1ef5b7e420e3e20902\",\"total\":8780,\"hora\":\"05:58\",\"estado\":\"PAGADO\"},{\"folio\":2,\"order_id\":\"6b091c31f5b7e420e3e20907\",\"total\":3990,\"hora\":\"05:59\",\"estado\":\"PAGADO\"},{\"folio\":3,\"order_id\":\"6b091c3cf5b7e420e3e20909\",\"total\":7980,\"hora\":\"05:59\",\"estado\":\"ANULADO\"},{\"folio\":4,\"order_id\":\"6b091c41f5b7e420e3e2090a\",\"total\":4290,\"hora\":\"05:59\",\"estado\":\"EN_PREPARACION\"},{\"folio\":5,\"order_id\":\"6b091c44f5b7e420e3e2090b\",\"total\":5940,\"hora\":\"05:59\",\"estado\":\"ENTREGADO\"}],\"cantidad\":4,\"total_recaudad… [recortado, 638 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:00:20-03:00",
+    "sesion": "cajero@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/admin/orders/6b091c1ef5b7e420e3e20902/boleta",
+    "status": 200,
+    "x_request_id": "37cfc2cab4f7",
+    "solicitud": null,
+    "respuesta": "{\"order_id\":\"6b091c1ef5b7e420e3e20902\",\"folio\":1,\"reenviada\":true}"
+  }
+]

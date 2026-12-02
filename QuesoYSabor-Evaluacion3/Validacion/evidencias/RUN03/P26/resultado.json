@@ -1,0 +1,374 @@
+{
+  "run": "RUN03",
+  "prueba": "P26",
+  "flujo": "Responsivo (RC1, RC3)",
+  "ca": [
+    "CA05",
+    "CA04",
+    "CA17"
+  ],
+  "escenario": "P01, P10 y P12 en móvil 390x844 emulado",
+  "viewport": "390x844",
+  "inicio": "2026-11-27T13:27:03-03:00",
+  "fin": "2026-11-27T13:27:17-03:00",
+  "esperado": "Mismo resultado que en escritorio",
+  "observado": [
+    "Viewport móvil 390x844 emulado en Chromium (isMobile, hasTouch); no equivale a un dispositivo físico.",
+    "Carrito: \"Pedido creado. Total confirmado por el servidor: $8.780. Te llevamos a la pasarela de pago…\"",
+    "Mis pedidos tras volver: \"Pago confirmado por el servidor. El pedido quedó pagado y se emitió la boleta folio 6.\"",
+    "P12m_: admin.php muestra \"Su rol no tiene permiso para esta operacion Código de seguimiento: e72acca92331\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "POST /api/orders responde 201 con pedido PENDIENTE_PAGO",
+      "ok": true,
+      "detalle": "201 PENDIENTE_PAGO (X-Request-Id 2f3fedf3e3a6)"
+    },
+    {
+      "nombre": "total calculado por el servidor = 8.780",
+      "ok": true,
+      "detalle": "total 8780"
+    },
+    {
+      "nombre": "Mis pedidos muestra el pedido Pagado con boleta y total $8.780",
+      "ok": true,
+      "detalle": "Pedido #99602c 27-11-2026, 1:27:05 p. m. Pagado Despacho a domicilio 2 x Chanco Ahumado - $8.780 Boleta folio 6: neto $7.378, IVA $1.402, total $8.780 Total $8.780 Ver detalle Anular"
+    },
+    {
+      "nombre": "detalle (GraphQL) con línea de Chanco Ahumado y datos de inventory",
+      "ok": true,
+      "detalle": "Pedido 6b09af59e4c0070c9299602c 27-11-2026, 1:27:05 p. m. · Despacho a domicilio · Pagado Producto Cant. Precio Subtotal Chanco Ahumado madurado, hoy $4.390 2 $4.390 $8.780 Total $8.780 Boleta folio 6: neto $7.378, IVA $1.402, total $8.780"
+    },
+    {
+      "nombre": "BD: pedido PAGADO, total 8780, boleta con folio, neto e IVA",
+      "ok": true,
+      "detalle": "estado PAGADO, total 8780, boleta {\"folio\":6,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-27T16:27:07.188063+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"}"
+    },
+    {
+      "nombre": "BD: un pago APROBADO por 8780",
+      "ok": true,
+      "detalle": "[[\"APROBADO\",8780]]"
+    },
+    {
+      "nombre": "BD: stock de chanco-ahumado baja exactamente 2",
+      "ok": true,
+      "detalle": "31 -> 29"
+    },
+    {
+      "nombre": "BD: registro ENVIADO de la boleta en bandeja_salida",
+      "ok": true,
+      "detalle": "[[\"pedido_pagado\",\"ENVIADO\",\"Boleta electronica N° 6 - Queso & Sabor\"]]"
+    },
+    {
+      "nombre": "correo de boleta en mensajeria/enviados",
+      "ok": true,
+      "detalle": "b1607634279944b3bd820ecb245db958"
+    },
+    {
+      "nombre": "PUT /api/clients/me responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id 86ea5a71c5d2)"
+    },
+    {
+      "nombre": "tras recargar se ven los datos nuevos",
+      "ok": true,
+      "detalle": "{\"comuna\":\"Providencia\",\"telefono\":\"+56955556666\"}"
+    },
+    {
+      "nombre": "en la sesión nueva se ven los datos nuevos",
+      "ok": true,
+      "detalle": "{\"comuna\":\"Providencia\",\"telefono\":\"+56955556666\"}"
+    },
+    {
+      "nombre": "BD: clientes coincide con lo mostrado",
+      "ok": true,
+      "detalle": "comuna Providencia, telefono +56955556666"
+    },
+    {
+      "nombre": "mensaje de permiso en pantalla",
+      "ok": true,
+      "detalle": "Su rol no tiene permiso para esta operacion Código de seguimiento: e72acca92331"
+    },
+    {
+      "nombre": "la pestaña Administración no se muestra a un cliente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "todas las llamadas a /api/admin/* responden 403",
+      "ok": true,
+      "detalle": "GET /api/admin/products 403 [e72acca92331]; GET /api/admin/users 403 [801f77f70679]; GET /api/admin/clients 403 [a5d729d6f956]"
+    },
+    {
+      "nombre": "(verificación INC03) admin.php no muestra formularios ni tablas",
+      "ok": true,
+      "detalle": "0 controles visibles"
+    },
+    {
+      "nombre": "(verificación INC03) despacho.php con 403 muestra solo el aviso",
+      "ok": true,
+      "detalle": "0 controles visibles; aviso \"Su rol no tiene permiso para esta operacion Código de seguimiento: 769965fbbe60\""
+    },
+    {
+      "nombre": "(verificación INC03) caja.php con 403 muestra solo el aviso",
+      "ok": true,
+      "detalle": "0 controles visibles; aviso \"Su rol no tiene permiso para esta operacion Código de seguimiento: d83060e0b3a6\""
+    },
+    {
+      "nombre": "(verificación INC03) reportes.php con 403 muestra solo el aviso",
+      "ok": true,
+      "detalle": "0 controles visibles; aviso \"Su rol no tiene permiso para esta operacion Código de seguimiento: 762a8ead9dd7\""
+    },
+    {
+      "nombre": "LOG: qys-gateway registra la operación con el mismo X-Request-Id",
+      "ok": true,
+      "detalle": "187 líneas"
+    },
+    {
+      "nombre": "LOG: qys-orders registra la operación con el mismo X-Request-Id",
+      "ok": true,
+      "detalle": "27 líneas"
+    },
+    {
+      "nombre": "LOG: qys-inventory registra la operación con el mismo X-Request-Id",
+      "ok": true,
+      "detalle": "10 líneas"
+    },
+    {
+      "nombre": "LOG: qys-payments registra la operación con el mismo X-Request-Id",
+      "ok": true,
+      "detalle": "13 líneas"
+    },
+    {
+      "nombre": "LOG: qys-notifications registra la operación con el mismo X-Request-Id",
+      "ok": true,
+      "detalle": "8 líneas"
+    },
+    {
+      "nombre": "LOG: qys-pasarela registra la operación con el mismo X-Request-Id",
+      "ok": true,
+      "detalle": "7 líneas"
+    },
+    {
+      "nombre": "LOG gateway: \"no se enruta\" para cada llamada",
+      "ok": true,
+      "detalle": "3 de 3"
+    },
+    {
+      "nombre": "LOG inventory: ninguna línea de esas solicitudes",
+      "ok": true,
+      "detalle": "0 líneas"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN03-P26-1",
+      "archivo": "RUN03/P26/E-RUN03-P26-1_P01m_bd_stock_chanco_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"chanco-ahumado\"}"
+    },
+    {
+      "id": "E-RUN03-P26-2",
+      "archivo": "RUN03/P26/E-RUN03-P26-2_P01m_catalogo_2_chanco.png",
+      "tipo": "UI",
+      "descripcion": "Catálogo con 2 Chanco Ahumado en el carro"
+    },
+    {
+      "id": "E-RUN03-P26-3",
+      "archivo": "RUN03/P26/E-RUN03-P26-3_P01m_carrito_despacho.png",
+      "tipo": "UI",
+      "descripcion": "Carrito con modalidad Despacho antes de pagar"
+    },
+    {
+      "id": "E-RUN03-P26-4",
+      "archivo": "RUN03/P26/E-RUN03-P26-4_P01m_carrito_pedido_creado.png",
+      "tipo": "UI",
+      "descripcion": "Aviso de pedido creado con el total del servidor"
+    },
+    {
+      "id": "E-RUN03-P26-5",
+      "archivo": "RUN03/P26/E-RUN03-P26-5_P01m_pasarela.png",
+      "tipo": "UI",
+      "descripcion": "Pasarela simulada con el monto del pedido"
+    },
+    {
+      "id": "E-RUN03-P26-6",
+      "archivo": "RUN03/P26/E-RUN03-P26-6_P01m_mis_pedidos_pagado.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos con el pedido pagado y su boleta"
+    },
+    {
+      "id": "E-RUN03-P26-7",
+      "archivo": "RUN03/P26/E-RUN03-P26-7_P01m_detalle_pedido.png",
+      "tipo": "UI",
+      "descripcion": "Detalle del pedido (resumenPedido por GraphQL: orders + inventory)"
+    },
+    {
+      "id": "E-RUN03-P26-8",
+      "archivo": "RUN03/P26/E-RUN03-P26-8_P01m_bd_pedido.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09af59e4c0070c9299602c\"}}"
+    },
+    {
+      "id": "E-RUN03-P26-9",
+      "archivo": "RUN03/P26/E-RUN03-P26-9_P01m_bd_pago.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_payments.pagos {\"order_id\":\"6b09af59e4c0070c9299602c\"}"
+    },
+    {
+      "id": "E-RUN03-P26-10",
+      "archivo": "RUN03/P26/E-RUN03-P26-10_P01m_bd_stock_chanco_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"chanco-ahumado\"}"
+    },
+    {
+      "id": "E-RUN03-P26-11",
+      "archivo": "RUN03/P26/E-RUN03-P26-11_P01m_bd_bandeja_salida.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_notifications.bandeja_salida {\"order_id\":\"6b09af59e4c0070c9299602c\"}"
+    },
+    {
+      "id": "E-RUN03-P26-12",
+      "archivo": "RUN03/P26/E-RUN03-P26-12_P01m_correo_boleta.eml",
+      "tipo": "CORREO",
+      "descripcion": "Correo de boleta b1607634279944b3bd820ecb245db958.eml de mensajeria/enviados"
+    },
+    {
+      "id": "E-RUN03-P26-13",
+      "archivo": "RUN03/P26/E-RUN03-P26-13_P10m_bd_perfil_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_clients.clientes {\"_id\":\"6b09aee5bf3ad1dd494b8634\"}"
+    },
+    {
+      "id": "E-RUN03-P26-14",
+      "archivo": "RUN03/P26/E-RUN03-P26-14_P10m_perfil_editado.png",
+      "tipo": "UI",
+      "descripcion": "Perfil con comuna Providencia y teléfono +56955556666 antes de guardar"
+    },
+    {
+      "id": "E-RUN03-P26-15",
+      "archivo": "RUN03/P26/E-RUN03-P26-15_P10m_perfil_guardado.png",
+      "tipo": "UI",
+      "descripcion": "Aviso \"Perfil guardado.\""
+    },
+    {
+      "id": "E-RUN03-P26-16",
+      "archivo": "RUN03/P26/E-RUN03-P26-16_P10m_perfil_recargado.png",
+      "tipo": "UI",
+      "descripcion": "Perfil después de recargar la página"
+    },
+    {
+      "id": "E-RUN03-P26-17",
+      "archivo": "RUN03/P26/E-RUN03-P26-17_P10m_sesion_cerrada.png",
+      "tipo": "UI",
+      "descripcion": "Perfil después de cerrar sesión"
+    },
+    {
+      "id": "E-RUN03-P26-18",
+      "archivo": "RUN03/P26/E-RUN03-P26-18_P10m_perfil_sesion_nueva.png",
+      "tipo": "UI",
+      "descripcion": "Perfil en una sesión nueva"
+    },
+    {
+      "id": "E-RUN03-P26-19",
+      "archivo": "RUN03/P26/E-RUN03-P26-19_P10m_bd_perfil_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_clients.clientes {\"_id\":\"6b09aee5bf3ad1dd494b8634\"}"
+    },
+    {
+      "id": "E-RUN03-P26-20",
+      "archivo": "RUN03/P26/E-RUN03-P26-20_P12m_admin_como_cliente.png",
+      "tipo": "UI",
+      "descripcion": "admin.php abierto a mano con la cuenta de ana (cliente)"
+    },
+    {
+      "id": "E-RUN03-P26-21",
+      "archivo": "RUN03/P26/E-RUN03-P26-21_P12m_despacho_como_cliente.png",
+      "tipo": "UI",
+      "descripcion": "despacho.php abierto a mano con la cuenta de ana (cliente)"
+    },
+    {
+      "id": "E-RUN03-P26-22",
+      "archivo": "RUN03/P26/E-RUN03-P26-22_P12m_caja_como_cliente.png",
+      "tipo": "UI",
+      "descripcion": "caja.php abierto a mano con la cuenta de ana (cliente)"
+    },
+    {
+      "id": "E-RUN03-P26-23",
+      "archivo": "RUN03/P26/E-RUN03-P26-23_P12m_reportes_como_cliente.png",
+      "tipo": "UI",
+      "descripcion": "reportes.php abierto a mano con la cuenta de ana (cliente)"
+    },
+    {
+      "id": "E-RUN03-P26-24",
+      "archivo": "RUN03/P26/E-RUN03-P26-24_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN03-P26-25",
+      "archivo": "RUN03/P26/E-RUN03-P26-25_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "9062c42f5546",
+      "cf81107222fa",
+      "0d73cdd23a05",
+      "1ae1ee691651",
+      "2f3fedf3e3a6",
+      "b69e2f4fc528",
+      "0168154aa83e",
+      "2248451b692e",
+      "e701fb3d54d4",
+      "d69bf89ed4a6",
+      "e67cb36054d7",
+      "36af6a977ced",
+      "e0700dab1857",
+      "86ea5a71c5d2",
+      "0585e1ea0b94",
+      "55f1dbdd9e7f",
+      "4b61ee28aac9",
+      "422093f1c248",
+      "d4bac9dea8da",
+      "e5b2daceb0c5",
+      "8ec01eaaed94",
+      "2a17992d7f83",
+      "e72acca92331",
+      "801f77f70679",
+      "a5d729d6f956",
+      "22e48a761675",
+      "769965fbbe60",
+      "45766321dd1b",
+      "d83060e0b3a6",
+      "07e59daac16f",
+      "762a8ead9dd7",
+      "487c07db8c63",
+      "e3ea22de2a85",
+      "f02c5a7bb21b",
+      "358e88047251",
+      "ab0ef1de8205"
+    ],
+    "referencias": [
+      "6b09af59e4c0070c9299602c",
+      "6b09af5a2c476c8bbba2b441"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 187,
+    "qys-auth": 96,
+    "qys-clients": 12,
+    "qys-inventory": 10,
+    "qys-orders": 27,
+    "qys-payments": 13,
+    "qys-analytics": 0,
+    "qys-graphql": 24,
+    "qys-notifications": 8,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 7
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "hora": "2026-11-27T13:25:35-03:00",
+    "proposito": "ejecucion: procedimiento de P03 (por API, como define el plan)",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "e68e9a1949f8",
+    "solicitud": "{\"items\":[{\"product_id\":\"chanco-ahumado\",\"cantidad\":1}],\"modalidad\":\"RETIRO\",\"local_retiro\":\"Local Providencia\"}",
+    "idempotency_key": "p03-72ac3bc4-a838-496a-84e7-045c7c74af3b",
+    "respuesta": "{\"id\":\"6b09aeffe4c0070c92996023\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":1,\"precio_unitario\":4390,\"subtotal\":4390}],\"total\":4390,\"creado\":\"2026-11-27T16:25:35.356592+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  },
+  {
+    "hora": "2026-11-27T13:25:35-03:00",
+    "proposito": "ejecucion: procedimiento de P03 (por API, como define el plan)",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 200,
+    "x_request_id": "5ae9daae7b45",
+    "solicitud": "{\"items\":[{\"product_id\":\"chanco-ahumado\",\"cantidad\":1}],\"modalidad\":\"RETIRO\",\"local_retiro\":\"Local Providencia\"}",
+    "idempotency_key": "p03-72ac3bc4-a838-496a-84e7-045c7c74af3b",
+    "respuesta": "{\"id\":\"6b09aeffe4c0070c92996023\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":1,\"precio_unitario\":4390,\"subtotal\":4390}],\"total\":4390,\"creado\":\"2026-11-27T16:25:35.356000\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  },
+  {
+    "hora": "2026-11-27T13:25:37-03:00",
+    "proposito": "observacion adicional: envios simultaneos",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 201,
+    "x_request_id": "24aa5c4c76d5",
+    "solicitud": "{\"items\":[{\"product_id\":\"chanco-ahumado\",\"cantidad\":1}],\"modalidad\":\"RETIRO\",\"local_retiro\":\"Local Providencia\"}",
+    "idempotency_key": "p03b-9470bc33-1a7e-4c38-b10e-cf99c60069f6",
+    "respuesta": "{\"id\":\"6b09af01e4c0070c92996024\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":1,\"precio_unitario\":4390,\"subtotal\":4390}],\"total\":4390,\"creado\":\"2026-11-27T16:25:37.300082+00:00\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  },
+  {
+    "hora": "2026-11-27T13:25:37-03:00",
+    "proposito": "observacion adicional: envios simultaneos",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/orders",
+    "status": 200,
+    "x_request_id": "1840de33ab36",
+    "solicitud": "{\"items\":[{\"product_id\":\"chanco-ahumado\",\"cantidad\":1}],\"modalidad\":\"RETIRO\",\"local_retiro\":\"Local Providencia\"}",
+    "idempotency_key": "p03b-9470bc33-1a7e-4c38-b10e-cf99c60069f6",
+    "respuesta": "{\"id\":\"6b09af01e4c0070c92996024\",\"estado\":\"PENDIENTE_PAGO\",\"modalidad\":\"RETIRO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":1,\"precio_unitario\":4390,\"subtotal\":4390}],\"total\":4390,\"creado\":\"2026-11-27T16:25:37.300000\",\"boleta\":null,\"motivo_anulacion\":null,\"local_retiro\":\"Local Providencia\",\"direccion_entrega\":null}"
+  }
+]

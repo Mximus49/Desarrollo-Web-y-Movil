@@ -1,0 +1,242 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-28T14:42:43-03:00
+Base: quesoysabor_orders
+Coleccion: pedidos
+Filtro: {"estado":{"$in":["PAGADO","EN_PREPARACION","EN_REPARTO","LISTO_RETIRO","ENTREGADO"]}}
+6 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b0b11f2a55187266d8fd343"
+    },
+    "user_id": "6b0b11c300407487b5b96404",
+    "estado": "ENTREGADO",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "mantecoso-anejo",
+        "nombre": "Mantecoso Añejo",
+        "cantidad": 1,
+        "precio_unitario": 5940,
+        "subtotal": 5940
+      }
+    ],
+    "total": 5940,
+    "creado": {
+      "$date": "2026-11-28T17:40:02.330Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Providencia",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56911112222"
+    },
+    "boleta": {
+      "folio": 5,
+      "neto": 4992,
+      "iva": 948,
+      "total": 5940,
+      "fecha": "2026-11-28T17:40:02.385275+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-28T17:40:02.385Z"
+    },
+    "payment_id": "6b0b11f2222b18dfe7dca1ba"
+  },
+  {
+    "_id": {
+      "$oid": "6b0b11efa55187266d8fd342"
+    },
+    "user_id": "6b0b11c300407487b5b96404",
+    "estado": "EN_PREPARACION",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "crema-natural",
+        "nombre": "Queso Crema Natural",
+        "cantidad": 1,
+        "precio_unitario": 4290,
+        "subtotal": 4290
+      }
+    ],
+    "total": 4290,
+    "creado": {
+      "$date": "2026-11-28T17:39:59.631Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Providencia",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56911112222"
+    },
+    "boleta": {
+      "folio": 4,
+      "neto": 3605,
+      "iva": 685,
+      "total": 4290,
+      "fecha": "2026-11-28T17:39:59.685938+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-28T17:39:59.685Z"
+    },
+    "payment_id": "6b0b11ef222b18dfe7dca1b8"
+  },
+  {
+    "_id": {
+      "$oid": "6b0b11d0a55187266d8fd33a"
+    },
+    "user_id": "6b0b11c300407487b5b96404",
+    "estado": "PAGADO",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "chanco-ahumado",
+        "nombre": "Chanco Ahumado",
+        "cantidad": 2,
+        "precio_unitario": 4390,
+        "subtotal": 8780
+      }
+    ],
+    "total": 8780,
+    "creado": {
+      "$date": "2026-11-28T17:39:28.740Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Providencia",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56911112222"
+    },
+    "idempotency_key": "bb5da3f1-1c7e-4981-93d9-3d0a90b56174",
+    "boleta": {
+      "folio": 1,
+      "neto": 7378,
+      "iva": 1402,
+      "total": 8780,
+      "fecha": "2026-11-28T17:39:30.480263+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-28T17:39:30.480Z"
+    },
+    "payment_id": "6b0b11d2222b18dfe7dca1ae"
+  },
+  {
+    "_id": {
+      "$oid": "6b0b11e2a55187266d8fd33f"
+    },
+    "user_id": "6b0b11c300407487b5b96404",
+    "estado": "PAGADO",
+    "modalidad": "RETIRO",
+    "local_retiro": "Local Providencia",
+    "items": [
+      {
+        "product_id": "quesillo-fresco",
+        "nombre": "Quesillo Fresco",
+        "cantidad": 1,
+        "precio_unitario": 3990,
+        "subtotal": 3990
+      }
+    ],
+    "total": 3990,
+    "creado": {
+      "$date": "2026-11-28T17:39:46.345Z"
+    },
+    "boleta": {
+      "folio": 2,
+      "neto": 3353,
+      "iva": 637,
+      "total": 3990,
+      "fecha": "2026-11-28T17:39:47.096179+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-28T17:39:47.096Z"
+    },
+    "payment_id": "6b0b11e2222b18dfe7dca1b2"
+  },
+  {
+    "_id": {
+      "$oid": "6b0b1237a55187266d8fd344"
+    },
+    "user_id": "6b0b11c300407487b5b96404",
+    "estado": "PAGADO",
+    "modalidad": "DESPACHO",
+    "local_retiro": null,
+    "items": [
+      {
+        "product_id": "chanco-ahumado",
+        "nombre": "Chanco Ahumado",
+        "cantidad": 2,
+        "precio_unitario": 4390,
+        "subtotal": 8780
+      }
+    ],
+    "total": 8780,
+    "creado": {
+      "$date": "2026-11-28T17:41:11.606Z"
+    },
+    "direccion_entrega": "Av. Providencia 1234, depto 5, Ñuñoa",
+    "cliente": {
+      "nombre": "Ana Rojas",
+      "telefono": "+56933334444"
+    },
+    "idempotency_key": "96d1d034-6ec1-417a-bec4-b5466f1b1a84",
+    "boleta": {
+      "folio": 6,
+      "neto": 7378,
+      "iva": 1402,
+      "total": 8780,
+      "fecha": "2026-11-28T17:41:13.291802+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-28T17:41:13.291Z"
+    },
+    "payment_id": "6b0b1239222b18dfe7dca1bc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0b125d9d7a60e8b951e720"
+    },
+    "user_id": "6b0b11c300407487b5b96404",
+    "estado": "PAGADO",
+    "modalidad": "RETIRO",
+    "local_retiro": "Local Providencia",
+    "items": [
+      {
+        "product_id": "reserva-cabra",
+        "nombre": "Reserva de Cabra",
+        "cantidad": 1,
+        "precio_unitario": 7290,
+        "subtotal": 7290
+      }
+    ],
+    "total": 7290,
+    "creado": {
+      "$date": "2026-11-28T17:41:49.049Z"
+    },
+    "idempotency_key": "b2cb29d6-8fe9-4709-88a4-802c642777e1",
+    "boleta": {
+      "folio": 7,
+      "neto": 6126,
+      "iva": 1164,
+      "total": 7290,
+      "fecha": "2026-11-28T17:41:50.677279+00:00",
+      "caja": "WEB-01",
+      "emitida_por": "cajero virtual"
+    },
+    "pagado": {
+      "$date": "2026-11-28T17:41:50.677Z"
+    },
+    "payment_id": "6b0b125e222b18dfe7dca1be"
+  }
+]

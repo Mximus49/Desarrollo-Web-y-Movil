@@ -1,0 +1,22 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-27T02:58:57-03:00
+Base: quesoysabor_payments
+Coleccion: pagos
+Filtro: {"order_id":"6b091c1ef5b7e420e3e20902"}
+1 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b091c1fb3ad3669eead39e9"
+    },
+    "order_id": "6b091c1ef5b7e420e3e20902",
+    "user_id": "6b091c0f03594deb309bcd4d",
+    "monto": 8780,
+    "estado": "APROBADO",
+    "creado": {
+      "$date": "2026-11-27T05:58:55.769Z"
+    },
+    "evento_id": "b0447c71-390a-4208-9157-8d208bc82285"
+  }
+]

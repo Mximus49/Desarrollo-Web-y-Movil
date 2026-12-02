@@ -1,0 +1,54 @@
+Extracto de logs de la prueba P29 (RUN05)
+Desde: 2026-11-28T14:41:29-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: 7bfb650fedfb, a58944bb733e
+Referencias de negocio usadas para encontrar ids: 6b0b11d0a55187266d8fd33a, 6b0b11e2a55187266d8fd33f, 6b0b1237a55187266d8fd344
+
+--- qys-gateway (12 lineas) ---
+[7bfb650fedfb] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[7bfb650fedfb] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[7bfb650fedfb] Auth Service: token valido, usuario d***@quesoysabor.cl, roles ['despacho']
+[7bfb650fedfb] autorizacion OK
+[7bfb650fedfb] respondido por el gateway con la identidad que entrego el Auth Service
+[7bfb650fedfb] GET /api/auth/me -> 200 (9 ms)
+[a58944bb733e] G18 GET /api/admin/orders: ruta protegida, roles permitidos ['admin', 'despacho']
+[a58944bb733e] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[a58944bb733e] Auth Service: token valido, usuario d***@quesoysabor.cl, roles ['despacho']
+[a58944bb733e] autorizacion OK
+[a58944bb733e] enrutando a orders: GET https://orders:9002/admin/orders (con X-Service-Key de Vault)
+[a58944bb733e] GET /api/admin/orders -> 200 (13 ms)
+
+--- qys-auth (6 lineas) ---
+[auth][7bfb650fedfb] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][7bfb650fedfb] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][7bfb650fedfb] introspect: token valido de d***@quesoysabor.cl, roles ['despacho'] (la autorizacion la decide el gateway)
+[auth][a58944bb733e] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][a58944bb733e] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][a58944bb733e] introspect: token valido de d***@quesoysabor.cl, roles ['despacho'] (la autorizacion la decide el gateway)
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (0 lineas) ---
+
+
+--- qys-orders (2 lineas) ---
+[orders][a58944bb733e] X-Service-Key verificada con el secreto de Vault: llamada permitida
+[orders][a58944bb733e] MongoDB find quesoysabor_orders.pedidos filtro {'estado': 'PAGADO'} (orden de llegada): 3 pedidos
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+

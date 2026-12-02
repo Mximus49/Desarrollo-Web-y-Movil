@@ -1,0 +1,87 @@
+{
+  "run": "RUN04",
+  "prueba": "P25",
+  "flujo": "F11",
+  "ca": [
+    "CA11"
+  ],
+  "escenario": "Imprimir órdenes",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:30:46-03:00",
+  "fin": "2026-11-27T13:30:49-03:00",
+  "esperado": "Documento con los pedidos en orden de llegada",
+  "observado": [
+    "Documento: 2 pedidos en el orden 463775, 46377a"
+  ],
+  "chequeos": [
+    {
+      "nombre": "el documento lista los pedidos PAGADO en orden de llegada (igual que la base ordenada por creado)",
+      "ok": true,
+      "detalle": "documento 463775,46377a; base 463775,46377a"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN04-P25-1",
+      "archivo": "RUN04/P25/E-RUN04-P25-1_bd_pagados_orden_llegada.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"estado\":\"PAGADO\"}"
+    },
+    {
+      "id": "E-RUN04-P25-2",
+      "archivo": "RUN04/P25/E-RUN04-P25-2_despacho_pagados.png",
+      "tipo": "UI",
+      "descripcion": "Despacho con el filtro Pagados"
+    },
+    {
+      "id": "E-RUN04-P25-3",
+      "archivo": "RUN04/P25/E-RUN04-P25-3_documento_ordenes.html",
+      "tipo": "UI",
+      "descripcion": "Documento HTML de órdenes de despacho tal como lo abrió el navegador"
+    },
+    {
+      "id": "E-RUN04-P25-4",
+      "archivo": "RUN04/P25/E-RUN04-P25-4_ordenes_imprimir.png",
+      "tipo": "UI",
+      "descripcion": "Ventana de órdenes para imprimir"
+    },
+    {
+      "id": "E-RUN04-P25-5",
+      "archivo": "RUN04/P25/E-RUN04-P25-5_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN04-P25-6",
+      "archivo": "RUN04/P25/E-RUN04-P25-6_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "e3b09ee7d6ee",
+      "53888b4c8f3c",
+      "e1d8e91dc61c"
+    ],
+    "referencias": [
+      "6b09afd5e3e54d7417463775",
+      "6b09afe7e3e54d741746377a"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 18,
+    "qys-auth": 9,
+    "qys-clients": 0,
+    "qys-inventory": 0,
+    "qys-orders": 4,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

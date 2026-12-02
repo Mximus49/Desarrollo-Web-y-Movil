@@ -1,0 +1,109 @@
+{
+  "run": "RUN04",
+  "prueba": "P18",
+  "flujo": "F14",
+  "ca": [
+    "CA14"
+  ],
+  "escenario": "Cambio persistente de stock",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:30:11-03:00",
+  "fin": "2026-11-27T13:30:15-03:00",
+  "esperado": "Catálogo lo muestra disponible; base con stock 10",
+  "observado": [],
+  "chequeos": [
+    {
+      "nombre": "PUT /api/admin/products/especiado-hierbas responde 200 con stock 10",
+      "ok": true,
+      "detalle": "200 (X-Request-Id 73f404720332)"
+    },
+    {
+      "nombre": "la tabla de administración muestra stock 10",
+      "ok": true,
+      "detalle": "especiado-hierbas\tEspeciado a las Hierbas\tespecial\t$6.490\t0%\t$6.490\t10\tActivo\tEditarDar de baja"
+    },
+    {
+      "nombre": "el catálogo público lo muestra disponible",
+      "ok": true,
+      "detalle": "Agregar al carro"
+    },
+    {
+      "nombre": "BD: stock 10",
+      "ok": true,
+      "detalle": "0 -> 10"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN04-P18-1",
+      "archivo": "RUN04/P18/E-RUN04-P18-1_bd_especiado_antes.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"especiado-hierbas\"}"
+    },
+    {
+      "id": "E-RUN04-P18-2",
+      "archivo": "RUN04/P18/E-RUN04-P18-2_editar_stock.png",
+      "tipo": "UI",
+      "descripcion": "Edición de Especiado con stock 10"
+    },
+    {
+      "id": "E-RUN04-P18-3",
+      "archivo": "RUN04/P18/E-RUN04-P18-3_stock_actualizado.png",
+      "tipo": "UI",
+      "descripcion": "Tabla de administración con el stock nuevo"
+    },
+    {
+      "id": "E-RUN04-P18-4",
+      "archivo": "RUN04/P18/E-RUN04-P18-4_catalogo_disponible.png",
+      "tipo": "UI",
+      "descripcion": "Catálogo público con Especiado disponible"
+    },
+    {
+      "id": "E-RUN04-P18-5",
+      "archivo": "RUN04/P18/E-RUN04-P18-5_bd_especiado_despues.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"_id\":\"especiado-hierbas\"}"
+    },
+    {
+      "id": "E-RUN04-P18-6",
+      "archivo": "RUN04/P18/E-RUN04-P18-6_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN04-P18-7",
+      "archivo": "RUN04/P18/E-RUN04-P18-7_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "1ae194cbb67a",
+      "4e948e18e096",
+      "a416137d1266",
+      "2599afeecff0",
+      "ec570b340002",
+      "3dc94c40e154",
+      "73f404720332",
+      "0244dce56269",
+      "62e7765b6546"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 48,
+    "qys-auth": 25,
+    "qys-clients": 2,
+    "qys-inventory": 8,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

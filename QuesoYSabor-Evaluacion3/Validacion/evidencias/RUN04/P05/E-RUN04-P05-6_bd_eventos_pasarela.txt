@@ -1,0 +1,18 @@
+Consulta independiente de la pantalla (equivalente a scripts/consultar_bd.ps1, sin password_hash ni token_hash)
+Hora: 2026-11-27T13:29:30-03:00
+Base: quesoysabor_payments
+Coleccion: eventos_pasarela
+Filtro: {"evento_id":"27fad0d7-578e-40aa-b5c0-d2adc76eacc7"}
+1 documentos
+
+[
+  {
+    "_id": {
+      "$oid": "6b09afe8ba22c1fd299d8916"
+    },
+    "evento_id": "27fad0d7-578e-40aa-b5c0-d2adc76eacc7",
+    "recibido": {
+      "$date": "2026-11-27T16:29:28.189Z"
+    }
+  }
+]

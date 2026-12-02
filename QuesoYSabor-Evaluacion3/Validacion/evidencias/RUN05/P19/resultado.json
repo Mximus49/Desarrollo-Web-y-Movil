@@ -1,0 +1,145 @@
+{
+  "run": "RUN05",
+  "prueba": "P19",
+  "flujo": "F15",
+  "ca": [
+    "CA15"
+  ],
+  "escenario": "Éxito y revocación de personal",
+  "viewport": "1366x768",
+  "inicio": "2026-11-28T14:40:33-03:00",
+  "fin": "2026-11-28T14:40:39-03:00",
+  "esperado": "Entra con su rol; tras desactivar su token deja de servir y el login responde 403",
+  "observado": [
+    "Login rechazado: \"Usuario desactivado Código de seguimiento: c882341b8789\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "POST /api/admin/users responde 201 con rol despacho",
+      "ok": true,
+      "detalle": "201 (X-Request-Id c741bc7edd84)"
+    },
+    {
+      "nombre": "el usuario nuevo entra con su rol y ve la cola de despacho (200)",
+      "ok": true,
+      "detalle": "200 [e25ad3a16841]"
+    },
+    {
+      "nombre": "DELETE /api/admin/users/{id} responde 200",
+      "ok": true,
+      "detalle": "200 (X-Request-Id dbb196a4f526)"
+    },
+    {
+      "nombre": "BD: usuario inactivo y sin sesiones",
+      "ok": true,
+      "detalle": "activo false, sesiones 0"
+    },
+    {
+      "nombre": "el token del usuario desactivado deja de servir (401)",
+      "ok": true,
+      "detalle": "401 (X-Request-Id bf7437608019)"
+    },
+    {
+      "nombre": "el login del usuario desactivado responde 403",
+      "ok": true,
+      "detalle": "403 {\"detail\":\"Usuario desactivado\"} (X-Request-Id c882341b8789)"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN05-P19-1",
+      "archivo": "RUN05/P19/E-RUN05-P19-1_usuario_creado.png",
+      "tipo": "UI",
+      "descripcion": "Cuenta de despacho creada por el admin"
+    },
+    {
+      "id": "E-RUN05-P19-2",
+      "archivo": "RUN05/P19/E-RUN05-P19-2_despacho_nuevo_entra.png",
+      "tipo": "UI",
+      "descripcion": "Sesión del usuario nuevo en Despacho"
+    },
+    {
+      "id": "E-RUN05-P19-3",
+      "archivo": "RUN05/P19/E-RUN05-P19-3_bd_sesiones_antes.txt",
+      "tipo": "BD",
+      "descripcion": "Sesiones vigentes del usuario 6b0b1212509fc408c303e26e en quesoysabor_auth.sesiones (sin token_hash)"
+    },
+    {
+      "id": "E-RUN05-P19-4",
+      "archivo": "RUN05/P19/E-RUN05-P19-4_usuario_desactivado.png",
+      "tipo": "UI",
+      "descripcion": "Cuenta desactivada en administración"
+    },
+    {
+      "id": "E-RUN05-P19-5",
+      "archivo": "RUN05/P19/E-RUN05-P19-5_bd_usuario.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_auth.usuarios {\"email\":\"despacho2@quesoysabor.cl\"}"
+    },
+    {
+      "id": "E-RUN05-P19-6",
+      "archivo": "RUN05/P19/E-RUN05-P19-6_bd_sesiones_despues.txt",
+      "tipo": "BD",
+      "descripcion": "Sesiones vigentes del usuario 6b0b1212509fc408c303e26e después de desactivarlo"
+    },
+    {
+      "id": "E-RUN05-P19-7",
+      "archivo": "RUN05/P19/E-RUN05-P19-7_token_revocado.png",
+      "tipo": "UI",
+      "descripcion": "La sesión del usuario desactivado expira y se pide entrar de nuevo"
+    },
+    {
+      "id": "E-RUN05-P19-8",
+      "archivo": "RUN05/P19/E-RUN05-P19-8_login_rechazado.png",
+      "tipo": "UI",
+      "descripcion": "Login rechazado del usuario desactivado"
+    },
+    {
+      "id": "E-RUN05-P19-9",
+      "archivo": "RUN05/P19/E-RUN05-P19-9_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN05-P19-10",
+      "archivo": "RUN05/P19/E-RUN05-P19-10_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "cb5e9698cf0d",
+      "5a09435aab24",
+      "900d54cd2e5a",
+      "20689c8f9809",
+      "c741bc7edd84",
+      "9365d672e874",
+      "a72eac35b37b",
+      "a0daa2e4b9bd",
+      "01a37bd2784e",
+      "6007f14e9c26",
+      "e25ad3a16841",
+      "dbb196a4f526",
+      "e5e0fa14fb2a",
+      "bf7437608019",
+      "c882341b8789"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 79,
+    "qys-auth": 48,
+    "qys-clients": 2,
+    "qys-inventory": 4,
+    "qys-orders": 2,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

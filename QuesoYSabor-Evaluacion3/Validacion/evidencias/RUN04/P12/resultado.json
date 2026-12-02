@@ -1,0 +1,132 @@
+{
+  "run": "RUN04",
+  "prueba": "P12",
+  "flujo": "F17 (RC3)",
+  "ca": [
+    "CA17"
+  ],
+  "escenario": "Rol sin permiso",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:29:54-03:00",
+  "fin": "2026-11-27T13:29:58-03:00",
+  "esperado": "403 en las llamadas, mensaje en pantalla, log del gateway \"no se enruta\" y nada en inventory",
+  "observado": [
+    "escritorio: admin.php muestra \"Su rol no tiene permiso para esta operacion Código de seguimiento: 2430b6414dd2\""
+  ],
+  "chequeos": [
+    {
+      "nombre": "mensaje de permiso en pantalla",
+      "ok": true,
+      "detalle": "Su rol no tiene permiso para esta operacion Código de seguimiento: 2430b6414dd2"
+    },
+    {
+      "nombre": "la pestaña Administración no se muestra a un cliente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "todas las llamadas a /api/admin/* responden 403",
+      "ok": true,
+      "detalle": "GET /api/admin/products 403 [2430b6414dd2]; GET /api/admin/users 403 [3ae78e394ead]; GET /api/admin/clients 403 [c25a6cab4a3c]"
+    },
+    {
+      "nombre": "(verificación INC03) admin.php no muestra formularios ni tablas",
+      "ok": true,
+      "detalle": "0 controles visibles"
+    },
+    {
+      "nombre": "(verificación INC03) despacho.php con 403 muestra solo el aviso",
+      "ok": true,
+      "detalle": "0 controles visibles; aviso \"Su rol no tiene permiso para esta operacion Código de seguimiento: e34d1400ad3b\""
+    },
+    {
+      "nombre": "(verificación INC03) caja.php con 403 muestra solo el aviso",
+      "ok": true,
+      "detalle": "0 controles visibles; aviso \"Su rol no tiene permiso para esta operacion Código de seguimiento: c78c32ab1fd9\""
+    },
+    {
+      "nombre": "(verificación INC03) reportes.php con 403 muestra solo el aviso",
+      "ok": true,
+      "detalle": "0 controles visibles; aviso \"Su rol no tiene permiso para esta operacion Código de seguimiento: 78df74ffcbfd\""
+    },
+    {
+      "nombre": "LOG gateway: \"no se enruta\" para cada llamada",
+      "ok": true,
+      "detalle": "3 de 3"
+    },
+    {
+      "nombre": "LOG inventory: ninguna línea de esas solicitudes",
+      "ok": true,
+      "detalle": "0 líneas"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN04-P12-1",
+      "archivo": "RUN04/P12/E-RUN04-P12-1_admin_como_cliente.png",
+      "tipo": "UI",
+      "descripcion": "admin.php abierto a mano con la cuenta de ana (cliente)"
+    },
+    {
+      "id": "E-RUN04-P12-2",
+      "archivo": "RUN04/P12/E-RUN04-P12-2_despacho_como_cliente.png",
+      "tipo": "UI",
+      "descripcion": "despacho.php abierto a mano con la cuenta de ana (cliente)"
+    },
+    {
+      "id": "E-RUN04-P12-3",
+      "archivo": "RUN04/P12/E-RUN04-P12-3_caja_como_cliente.png",
+      "tipo": "UI",
+      "descripcion": "caja.php abierto a mano con la cuenta de ana (cliente)"
+    },
+    {
+      "id": "E-RUN04-P12-4",
+      "archivo": "RUN04/P12/E-RUN04-P12-4_reportes_como_cliente.png",
+      "tipo": "UI",
+      "descripcion": "reportes.php abierto a mano con la cuenta de ana (cliente)"
+    },
+    {
+      "id": "E-RUN04-P12-5",
+      "archivo": "RUN04/P12/E-RUN04-P12-5_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN04-P12-6",
+      "archivo": "RUN04/P12/E-RUN04-P12-6_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "4e2c6b649f52",
+      "2430b6414dd2",
+      "3ae78e394ead",
+      "c25a6cab4a3c",
+      "b8a85cb1c541",
+      "e34d1400ad3b",
+      "8d51bd4df167",
+      "c78c32ab1fd9",
+      "16adac77dee0",
+      "78df74ffcbfd",
+      "3af2ad8b5a4b"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 60,
+    "qys-auth": 33,
+    "qys-clients": 0,
+    "qys-inventory": 0,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 3,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "run": "RUN02",
+  "prueba": "P16",
+  "flujo": "F01",
+  "ca": [
+    "CA01"
+  ],
+  "escenario": "Lectura de catálogo y ofertas",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T03:02:56-03:00",
+  "fin": "2026-11-27T03:02:58-03:00",
+  "esperado": "8 productos y 4 ofertas iguales a la base; Especiado agotado",
+  "observado": [
+    "/catalogo.php: 8 tarjetas; API 8 productos [c62e65c4d463]; base 8",
+    "/Ofertas.php: 4 tarjetas; API 4 productos [d9ca4e52f21c]; base 4"
+  ],
+  "chequeos": [
+    {
+      "nombre": "catalogo: cantidad igual en pantalla, API y base (8)",
+      "ok": true,
+      "detalle": "8/8/8"
+    },
+    {
+      "nombre": "catalogo: nombres, precio final y disponibilidad coinciden entre pantalla, API y base",
+      "ok": true,
+      "detalle": "todos coinciden"
+    },
+    {
+      "nombre": "catalogo: la respuesta no incluye el stock exacto",
+      "ok": true,
+      "detalle": "id,nombre,categoria,descripcion,precio,oferta_pct,precio_final,disponible"
+    },
+    {
+      "nombre": "Especiado a las Hierbas aparece Agotado",
+      "ok": true,
+      "detalle": "{\"nombre\":\"Especiado a las Hierbas\",\"precio\":\"$6.490\",\"boton\":\"Agotado\",\"deshabilitado\":true}"
+    },
+    {
+      "nombre": "ofertas: cantidad igual en pantalla, API y base (4)",
+      "ok": true,
+      "detalle": "4/4/4"
+    },
+    {
+      "nombre": "ofertas: nombres, precio final y disponibilidad coinciden entre pantalla, API y base",
+      "ok": true,
+      "detalle": "todos coinciden"
+    },
+    {
+      "nombre": "ofertas: la respuesta no incluye el stock exacto",
+      "ok": true,
+      "detalle": "id,nombre,categoria,descripcion,precio,oferta_pct,precio_final,disponible"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN02-P16-1",
+      "archivo": "RUN02/P16/E-RUN02-P16-1_bd_productos_activos.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_inventory.productos {\"activo\":true}"
+    },
+    {
+      "id": "E-RUN02-P16-2",
+      "archivo": "RUN02/P16/E-RUN02-P16-2_catalogo.png",
+      "tipo": "UI",
+      "descripcion": "Catálogo como visitante"
+    },
+    {
+      "id": "E-RUN02-P16-3",
+      "archivo": "RUN02/P16/E-RUN02-P16-3_ofertas.png",
+      "tipo": "UI",
+      "descripcion": "Ofertas como visitante"
+    },
+    {
+      "id": "E-RUN02-P16-4",
+      "archivo": "RUN02/P16/E-RUN02-P16-4_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN02-P16-5",
+      "archivo": "RUN02/P16/E-RUN02-P16-5_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "c62e65c4d463",
+      "d9ca4e52f21c"
+    ],
+    "referencias": []
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 6,
+    "qys-auth": 0,
+    "qys-clients": 0,
+    "qys-inventory": 4,
+    "qys-orders": 0,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 0,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

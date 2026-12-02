@@ -1,0 +1,143 @@
+{
+  "run": "RUN03",
+  "prueba": "P05",
+  "flujo": "F06 (RC1)",
+  "ca": [
+    "CA06"
+  ],
+  "escenario": "Límite: aviso duplicado",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:25:41-03:00",
+  "fin": "2026-11-27T13:25:48-03:00",
+  "esperado": "Primer aviso procesado, segundo marcado duplicado; un solo folio de boleta",
+  "observado": [],
+  "chequeos": [
+    {
+      "nombre": "la pasarela informa \"segundo aviso duplicado\" al volver",
+      "ok": true,
+      "detalle": "http://localhost:8080/pedidos.php?pago=APROBADO&order_id=6b09af05e4c0070c92996027&detalle=Pago aprobado; segundo aviso duplicado"
+    },
+    {
+      "nombre": "BD: pedido PAGADO con un folio de boleta",
+      "ok": true,
+      "detalle": "{\"folio\":2,\"neto\":3353,\"iva\":637,\"total\":3990,\"fecha\":\"2026-11-27T16:25:42.641079+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"}"
+    },
+    {
+      "nombre": "BD: un pago APROBADO",
+      "ok": true,
+      "detalle": "[\"APROBADO\"]"
+    },
+    {
+      "nombre": "BD: el evento del aviso quedó registrado una sola vez",
+      "ok": true,
+      "detalle": "1 eventos"
+    },
+    {
+      "nombre": "una sola boleta enviada por correo",
+      "ok": true,
+      "detalle": "1 correos de boleta"
+    },
+    {
+      "nombre": "LOG payments: el segundo aviso se marca duplicado",
+      "ok": true,
+      "detalle": "[payments][7695b2a739f0] MongoDB insert quesoysabor_payments.eventos_pasarela rechazado por indice unico: evento 7f359a64-c2a1-4b31-936d-43a12cb5ea37 ya procesado, aviso duplicado ignorado (no se cobra dos veces)"
+    },
+    {
+      "nombre": "LOG pasarela: dos envíos del mismo aviso",
+      "ok": true,
+      "detalle": "2 envíos"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN03-P05-1",
+      "archivo": "RUN03/P05/E-RUN03-P05-1_mis_pedidos_pendiente.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos con el pedido pendiente de pago"
+    },
+    {
+      "id": "E-RUN03-P05-2",
+      "archivo": "RUN03/P05/E-RUN03-P05-2_pasarela_duplicar.png",
+      "tipo": "UI",
+      "descripcion": "Pasarela con \"Enviar el aviso dos veces\" marcado"
+    },
+    {
+      "id": "E-RUN03-P05-3",
+      "archivo": "RUN03/P05/E-RUN03-P05-3_pago_confirmado.png",
+      "tipo": "UI",
+      "descripcion": "Pago confirmado y pedido pagado"
+    },
+    {
+      "id": "E-RUN03-P05-4",
+      "archivo": "RUN03/P05/E-RUN03-P05-4_bd_pedido.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09af05e4c0070c92996027\"}}"
+    },
+    {
+      "id": "E-RUN03-P05-5",
+      "archivo": "RUN03/P05/E-RUN03-P05-5_bd_pago.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_payments.pagos {\"order_id\":\"6b09af05e4c0070c92996027\"}"
+    },
+    {
+      "id": "E-RUN03-P05-6",
+      "archivo": "RUN03/P05/E-RUN03-P05-6_bd_eventos_pasarela.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_payments.eventos_pasarela {\"evento_id\":\"7f359a64-c2a1-4b31-936d-43a12cb5ea37\"}"
+    },
+    {
+      "id": "E-RUN03-P05-7",
+      "archivo": "RUN03/P05/E-RUN03-P05-7_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN03-P05-8",
+      "archivo": "RUN03/P05/E-RUN03-P05-8_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    },
+    {
+      "id": "E-RUN03-P05-9",
+      "archivo": "RUN03/P05/E-RUN03-P05-9_api_suite.json",
+      "tipo": "RED",
+      "descripcion": "Llamadas directas de la suite al gateway, solo para preparar datos o verificar (depuradas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "f4dc1173a7e6",
+      "ce0db01e75d2",
+      "17e72e9f2f6d",
+      "58d1e7bdeaab",
+      "393ed8225c06",
+      "fe45afb75560",
+      "c452f5978529",
+      "283aa78fcaee",
+      "ace08ace656e",
+      "067447d825a9",
+      "7695b2a739f0",
+      "4181330029f5",
+      "2491e37a11f3"
+    ],
+    "referencias": [
+      "6b09af05e4c0070c92996027",
+      "6b09af062c476c8bbba2b437"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 57,
+    "qys-auth": 26,
+    "qys-clients": 0,
+    "qys-inventory": 8,
+    "qys-orders": 23,
+    "qys-payments": 18,
+    "qys-analytics": 0,
+    "qys-graphql": 21,
+    "qys-notifications": 8,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 8
+  }
+}

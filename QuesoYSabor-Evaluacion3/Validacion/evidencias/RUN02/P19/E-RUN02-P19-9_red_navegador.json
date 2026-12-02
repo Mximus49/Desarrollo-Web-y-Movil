@@ -1,0 +1,142 @@
+[
+  {
+    "hora": "2026-11-27T03:03:06-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "5bbd1806a86d",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091cc4131eaad03c99af28\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"expires_at\":\"2026-11-27T06:33:04.016000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:03:06-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/products",
+    "status": 200,
+    "x_request_id": "dbdb448922a2",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"azul-andino\",\"nombre\":\"Azul Andino\",\"categoria\":\"especial\",\"descripcion\":\"Azul Andino artesanal de Queso & Sabor\",\"precio\":9490,\"oferta_pct\":25,\"precio_final\":7120,\"disponible\":true,\"stock\":3,\"activo\":true},{\"id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"categoria\":\"madurado\",\"descripcion\":\"Chanco Ahumado artesanal de Queso & Sabor\",\"precio\":5490,\"oferta_pct\":20,\"precio_final\":4390,\"disponible\":true,\"stock\":31,\"activo\":true},{\"id\":\"especiado-hierbas\",\"nombre\":\"Especiado a las Hierbas\",\"categoria\":\"especial\",\"descripcion\":\"Especiado a las Hierbas artesanal de Queso & Sabor\",\"precio\":6… [recortado, 1820 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:03:06-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 200,
+    "x_request_id": "27ebf26a0148",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b091cc4131eaad03c99af28\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"activo\":true},{\"user_id\":\"6b091cc4131eaad03c99af26\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b091cc4131eaad03c99af2b\",\"email\":\"cajero@quesoysabor.cl\",\"nombre\":\"Cajero Virtual\",\"roles\":[\"cajero\"],\"activo\":true},{\"user_id\":\"6b091d13ec582c24e7bb6335\",\"email\":\"camila@correo.cl\",\"nombre\":\"Camila Prueba\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b091cc4131eaad03c99af29\",\"email\":\"despacho@quesoysabor.cl\",\"nombre\":\"Encargado De… [recortado, 903 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:03:06-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/clients",
+    "status": 200,
+    "x_request_id": "8f9e24d2b22e",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b091cc4131eaad03c99af26\",\"nombre\":\"Ana Rojas\",\"email\":\"ana@quesoysabor.cl\",\"rut\":\"*****111-1\",\"comuna\":\"Ñuñoa\"}]"
+  },
+  {
+    "hora": "2026-11-27T03:03:07-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 201,
+    "x_request_id": "685520647299",
+    "solicitud": "{\"email\":\"despacho2@quesoysabor.cl\",\"nombre\":\"Despacho Temporal\",\"password\":\"[DEPURADO]\",\"roles\":[\"despacho\"]}",
+    "respuesta": "{\"user_id\":\"6b091d1bec582c24e7bb6338\",\"email\":\"despacho2@quesoysabor.cl\",\"roles\":[\"despacho\"]}"
+  },
+  {
+    "hora": "2026-11-27T03:03:07-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 200,
+    "x_request_id": "aba8751b8f73",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b091cc4131eaad03c99af28\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"activo\":true},{\"user_id\":\"6b091cc4131eaad03c99af26\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b091cc4131eaad03c99af2b\",\"email\":\"cajero@quesoysabor.cl\",\"nombre\":\"Cajero Virtual\",\"roles\":[\"cajero\"],\"activo\":true},{\"user_id\":\"6b091d13ec582c24e7bb6335\",\"email\":\"camila@correo.cl\",\"nombre\":\"Camila Prueba\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b091d1bec582c24e7bb6338\",\"email\":\"despacho2@quesoysabor.cl\",\"nombre\":\"Despacho Te… [recortado, 1041 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:03:08-03:00",
+    "sesion": "despacho2@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 200,
+    "x_request_id": "cacad360371f",
+    "solicitud": "{\"email\":\"despacho2@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"access_token\":\"[DEPURADO]\",\"token_type\":\"bearer\",\"expires_in\":1800}"
+  },
+  {
+    "hora": "2026-11-27T03:03:08-03:00",
+    "sesion": "despacho2@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "0388ddbab67e",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091d1bec582c24e7bb6338\",\"email\":\"despacho2@quesoysabor.cl\",\"nombre\":\"Despacho Temporal\",\"roles\":[\"despacho\"],\"expires_at\":\"2026-11-27T06:33:08.603000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:03:08-03:00",
+    "sesion": "despacho2@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 200,
+    "x_request_id": "5dc7a826c0ed",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091d1bec582c24e7bb6338\",\"email\":\"despacho2@quesoysabor.cl\",\"nombre\":\"Despacho Temporal\",\"roles\":[\"despacho\"],\"expires_at\":\"2026-11-27T06:33:08.603000+00:00\"}"
+  },
+  {
+    "hora": "2026-11-27T03:03:08-03:00",
+    "sesion": "despacho2@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/orders?estado=PAGADO",
+    "status": 200,
+    "x_request_id": "777fc254b9bb",
+    "solicitud": null,
+    "respuesta": "[{\"id\":\"6b091cd3ad137cc5412b4b86\",\"estado\":\"PAGADO\",\"modalidad\":\"DESPACHO\",\"items\":[{\"product_id\":\"chanco-ahumado\",\"nombre\":\"Chanco Ahumado\",\"cantidad\":2,\"precio_unitario\":4390,\"subtotal\":8780}],\"total\":8780,\"creado\":\"2026-11-27T06:01:55.810000\",\"boleta\":{\"folio\":1,\"neto\":7378,\"iva\":1402,\"total\":8780,\"fecha\":\"2026-11-27T06:01:57.628766+00:00\",\"caja\":\"WEB-01\",\"emitida_por\":\"cajero virtual\"},\"motivo_anulacion\":null,\"local_retiro\":null,\"direccion_entrega\":\"Av. Providencia 1234, depto 5, Providencia\",\"user_id\":\"6b091cc4131eaad03c99af26\",\"cliente\":{\"nombre\":\"Ana Rojas\",\"telefono\":\"+56911112222\"}},{… [recortado, 1127 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:03:09-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "DELETE",
+    "url": "https://localhost:8000/api/admin/users/6b091d1bec582c24e7bb6338",
+    "status": 200,
+    "x_request_id": "11efd7aaf270",
+    "solicitud": null,
+    "respuesta": "{\"user_id\":\"6b091d1bec582c24e7bb6338\",\"activo\":false}"
+  },
+  {
+    "hora": "2026-11-27T03:03:09-03:00",
+    "sesion": "admin@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/admin/users",
+    "status": 200,
+    "x_request_id": "736989feccd8",
+    "solicitud": null,
+    "respuesta": "[{\"user_id\":\"6b091cc4131eaad03c99af28\",\"email\":\"admin@quesoysabor.cl\",\"nombre\":\"Administrador\",\"roles\":[\"admin\"],\"activo\":true},{\"user_id\":\"6b091cc4131eaad03c99af26\",\"email\":\"ana@quesoysabor.cl\",\"nombre\":\"Ana Rojas\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b091cc4131eaad03c99af2b\",\"email\":\"cajero@quesoysabor.cl\",\"nombre\":\"Cajero Virtual\",\"roles\":[\"cajero\"],\"activo\":true},{\"user_id\":\"6b091d13ec582c24e7bb6335\",\"email\":\"camila@correo.cl\",\"nombre\":\"Camila Prueba\",\"roles\":[\"cliente\"],\"activo\":true},{\"user_id\":\"6b091d1bec582c24e7bb6338\",\"email\":\"despacho2@quesoysabor.cl\",\"nombre\":\"Despacho Te… [recortado, 1042 caracteres]"
+  },
+  {
+    "hora": "2026-11-27T03:03:11-03:00",
+    "sesion": "despacho2@quesoysabor.cl",
+    "metodo": "GET",
+    "url": "https://localhost:8000/api/auth/me",
+    "status": 401,
+    "x_request_id": "c8847a806f94",
+    "solicitud": null,
+    "respuesta": "{\"detail\":\"Token invalido o expirado\"}"
+  },
+  {
+    "hora": "2026-11-27T03:03:11-03:00",
+    "sesion": "despacho2@quesoysabor.cl",
+    "metodo": "POST",
+    "url": "https://localhost:8000/api/auth/login",
+    "status": 403,
+    "x_request_id": "5b2c8f5f4918",
+    "solicitud": "{\"email\":\"despacho2@quesoysabor.cl\",\"password\":\"[DEPURADO]\"}",
+    "respuesta": "{\"detail\":\"Usuario desactivado\"}"
+  }
+]

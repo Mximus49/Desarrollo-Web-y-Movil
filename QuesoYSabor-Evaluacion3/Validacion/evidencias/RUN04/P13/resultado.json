@@ -1,0 +1,93 @@
+{
+  "run": "RUN04",
+  "prueba": "P13",
+  "flujo": "F17, F08 (RC3)",
+  "ca": [
+    "CA17"
+  ],
+  "escenario": "Recurso ajeno",
+  "viewport": "1366x768",
+  "inicio": "2026-11-27T13:29:58-03:00",
+  "fin": "2026-11-27T13:30:01-03:00",
+  "esperado": "404 / \"Pedido no encontrado\" sin datos",
+  "observado": [
+    "pedro pide el pedido de ana desde su sesión del navegador con el cliente del frontend (QYS.api), como lo haría alguien que conoce el id."
+  ],
+  "chequeos": [
+    {
+      "nombre": "REST GET /api/orders/{id de ana} responde 404 \"Pedido no encontrado\" sin datos",
+      "ok": true,
+      "detalle": "{\"ok\":false,\"status\":404,\"cuerpo\":{\"detail\":\"Pedido no encontrado\"},\"requestId\":\"f4a090e204dd\"}"
+    },
+    {
+      "nombre": "GraphQL resumenPedido devuelve null con \"Pedido no encontrado\"",
+      "ok": true,
+      "detalle": "{\"ok\":true,\"r\":{\"errors\":[{\"message\":\"Pedido no encontrado\",\"locations\":[{\"line\":1,\"column\":19}],\"path\":[\"resumenPedido\"],\"extensions\":{\"code\":\"NOT_FOUND\"}}],\"data\":{\"resumenPedido\":null}},\"requestId\":\"930db8ebf6a7\"}"
+    },
+    {
+      "nombre": "(verificación INC04) el error GraphQL del pedido ajeno trae extensions.code NOT_FOUND",
+      "ok": true,
+      "detalle": "NOT_FOUND"
+    },
+    {
+      "nombre": "LOG orders: las dos consultas llegaron a orders y este las negó",
+      "ok": true,
+      "detalle": "[orders][f4a090e204dd] X-Service-Key verificada con el secreto de Vault: llamada permitida | [orders][f4a090e204dd] MongoDB find_one quesoysabor_orders.pedidos _id=6b09aff7e3e54d741746377e: ENTREGADO | [orders][f4a090e204dd] pedido 6b09aff7e3e54d741746377e es de otro cliente -> 404 | [orders][930db8ebf6a7] X-Service-Key verificada con el secreto de Vault: llamada permitida | [orders][930db8ebf6a7]"
+    }
+  ],
+  "estado": "aprobada",
+  "motivo": null,
+  "evidencias": [
+    {
+      "id": "E-RUN04-P13-1",
+      "archivo": "RUN04/P13/E-RUN04-P13-1_bd_pedido_de_ana.txt",
+      "tipo": "BD",
+      "descripcion": "quesoysabor_orders.pedidos {\"_id\":{\"$oid\":\"6b09aff7e3e54d741746377e\"}}"
+    },
+    {
+      "id": "E-RUN04-P13-2",
+      "archivo": "RUN04/P13/E-RUN04-P13-2_mis_pedidos_pedro.png",
+      "tipo": "UI",
+      "descripcion": "Mis pedidos de pedro: no aparece el pedido de ana"
+    },
+    {
+      "id": "E-RUN04-P13-3",
+      "archivo": "RUN04/P13/E-RUN04-P13-3_logs.txt",
+      "tipo": "LOG",
+      "descripcion": "Logs de los contenedores filtrados por X-Request-Id de la prueba"
+    },
+    {
+      "id": "E-RUN04-P13-4",
+      "archivo": "RUN04/P13/E-RUN04-P13-4_red_navegador.json",
+      "tipo": "RED",
+      "descripcion": "Solicitudes del navegador al gateway y a la pasarela (depuradas: sin Authorization, tokens, cookies ni contraseñas)"
+    }
+  ],
+  "vinculacion": {
+    "x_request_id": [
+      "8437b23e335c",
+      "fc7b49e24715",
+      "4ed30f0e6add",
+      "1a01bec94a43",
+      "f4a090e204dd",
+      "930db8ebf6a7",
+      "c467dd04947e"
+    ],
+    "referencias": [
+      "6b09aff7e3e54d741746377e"
+    ]
+  },
+  "lineas_log_por_contenedor": {
+    "qys-gateway": 36,
+    "qys-auth": 17,
+    "qys-clients": 0,
+    "qys-inventory": 0,
+    "qys-orders": 10,
+    "qys-payments": 0,
+    "qys-analytics": 0,
+    "qys-graphql": 10,
+    "qys-notifications": 0,
+    "qys-mensajeria": 0,
+    "qys-pasarela": 0
+  }
+}

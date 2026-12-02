@@ -1,0 +1,70 @@
+Extracto de logs de la prueba P17 (RUN04)
+Desde: 2026-11-27T13:30:07-03:00
+Filtro: lineas que contienen [id] de alguno de estos identificadores de solicitud: d3c3a5456ae1, 7f48b6290567, 9191246eabbe, d447de579abd, 1e385b32ed73
+Referencias de negocio usadas para encontrar ids: (ninguna)
+
+--- qys-gateway (21 lineas) ---
+[d3c3a5456ae1] G02 POST /api/auth/register: ruta publica, no requiere token
+[d3c3a5456ae1] enrutando a auth: POST https://auth:8100/register (con X-Service-Key de Vault)
+[d3c3a5456ae1] POST /api/auth/register -> 201 (61 ms)
+[7f48b6290567] G01 POST /api/auth/login: ruta publica, no requiere token
+[7f48b6290567] enrutando a auth: POST https://auth:8100/login (con X-Service-Key de Vault)
+[7f48b6290567] POST /api/auth/login -> 200 (35 ms)
+[9191246eabbe] G04 GET /api/auth/me: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[9191246eabbe] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[9191246eabbe] Auth Service: token valido, usuario c***@correo.cl, roles ['cliente']
+[9191246eabbe] autorizacion OK
+[9191246eabbe] respondido por el gateway con la identidad que entrego el Auth Service
+[9191246eabbe] GET /api/auth/me -> 200 (6 ms)
+[d447de579abd] G03 POST /api/auth/logout: ruta protegida, roles permitidos ['cliente', 'admin', 'despacho', 'dueno', 'cajero']
+[d447de579abd] pidiendo validacion del token al Auth Service (https://auth:8100/introspect)
+[d447de579abd] Auth Service: token valido, usuario c***@correo.cl, roles ['cliente']
+[d447de579abd] autorizacion OK
+[d447de579abd] enrutando a auth: POST https://auth:8100/logout (con X-Service-Key de Vault)
+[d447de579abd] POST /api/auth/logout -> 200 (11 ms)
+[1e385b32ed73] G02 POST /api/auth/register: ruta publica, no requiere token
+[1e385b32ed73] enrutando a auth: POST https://auth:8100/register (con X-Service-Key de Vault)
+[1e385b32ed73] POST /api/auth/register -> 422 (12 ms)
+
+--- qys-auth (14 lineas) ---
+[auth][d3c3a5456ae1] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][d3c3a5456ae1] registro: correo c***@correo.cl validado con el proveedor de mensajeria
+[auth][d3c3a5456ae1] MongoDB insert quesoysabor_auth.usuarios: cliente c***@correo.cl creado con contrasena en hash PBKDF2
+[auth][7f48b6290567] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][7f48b6290567] autenticacion OK c***@correo.cl roles ['cliente']: token emitido, sesion guardada en quesoysabor_auth.sesiones (solo el hash del token)
+[auth][9191246eabbe] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][9191246eabbe] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][9191246eabbe] introspect: token valido de c***@correo.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][d447de579abd] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][d447de579abd] introspect: el gateway pide validar un token, se busca su sesion en quesoysabor_auth.sesiones
+[auth][d447de579abd] introspect: token valido de c***@correo.cl, roles ['cliente'] (la autorizacion la decide el gateway)
+[auth][d447de579abd] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+[auth][d447de579abd] logout: MongoDB delete quesoysabor_auth.sesiones (1 sesion revocada)
+[auth][1e385b32ed73] X-Service-Key verificada con la clave de Vault: llamada interna aceptada
+
+--- qys-clients (0 lineas) ---
+
+
+--- qys-inventory (0 lineas) ---
+
+
+--- qys-orders (0 lineas) ---
+
+
+--- qys-payments (0 lineas) ---
+
+
+--- qys-analytics (0 lineas) ---
+
+
+--- qys-graphql (0 lineas) ---
+
+
+--- qys-notifications (0 lineas) ---
+
+
+--- qys-mensajeria (0 lineas) ---
+
+
+--- qys-pasarela (0 lineas) ---
+
